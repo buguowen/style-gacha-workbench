@@ -1,0 +1,65 @@
+{
+  "aspectRatios": [
+    { "id": "1:1", "label": "1:1", "hint": "白板测试 / 头像", "ratioValue": "1:1" },
+    { "id": "16:9", "label": "16:9", "hint": "PV 分镜 / 横版壁纸", "ratioValue": "16:9" },
+    { "id": "9:16", "label": "9:16", "hint": "竖版立绘 / 手机海报", "ratioValue": "9:16" },
+    { "id": "3:4", "label": "3:4", "hint": "杂志封面 / 角色卡", "ratioValue": "3:4" },
+    { "id": "4:3", "label": "4:3", "hint": "经典画幅 / 复古番剧", "ratioValue": "4:3" },
+    { "id": "21:9", "label": "21:9", "hint": "超宽银幕电影帧", "ratioValue": "21:9" }
+  ],
+  "avoidConstraints": [
+    {
+      "id": "avoid_no_text",
+      "name": "无文字与字母",
+      "desc": "避免模型乱生成乱码字母、标题或签名",
+      "prompt": "no text, no letters, no signatures",
+      "defaultEnabled": true
+    },
+    {
+      "id": "avoid_no_watermark",
+      "name": "无边框与水印",
+      "desc": "画面完整铺满画布，不带相框白边或角标",
+      "prompt": "no watermark, no borders, no picture frames",
+      "defaultEnabled": true
+    },
+    {
+      "id": "avoid_clean_bg",
+      "name": "干净纯色背景",
+      "desc": "白板 XYZ 测试或单角色立绘专用",
+      "prompt": "clean plain minimal background without visual clutter",
+      "defaultEnabled": false
+    },
+    {
+      "id": "avoid_solo_focus",
+      "name": "单人聚焦无路人",
+      "desc": "防止背景莫名多出多余人物或杂乱人群",
+      "prompt": "single main focus with no extra background characters",
+      "defaultEnabled": false
+    },
+    {
+      "id": "avoid_clean_anatomy",
+      "name": "手部与结构自然",
+      "desc": "正向约束手指与五官结构自然得体",
+      "prompt": "well-proportioned natural hands and clean coherent anatomy",
+      "defaultEnabled": false
+    },
+    {
+      "id": "avoid_full_frame",
+      "name": "构图完整不尴尬裁切",
+      "desc": "避免头顶或关键道具被边缘硬切掉",
+      "prompt": "clean intentional framing with no awkward edge cropping",
+      "defaultEnabled": false
+    }
+  ],
+  "xyzWhiteboardPrompt": "a young woman with short dark hair wearing a plain white crew-neck t-shirt, standing calmly in a minimal neutral studio background, waist-up shot, soft even studio lighting",
+  "commonModels": [
+    "Nano Banana 3",
+    "FLUX.2 Klein 4B",
+    "FLUX 3 Image Klein",
+    "GPT Image 1.5",
+    "Midjourney v7",
+    "Qwen-Image",
+    "Illustrious-XL",
+    "Anima"
+  ]
+}

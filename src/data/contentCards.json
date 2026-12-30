@@ -1,0 +1,389 @@
+{
+  "compositions": [
+    {
+      "id": "comp_cinematic_closeup",
+      "type": "composition",
+      "name": "电影感特写",
+      "nameEn": "Cinematic Close-Up",
+      "desc": "聚焦眼神与微表情，高情感冲击力",
+      "prompt": "intimate cinematic close-up shot focusing tightly on expression and eyes, shallow depth of field",
+      "booru_tags": "close-up, portrait, shallow depth of field"
+    },
+    {
+      "id": "comp_waist_up",
+      "type": "composition",
+      "name": "半身立绘视角",
+      "nameEn": "Waist-Up Character Shot",
+      "desc": "兼顾面部表情、手势与上半身服饰细节，游戏立绘黄金构图",
+      "prompt": "crisp waist-up medium shot balancing facial expression, posture, and upper-body costume details",
+      "booru_tags": "upper body, cowboy shot"
+    },
+    {
+      "id": "comp_low_angle_hero",
+      "type": "composition",
+      "name": "压迫感低角度仰拍",
+      "nameEn": "Dramatic Low-Angle Hero Shot",
+      "desc": "相机贴地仰望主体，赋予强大气场、高大感与史诗张力",
+      "prompt": "dramatic low-angle worm's-eye view looking upward at the subject for towering heroic presence",
+      "booru_tags": "from below, low angle"
+    },
+    {
+      "id": "comp_high_angle_bird",
+      "type": "composition",
+      "name": "戏剧性大俯拍",
+      "nameEn": "Sweeping High-Angle Shot",
+      "desc": "高空俯瞰视角，展现空间压迫、孤独感或复杂环境布局",
+      "prompt": "sweeping high-angle bird's-eye perspective looking sharply downward across the scene",
+      "booru_tags": "from above, high angle"
+    },
+    {
+      "id": "comp_dutch_angle",
+      "type": "composition",
+      "name": "动感荷兰角（倾斜）",
+      "nameEn": "Dynamic Dutch Angle",
+      "desc": "地平线刻意大幅倾斜，制造不安、爆发、摇滚或高速战斗动感",
+      "prompt": "energetic Dutch-angle tilted horizon composition creating immediate tension and kinetic momentum",
+      "booru_tags": "dutch angle, tilted frame"
+    },
+    {
+      "id": "comp_foreground_depth",
+      "type": "composition",
+      "name": "前景遮挡纵深",
+      "nameEn": "Layered Foreground Depth",
+      "desc": "借虚化前景物件偷窥/框住主体，电影叙事感与空间层次瞬间拉满",
+      "prompt": "layered depth composition peeking past soft out-of-focus foreground elements to frame the subject",
+      "booru_tags": "foreground blur, depth of field, framed composition"
+    },
+    {
+      "id": "comp_rule_of_thirds_space",
+      "type": "composition",
+      "name": "三分法极简留白",
+      "nameEn": "Rule of Thirds Negative Space",
+      "desc": "主体偏置三分点，大片留白适合加标题字或营造孤独意境",
+      "prompt": "off-center rule-of-thirds composition with expansive clean negative space opposite the subject",
+      "booru_tags": "rule of thirds, negative space, off-center"
+    },
+    {
+      "id": "comp_wide_fisheye",
+      "type": "composition",
+      "name": "超广角鱼眼张力",
+      "nameEn": "Ultra-Wide Fisheye Tension",
+      "desc": "近大远小强烈桶形透视，伸手/踢腿/街头潮流极具冲击力",
+      "prompt": "extreme ultra-wide fisheye lens perspective with dramatic foreshortening pulling the foreground toward the viewer",
+      "booru_tags": "fisheye, wide angle, foreshortening"
+    },
+    {
+      "id": "comp_symmetry_altar",
+      "type": "composition",
+      "name": "绝对中心对称仪式感",
+      "nameEn": "Sacred Central Symmetry",
+      "desc": "韦斯·安德森/宗教感中心构图，庄严、神圣或悬疑感极强",
+      "prompt": "perfectly balanced centered symmetrical composition with commanding architectural alignment",
+      "booru_tags": "symmetrical composition, centered"
+    },
+    {
+      "id": "comp_over_shoulder",
+      "type": "composition",
+      "name": "过肩/背影叙事镜头",
+      "nameEn": "Over-the-Shoulder Narrative",
+      "desc": "贴近角色肩后望向远方，极强代入感，PV 分镜高频王牌",
+      "prompt": "immersive over-the-shoulder perspective from behind the subject looking out into the wider world",
+      "booru_tags": "from behind, over the shoulder, back view"
+    },
+    {
+      "id": "comp_epic_wide_establishing",
+      "type": "composition",
+      "name": "史诗大远景（人小景大）",
+      "nameEn": "Epic Establishing Wide Shot",
+      "desc": "渺小人物衬托宏伟世界观，开篇定场与壁纸首选",
+      "prompt": "vast epic establishing wide shot where a small figure emphasizes the monumental scale of the environment",
+      "booru_tags": "wide shot, scenery, small figure"
+    },
+    {
+      "id": "comp_natural_frame",
+      "type": "composition",
+      "name": "画中画框式构图",
+      "nameEn": "Frame-Within-a-Frame",
+      "desc": "用门窗、拱门、列车车厢自然框住主体，故事感满满",
+      "prompt": "deliberate frame-within-a-frame composition using surrounding architectural borders to enclose the subject",
+      "booru_tags": "framed, doorway framing, cinematic composition"
+    }
+  ],
+  "lightings": [
+    {
+      "id": "light_rim_backlight",
+      "type": "lighting",
+      "name": "强烈逆光轮廓光（Rim Light）",
+      "nameEn": "Dramatic Rim Backlight",
+      "desc": "主光源从背后打来，在发丝和肩线勾勒出耀眼发亮的金/白边",
+      "prompt": "illuminated by intense dramatic backlighting that carves a glowing rim-light halo along hair and silhouette edges",
+      "booru_tags": "backlighting, rim light"
+    },
+    {
+      "id": "light_god_rays",
+      "type": "lighting",
+      "name": "神圣丁达尔光束（God Rays）",
+      "nameEn": "Volumetric Tyndall God Rays",
+      "desc": "斜射光柱穿透空气尘埃或云隙，史诗感与神圣感爆棚",
+      "prompt": "pierced by sweeping volumetric Tyndall light beams slanting visibly through the atmospheric air",
+      "booru_tags": "god rays, volumetric lighting, sunbeams"
+    },
+    {
+      "id": "light_overcast_diffuse",
+      "type": "lighting",
+      "name": "柔和阴天散射光",
+      "nameEn": "Soft Overcast Diffused Light",
+      "desc": "无生硬投影，全局均匀柔和，最适合展示色彩微妙层次与静谧情绪",
+      "prompt": "wrapped in gentle, even overcast diffused daylight with soft shadowless ambient clarity",
+      "booru_tags": "soft lighting, overcast light, diffused light"
+    },
+    {
+      "id": "light_silhouette_contra",
+      "type": "lighting",
+      "name": "高对比剪影背光",
+      "nameEn": "High-Contrast Silhouette Light",
+      "desc": "极亮背景与深暗主体剪影碰撞，神秘、决绝、剧场感拉满",
+      "prompt": "set against a blazing bright backdrop casting the subject into a bold high-contrast partial silhouette",
+      "booru_tags": "silhouette, high contrast backlighting"
+    },
+    {
+      "id": "light_warm_cool_split",
+      "type": "lighting",
+      "name": "冷暖双光源剧场光",
+      "nameEn": "Dual Warm-Cool Split Lighting",
+      "desc": "一侧暖橘/琥珀主光 + 另一侧冷青/蓝补光，立体感与高级感双杀",
+      "prompt": "sculpted by cinematic split dual-tone lighting with warm amber key light on one side and cool cyan fill light on the other",
+      "booru_tags": "split lighting, warm and cool light, bi-color lighting"
+    },
+    {
+      "id": "light_golden_hour",
+      "type": "lighting",
+      "name": "黄昏黄金时刻斜射",
+      "nameEn": "Golden Hour Low Sun",
+      "desc": "日落前超低角度炽暖斜光，拉长投影，青春与告别氛围杀手锏",
+      "prompt": "drenched in low-angle golden hour sunset rays casting warm amber highlights and long stretched shadows",
+      "booru_tags": "golden hour, sunset lighting, warm sunlight"
+    },
+    {
+      "id": "light_neon_bounce",
+      "type": "lighting",
+      "name": "霓虹街景多彩反光",
+      "nameEn": "Wet Neon Street Reflections",
+      "desc": "来自周围灯牌与湿润地面的粉青紫彩色环境反射光",
+      "prompt": "lit by vibrant multi-colored neon signage and shimmering wet-surface reflections across the night air",
+      "booru_tags": "neon lights, colorful reflections, night lighting"
+    },
+    {
+      "id": "light_rembrandt_side",
+      "type": "lighting",
+      "name": "伦勃朗剧场侧光",
+      "nameEn": "Chiaroscuro Rembrandt Side Light",
+      "desc": "经典 45 度硬朗侧主光，在暗部脸颊留出标志性亮三角，厚重高级",
+      "prompt": "modeled by moody chiaroscuro Rembrandt side lighting carving deep sculpted shadows and a bright cheek triangle",
+      "booru_tags": "chiaroscuro, side lighting, dramatic shadows"
+    },
+    {
+      "id": "light_top_spotlight",
+      "type": "lighting",
+      "name": "头顶聚光灯舞台感",
+      "nameEn": "Overhead Stage Spotlight",
+      "desc": "单一垂直强光束从正上方砸落，周围隐入深暗，焦点极其集中",
+      "prompt": "isolated beneath a piercing vertical overhead spotlight surrounded by deep theatrical darkness",
+      "booru_tags": "spotlight, top lighting, dramatic stage light"
+    },
+    {
+      "id": "light_moonlit_night",
+      "type": "lighting",
+      "name": "清冷月光与星辉",
+      "nameEn": "Silvery Moonlight Glow",
+      "desc": "幽蓝清冷的高空月色漫射，静谧空灵的奇幻夜戏光感",
+      "prompt": "bathed in cool silvery moonlight and faint celestial ambient glow across dark nocturnal shadows",
+      "booru_tags": "moonlight, night atmosphere, cool blue light"
+    },
+    {
+      "id": "light_window_blinds",
+      "type": "lighting",
+      "name": "窗格/百叶窗条纹光影",
+      "nameEn": "Window Blinds Striped Shadows",
+      "desc": "强烈几何条纹阴影切割人物与墙面，悬疑、复古或文艺感极强",
+      "prompt": "sliced by crisp geometric light-and-shadow stripes cast through Venetian window blinds",
+      "booru_tags": "venetian blinds shadow, striped lighting, dappled window light"
+    },
+    {
+      "id": "light_water_caustics",
+      "type": "lighting",
+      "name": "水波焦散折射光",
+      "nameEn": "Shimmering Water Caustics",
+      "desc": "波光粼粼的水面折射网状光纹，清凉梦幻的夏日/水下神级光效",
+      "prompt": "dappled with dancing turquoise water caustic light patterns refracting organically across surfaces",
+      "booru_tags": "caustics, underwater light, dappled light"
+    }
+  ],
+  "templates": [
+    {
+      "id": "tpl_sub_whiteboard",
+      "kind": "subject",
+      "name": "XYZ 白板测试主体（短发白T女生）",
+      "prompt": "a young woman with short dark hair wearing a plain white crew-neck t-shirt",
+      "zhHint": "控制变量法测试画风专用标准白板"
+    },
+    {
+      "id": "tpl_sub_rock_girl",
+      "kind": "subject",
+      "name": "街头摇滚贝斯少女",
+      "prompt": "a rebellious teenage girl with tousled asymmetrical hair, wearing an oversized worn leather jacket and holding an electric bass guitar",
+      "zhHint": "高燃动态 / 潮流插画常用主角"
+    },
+    {
+      "id": "tpl_sub_swordsman",
+      "kind": "subject",
+      "name": "孤高流浪剑客",
+      "prompt": "a lone silver-haired wanderer in a weathered high-collar dark trench cloak gripping a sleek katana",
+      "zhHint": "战斗 PV / 史诗分镜锚点"
+    },
+    {
+      "id": "tpl_sub_courier",
+      "kind": "subject",
+      "name": "机能风未来信使",
+      "prompt": "a sleek cyberpunk courier wearing a technical windbreaker with glowing visor goggles and a tactical sling bag",
+      "zhHint": "赛博都市 / 科幻概念设定"
+    },
+    {
+      "id": "tpl_act_lookback",
+      "kind": "action",
+      "name": "迎风回眸凝视",
+      "prompt": "pausing mid-stride and glancing sharply back over the shoulder as hair and coat catch the wind",
+      "zhHint": "PV 情绪转折高频动作"
+    },
+    {
+      "id": "tpl_act_slash",
+      "kind": "action",
+      "name": "凌空冲刺劈砍",
+      "prompt": "lunging forward in an explosive mid-air slash with coiled torso momentum and flying fabric",
+      "zhHint": "Sakuga 高燃战斗瞬间"
+    },
+    {
+      "id": "tpl_act_calm_stand",
+      "kind": "action",
+      "name": "平静自然站立",
+      "prompt": "standing calmly in a relaxed natural three-quarter stance, looking serenely toward the camera",
+      "zhHint": "立绘设定 / XYZ 对照标准姿态"
+    },
+    {
+      "id": "tpl_act_shout_music",
+      "kind": "action",
+      "name": "闭眼忘情弹唱呐喊",
+      "prompt": "leaning back fiercely while strumming hard with head tilted and mouth open in an electric raw shout",
+      "zhHint": "摇滚乐队 / 青春爆发情绪"
+    },
+    {
+      "id": "tpl_scn_plain_studio",
+      "kind": "scene",
+      "name": "极简中性纯色影棚（XYZ 白板）",
+      "prompt": "in a minimal neutral empty studio background",
+      "zhHint": "排除环境干扰，专看画风差异"
+    },
+    {
+      "id": "tpl_scn_sunset_classroom",
+      "kind": "scene",
+      "name": "黄昏空荡日系教室",
+      "prompt": "inside a quiet empty Japanese high school classroom with fluttering white curtains beside tall windows at sunset",
+      "zhHint": "青春文艺 / 日系番剧经典景"
+    },
+    {
+      "id": "tpl_scn_rainy_alley",
+      "kind": "scene",
+      "name": "雨夜赛博霓虹小巷",
+      "prompt": "on a rain-slicked narrow Tokyo back-alley street lined with humming neon signs and steaming vents at night",
+      "zhHint": "都市夜戏 / 霓虹反光测试"
+    },
+    {
+      "id": "tpl_scn_starry_rooftop",
+      "kind": "scene",
+      "name": "星空微风高楼天台",
+      "prompt": "atop a windswept urban school rooftop behind chain-link fencing overlooking glowing city lights under a deep starry sky",
+      "zhHint": "治愈抒情 / 远景大场景"
+    },
+    {
+      "id": "tpl_scn_overpass_ruin",
+      "kind": "scene",
+      "name": "废墟高架桥与风沙",
+      "prompt": "standing on a crumbling elevated highway overpass overgrown with wild weeds beneath towering storm clouds",
+      "zhHint": "末世废土 / 史诗感大战场"
+    }
+  ],
+  "typographyOptions": [
+    {
+      "id": "typo_font_serif",
+      "group": "fontStyle",
+      "name": "优雅杂志衬线体",
+      "prompt": "refined high-fashion editorial serif typography"
+    },
+    {
+      "id": "typo_font_tech",
+      "group": "fontStyle",
+      "name": "锐利日系机能无衬线",
+      "prompt": "sharp futuristic geometric sans-serif display typography"
+    },
+    {
+      "id": "typo_font_graffiti",
+      "group": "fontStyle",
+      "name": "狂放手写刷漆字",
+      "prompt": "raw hand-painted expressive brush graffiti lettering"
+    },
+    {
+      "id": "typo_font_pixel",
+      "group": "fontStyle",
+      "name": "复古像素游戏字",
+      "prompt": "crisp retro arcade pixel-art bitmap typography"
+    },
+    {
+      "id": "typo_pos_top_center",
+      "group": "position",
+      "name": "顶部居中标题卡",
+      "prompt": "centered cleanly across the upper third like a theatrical title card"
+    },
+    {
+      "id": "typo_pos_bottom_sub",
+      "group": "position",
+      "name": "底部杂志/封面区",
+      "prompt": "anchored cleanly along the lower margin in balanced poster layout"
+    },
+    {
+      "id": "typo_pos_diagonal",
+      "group": "position",
+      "name": "斜向冲击视觉切割",
+      "prompt": "placed at a dynamic diagonal slant cutting boldly behind or across the foreground"
+    },
+    {
+      "id": "typo_pos_corner_left",
+      "group": "position",
+      "name": "左下角极简角标",
+      "prompt": "tucked neatly into the bottom-left negative space as a minimal editorial label"
+    },
+    {
+      "id": "typo_mat_clean_flat",
+      "group": "material",
+      "name": "高对比纯平印刷",
+      "prompt": "in crisp high-contrast solid flat ink"
+    },
+    {
+      "id": "typo_mat_metallic",
+      "group": "material",
+      "name": "拉丝金属浮雕",
+      "prompt": "rendered in gleaming brushed chrome metallic relief with crisp specular edges"
+    },
+    {
+      "id": "typo_mat_neon",
+      "group": "material",
+      "name": "发光霓虹描边",
+      "prompt": "glowing like luminous neon tube outlines with gentle light bloom"
+    },
+    {
+      "id": "typo_mat_distressed",
+      "group": "material",
+      "name": "做旧印章斑驳",
+      "prompt": "with subtly distressed vintage screen-print ink texture"
+    }
+  ]
+}
