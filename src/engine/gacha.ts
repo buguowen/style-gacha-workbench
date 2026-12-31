@@ -5,12 +5,20 @@ import type {
   StyleSelection,
   StyleSlotId,
 } from '../types/schema'
-import { ALL_SLOT_IDS, areCardsConflicting, getCardsForSlot, getStyleCard } from './catalog'
+import {
+  areCardsConflicting,
+  getCardsForSlot,
+  getSlotsForCategory,
+  getStyleCard,
+} from './catalog'
 
-const ROLL_ORDER: StyleSlotId[] = [
+const DEPENDENCY_PRIORITY: StyleSlotId[] = [
   'medium',
   'lineart',
+  'shader',
+  'optics',
   'coloring',
+  'tone_curve',
   'geometry',
   'detail',
   'palette',
@@ -19,35 +27,16 @@ const ROLL_ORDER: StyleSlotId[] = [
 ]
 
 export function createEmptySelection(): StyleSelection {
-  return {
-    medium: null,
-    lineart: null,
-    geometry: null,
-    coloring: null,
-    detail: null,
-    palette: null,
-    texture: null,
-    fx: null,
-  }
+  return {}
 }
 
 export function createEmptyLocks(): StyleLockState {
-  return {
-    medium: false,
-    lineart: false,
-    geometry: false,
-    coloring: false,
-    detail: false,
-    palette: false,
-    texture: false,
-    fx: false,
-  }
+  return {}
 }
 
 function pickRandom<T>(items: T[]): T | null {
   if (items.length === 0) return null
-  const idx = Math.floor(Math.random() * items.length)
-  return items[idx]
+  return items[Math.floor(Math.random() * items.length)]
 }
 
 export interface RollResult {
@@ -56,23 +45,30 @@ export interface RollResult {
 }
 
 /**
- * Conflict-aware orthogonal style roller.
- * Respects locked slots, filters by Layer 0 category, and blocks mutually exclusive pairs.
+ * Domain-aware conflict-blocking orthogonal style roller.
+ * Only rolls slots defined in the active Layer 0 domain's schemaSlots.
  */
 export function rollStyleSlots(
   categoryId: CategoryId,
   current: StyleSelection,
   locks: StyleLockState,
-  targetSlots: StyleSlotId[] = ALL_SLOT_IDS,
+  targetSlots?: StyleSlotId[],
 ): RollResult {
-  const targetSet = new Set<StyleSlotId>(targetSlots)
-  const next: StyleSelection = { ...current }
-  let filteredConflictsCount = 0
+  const activeSlots = getSlotsForCategory(categoryId)
+  const targetSet = new Set<StyleSlotId>(
+    targetSlots ? targetSlots.filter((s) => activeSlots.includes(s)) : activeSlots,
+  )
 
-  // Keep locked cards & untouched slots fixed as constraints first
+  const next: StyleSelection = {}
+  for (const s of activeSlots) {
+    next[s] = current[s] ?? null
+  }
+
+  let filteredConflictsCount = 0
   const fixedCards: StyleCard[] = []
-  for (const slot of ALL_SLOT_IDS) {
-    const isLocked = locks[slot] || !targetSet.has(slot)
+
+  for (const slot of activeSlots) {
+    const isLocked = Boolean(locks[slot]) || !targetSet.has(slot)
     if (isLocked) {
       const card = getStyleCard(current[slot])
       if (card) fixedCards.push(card)
@@ -82,10 +78,9 @@ export function rollStyleSlots(
   }
 
   const chosenCards: StyleCard[] = [...fixedCards]
+  const orderedToRoll = DEPENDENCY_PRIORITY.filter((s) => targetSet.has(s) && !locks[s])
 
-  for (const slot of ROLL_ORDER) {
-    if (!targetSet.has(slot) || locks[slot]) continue
-
+  for (const slot of orderedToRoll) {
     const pool = getCardsForSlot(slot, categoryId)
     if (pool.length === 0) {
       next[slot] = null
@@ -99,7 +94,6 @@ export function rollStyleSlots(
     })
 
     const effectivePool = compatible.length > 0 ? compatible : pool
-    // Prefer a different card from the previous roll when possible
     const withoutPrev = effectivePool.filter((c) => c.id !== current[slot])
     const picked = pickRandom(withoutPrev.length > 0 ? withoutPrev : effectivePool)
 
@@ -113,29 +107,37 @@ export function rollStyleSlots(
 }
 
 /**
- * When switching Layer 0 category, keep compatible cards (or locked cards),
- * and automatically re-roll incompatible unlocked slots.
+ * When switching Layer 0 domain (e.g. anime -> photography or render_3d),
+ * drop slots outside the new domain schema, retain compatible shared slots,
+ * and auto-roll new domain-native slots (like optics/tone_curve/shader).
  */
 export function adaptSelectionToCategory(
   categoryId: CategoryId,
   current: StyleSelection,
   locks: StyleLockState,
-): { selection: StyleSelection; rerolledSlots: StyleSlotId[] } {
-  const incompatibleSlots: StyleSlotId[] = []
+): { selection: StyleSelection; locks: StyleLockState; rerolledSlots: StyleSlotId[] } {
+  const activeSlots = getSlotsForCategory(categoryId)
+  const prunedSelection: StyleSelection = {}
+  const prunedLocks: StyleLockState = {}
+  const slotsToRoll: StyleSlotId[] = []
 
-  for (const slot of ALL_SLOT_IDS) {
+  for (const slot of activeSlots) {
     const card = getStyleCard(current[slot])
-    if (!card || !card.categories.includes(categoryId)) {
-      if (!locks[slot]) {
-        incompatibleSlots.push(slot)
-      }
+    const locked = Boolean(locks[slot])
+    prunedLocks[slot] = locked
+
+    if (card && (card.categories.includes(categoryId) || locked)) {
+      prunedSelection[slot] = card.id
+    } else {
+      prunedSelection[slot] = null
+      slotsToRoll.push(slot)
     }
   }
 
-  if (incompatibleSlots.length === 0) {
-    return { selection: current, rerolledSlots: [] }
+  if (slotsToRoll.length === 0) {
+    return { selection: prunedSelection, locks: prunedLocks, rerolledSlots: [] }
   }
 
-  const { selection } = rollStyleSlots(categoryId, current, locks, incompatibleSlots)
-  return { selection, rerolledSlots: incompatibleSlots }
+  const { selection } = rollStyleSlots(categoryId, prunedSelection, prunedLocks, slotsToRoll)
+  return { selection, locks: prunedLocks, rerolledSlots: slotsToRoll }
 }

@@ -2,22 +2,38 @@ import { useEffect, useState } from 'react'
 import { BookmarkCheck, ImagePlus, Trash2, X } from 'lucide-react'
 import { COMMON_MODELS, getCategory, getStyleCard } from '../engine/catalog'
 import { compressImageFile } from '../engine/storage'
-import type { CategoryId, SavedStyleAnchor, StyleSelection } from '../types/schema'
+import type {
+  CategoryId,
+  CategoryInjectMode,
+  SavedStyleAnchor,
+  StyleSelection,
+} from '../types/schema'
 
 interface SaveStyleModalProps {
   open: boolean
   categoryId: CategoryId
+  categoryInject: CategoryInjectMode
   slots: StyleSelection
   defaultCorePrompt: string
   onSave: (anchor: SavedStyleAnchor) => void
   onClose: () => void
 }
 
-const PRESET_TAGS = ['#画风锚点', '#角色立绘', '#PV分镜', '#封面海报', '#高燃原画', '#文艺治愈', '#暗黑悬疑']
+const PRESET_TAGS = [
+  '#画风锚点',
+  '#实测封神',
+  '#角色立绘',
+  '#PV分镜',
+  '#封面海报',
+  '#高燃原画',
+  '#文艺治愈',
+  '#暗黑悬疑',
+]
 
 export function SaveStyleModal({
   open,
   categoryId,
+  categoryInject,
   slots,
   defaultCorePrompt,
   onSave,
@@ -36,9 +52,12 @@ export function SaveStyleModal({
   useEffect(() => {
     if (!open) return
     const med = getStyleCard(slots.medium)?.name
-    const col = getStyleCard(slots.coloring)?.name
+    const second =
+      getStyleCard(slots.coloring)?.name ??
+      getStyleCard(slots.tone_curve)?.name ??
+      getStyleCard(slots.shader)?.name
     const pal = getStyleCard(slots.palette)?.name
-    const suggested = [pal?.slice(0, 4), med?.slice(0, 4), col?.slice(0, 4)]
+    const suggested = [pal?.slice(0, 4), med?.slice(0, 4), second?.slice(0, 4)]
       .filter(Boolean)
       .join(' · ')
     setName(suggested || `${getCategory(categoryId).name} 风格配方`)
@@ -88,6 +107,7 @@ export function SaveStyleModal({
       id: `style_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
       name: name.trim(),
       categoryId,
+      categoryInject,
       slots: { ...slots },
       coverImage,
       corePrompt: corePrompt.trim() || defaultCorePrompt,
@@ -178,10 +198,10 @@ export function SaveStyleModal({
               >
                 <ImagePlus className="h-7 w-7 text-slate-400" />
                 <span className="mt-2 text-xs font-medium text-slate-200">
-                  把闭源模型实测满意的成图拖进来，或直接 Ctrl+V 粘贴
+                  把实测满意的成图拖进来，或直接 Ctrl+V 粘贴
                 </span>
                 <span className="mt-1 text-[11px] text-slate-500">
-                  将自动轻量压缩并保存在本地风格库，同时在积木复用模式自动作为画风参考槽
+                  自动轻量压缩并保存到本地库，在积木复用模式自动作为画风参考图槽
                 </span>
                 <input
                   type="file"
@@ -194,7 +214,6 @@ export function SaveStyleModal({
             {imgError && <p className="mt-1 text-xs text-rose-400">{imgError}</p>}
           </div>
 
-          {/* Name */}
           <div>
             <label className="mb-1.5 block text-xs font-medium text-slate-300">风格名称 *</label>
             <input
@@ -202,12 +221,11 @@ export function SaveStyleModal({
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="例如：高燃摇滚 Sakuga 原画风"
+              placeholder="例如：软萌无线喷枪柔光撞色"
               className="w-full rounded-xl border border-[#2a2e3f] bg-[#0d0f15] px-3.5 py-2.5 text-sm text-white outline-none focus:border-indigo-400"
             />
           </div>
 
-          {/* Tested model (Metadata #2) */}
           <div>
             <label className="mb-1.5 block text-xs font-medium text-slate-300">
               三件套 ① 实测模型名
@@ -236,7 +254,6 @@ export function SaveStyleModal({
             />
           </div>
 
-          {/* Tags (Metadata #3) */}
           <div>
             <label className="mb-1.5 block text-xs font-medium text-slate-300">
               三件套 ② 用途标签
@@ -283,7 +300,7 @@ export function SaveStyleModal({
                     addCustomTag()
                   }
                 }}
-                placeholder="输入自定义标签后回车，如 #项目A锚点"
+                placeholder="输入自定义标签后回车"
                 className="flex-1 rounded-xl border border-[#2a2e3f] bg-[#0d0f15] px-3 py-1.5 text-xs text-white outline-none focus:border-indigo-400"
               />
               <button
@@ -296,10 +313,9 @@ export function SaveStyleModal({
             </div>
           </div>
 
-          {/* Core prompt (Metadata #1) */}
           <div>
             <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              三件套 ③ 核心生效正向词（可精简记录真正起作用的词）
+              三件套 ③ 核心生效正向词
             </label>
             <textarea
               rows={3}
@@ -309,7 +325,6 @@ export function SaveStyleModal({
             />
           </div>
 
-          {/* Notes */}
           <div>
             <label className="mb-1.5 block text-xs font-medium text-slate-300">
               实测心得 / 备注（可选）
@@ -318,7 +333,7 @@ export function SaveStyleModal({
               type="text"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="例如：Nano Banana 出图很稳，适合强逆光场景…"
+              placeholder="例如：FLUX.2 Klein 4B steps=4 极稳，适合柔光治愈主题…"
               className="w-full rounded-xl border border-[#2a2e3f] bg-[#0d0f15] px-3.5 py-2 text-xs text-white outline-none focus:border-indigo-400"
             />
           </div>

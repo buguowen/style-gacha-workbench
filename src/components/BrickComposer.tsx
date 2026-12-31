@@ -23,19 +23,21 @@ import {
   CONTENT_TEMPLATES,
   getCardsForSlot,
   getCategory,
+  getLayerSlotsForCategory,
   getStyleCard,
   LIGHTINGS,
   TYPOGRAPHY_OPTIONS,
 } from '../engine/catalog'
 import { compileComposerPrompt } from '../engine/compiler'
 import { compressImageFile } from '../engine/storage'
-import type { ComposerState, SavedStyleAnchor } from '../types/schema'
+import type { ComposerState, ModelDialect, SavedStyleAnchor } from '../types/schema'
 import { PromptInspector } from './PromptInspector'
 
 interface BrickComposerProps {
   state: ComposerState
   savedStyles: SavedStyleAnchor[]
   onChange: (updater: (prev: ComposerState) => ComposerState) => void
+  onDialectChange: (d: ModelDialect) => void
   onSelectSavedStyle: (anchor: SavedStyleAnchor) => void
   onOpenLibrary: () => void
   onGoToGacha: () => void
@@ -45,6 +47,7 @@ export function BrickComposer({
   state,
   savedStyles,
   onChange,
+  onDialectChange,
   onSelectSavedStyle,
   onOpenLibrary,
   onGoToGacha,
@@ -63,6 +66,14 @@ export function BrickComposer({
     state.reskinOverrides.palette !== undefined ||
     state.reskinOverrides.texture !== undefined ||
     state.reskinOverrides.fx !== undefined
+
+  const coreSlotIds = useMemo(
+    () => [
+      ...getLayerSlotsForCategory(state.categoryId, 1),
+      ...getLayerSlotsForCategory(state.categoryId, 2),
+    ],
+    [state.categoryId],
+  )
 
   const palettePool = useMemo(() => getCardsForSlot('palette', state.categoryId), [state.categoryId])
   const texturePool = useMemo(() => getCardsForSlot('texture', state.categoryId), [state.categoryId])
@@ -116,6 +127,7 @@ export function BrickComposer({
     const dataUrl = await compressImageFile(file, 720, 0.82)
     onChange((prev) => ({
       ...prev,
+      ...(slot === 'styleRef' ? { styleDriveMode: 'ref_image_lead' as const } : {}),
       [slot]: {
         ...prev[slot],
         fileName: file.name,
@@ -163,9 +175,73 @@ export function BrickComposer({
             </div>
           </div>
 
-          {/* Saved Style Anchors Horizontal Cards */}
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-            {savedStyles.slice(0, 6).map((anchor) => {
+          {/* Style Drive Mode Switch: Reference-Image Lead vs Pure Text */}
+          <div className="mb-4 rounded-xl border border-[#282d40] bg-[#0e1018] p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-xs font-semibold text-slate-200">
+                  画风驱动模式（纯文字探索方向 · 参考图精准锁死笔触）
+                </div>
+                <p className="mt-0.5 text-[11px] text-slate-400">
+                  {state.styleDriveMode === 'ref_image_lead'
+                    ? '已开启「参考图主控」：自动收起冗余画风文字防止与参考图打架，仅在需要换皮时叠加 Layer 3 覆盖项。'
+                    : '当前为「纯文字画风词驱动」：完整输出 L1+L2+L3 风格词条（适合无参考图探索）。'}
+                </p>
+              </div>
+              <div className="flex shrink-0 rounded-lg border border-[#2b3044] bg-[#141722] p-0.5 text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => onChange((prev) => ({ ...prev, styleDriveMode: 'ref_image_lead' }))}
+                  className={`whitespace-nowrap rounded-md px-2.5 py-1 font-medium transition ${
+                    state.styleDriveMode === 'ref_image_lead'
+                      ? 'bg-emerald-500/20 text-emerald-200'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  参考图主控 (实战推荐)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onChange((prev) => ({ ...prev, styleDriveMode: 'text_only' }))}
+                  className={`whitespace-nowrap rounded-md px-2.5 py-1 font-medium transition ${
+                    state.styleDriveMode === 'text_only'
+                      ? 'bg-indigo-500/25 text-indigo-200'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  纯文字驱动
+                </button>
+              </div>
+            </div>
+
+            {state.styleDriveMode === 'ref_image_lead' && !state.styleRef.dataUrl && (
+              <label
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                  e.preventDefault()
+                  void handleUploadRef('styleRef', e.dataTransfer.files?.[0])
+                }}
+                className="mt-2.5 flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-dashed border-emerald-500/40 bg-emerald-500/[0.05] px-3 py-2 text-xs text-emerald-200 hover:bg-emerald-500/10"
+              >
+                <span className="flex items-center gap-2">
+                  <ImagePlus className="h-4 w-4 text-emerald-400" />
+                  拖入或点击挂载你的「原图画风参考锚点」（出图时一并传给 Nano Banana / FLUX）
+                </span>
+                <span className="shrink-0 rounded bg-emerald-500/20 px-2 py-0.5 text-[10px]">
+                  上传原图
+                </span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => void handleUploadRef('styleRef', e.target.files?.[0])}
+                />
+              </label>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            {savedStyles.slice(0, 8).map((anchor) => {
               const active = state.selectedStyleId === anchor.id
               const palCard = getStyleCard(anchor.slots.palette)
               return (
@@ -198,16 +274,12 @@ export function BrickComposer({
                   )}
 
                   <div className="p-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-xs font-semibold text-white">
-                        {anchor.name}
-                      </span>
-                      <span className="shrink-0 rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-400">
-                        {anchor.testedModel}
-                      </span>
+                    <div className="truncate text-xs font-semibold text-white">{anchor.name}</div>
+                    <div className="mt-1 truncate text-[10px] text-slate-400">
+                      {anchor.testedModel}
                     </div>
                     <div className="mt-1.5 flex flex-wrap gap-1">
-                      {anchor.tags.slice(0, 3).map((tag) => (
+                      {anchor.tags.slice(0, 2).map((tag) => (
                         <span
                           key={tag}
                           className="rounded bg-[#0e1017] px-1.5 py-0.5 text-[10px] text-slate-400"
@@ -224,24 +296,22 @@ export function BrickComposer({
 
           {/* Active Anchor Summary + Layer 3 Quick Reskin */}
           <div className="mt-4 rounded-xl border border-[#232736] bg-[#0e1017] p-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                <span className="font-medium text-slate-300">
-                  {selectedStyle ? `已锁锚点「${selectedStyle.name}」` : '当前画法组合（未入库草稿）'}：
-                </span>
-                {(['medium', 'lineart', 'geometry', 'coloring', 'detail'] as const).map((slot) => {
-                  const card = getStyleCard(effectiveSlots[slot])
-                  if (!card) return null
-                  return (
-                    <span
-                      key={slot}
-                      className="rounded-md border border-indigo-500/25 bg-indigo-500/10 px-2 py-0.5 text-indigo-200"
-                    >
-                      {card.name}
-                    </span>
-                  )
-                })}
-              </div>
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span className="font-medium text-slate-300">
+                {selectedStyle ? `已锁锚点「${selectedStyle.name}」` : '当前画法组合（未入库草稿）'}：
+              </span>
+              {coreSlotIds.map((slot) => {
+                const card = getStyleCard(effectiveSlots[slot])
+                if (!card) return null
+                return (
+                  <span
+                    key={slot}
+                    className="rounded-md border border-indigo-500/25 bg-indigo-500/10 px-2 py-0.5 text-indigo-200"
+                  >
+                    {card.name}
+                  </span>
+                )
+              })}
             </div>
 
             {/* Layer 3 Quick Reskin Overrides */}
@@ -249,7 +319,7 @@ export function BrickComposer({
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-amber-200">
                   <Wand2 className="h-3.5 w-3.5 text-amber-400" />
-                  Layer 3 临时换皮（画法全锁死，只换情绪与表面质感）
+                  Layer 3 临时换皮（核心骨架全锁死，只换情绪与表面质感）
                 </div>
                 <div className="flex items-center gap-2">
                   <button
@@ -330,7 +400,6 @@ export function BrickComposer({
             <h2 className="text-sm font-semibold text-white">拼装导演与内容积木（跨项目通用）</h2>
           </div>
 
-          {/* Subject / Action / Scene inputs + templates */}
           <div className="space-y-4">
             {/* Subject */}
             <div>
@@ -356,18 +425,16 @@ export function BrickComposer({
                 type="text"
                 value={state.subject}
                 onChange={(e) => onChange((prev) => ({ ...prev, subject: e.target.value }))}
-                placeholder="输入主体英文描述（推荐）或点右上角快捷模板，例如：a young woman with short dark hair..."
+                placeholder="输入主体英文描述或点右上角快捷模板…"
                 className="w-full rounded-xl border border-[#272b3b] bg-[#0e1017] px-3.5 py-2.5 text-xs text-white outline-none focus:border-emerald-400"
               />
             </div>
 
-            {/* Action & Scene 2-col */}
+            {/* Action & Scene */}
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
                 <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1">
-                  <label className="text-xs font-medium text-emerald-300">
-                    动作与情绪（Action）
-                  </label>
+                  <label className="text-xs font-medium text-emerald-300">动作与情绪（Action）</label>
                   <div className="flex flex-wrap gap-1">
                     {actionTemplates.map((tpl) => (
                       <button
@@ -459,7 +526,7 @@ export function BrickComposer({
                           compositionId: prev.compositionId === card.id ? null : card.id,
                         }))
                       }
-                      title={card.prompt}
+                      title={card.natural}
                       className={`rounded-xl border p-2.5 text-left transition ${
                         active
                           ? 'border-sky-400 bg-sky-500/15 ring-1 ring-sky-400/40'
@@ -522,7 +589,7 @@ export function BrickComposer({
                           lightingId: prev.lightingId === card.id ? null : card.id,
                         }))
                       }
-                      title={card.prompt}
+                      title={card.natural}
                       className={`rounded-xl border p-2.5 text-left transition ${
                         active
                           ? 'border-amber-400 bg-amber-500/15 ring-1 ring-amber-400/40'
@@ -573,7 +640,7 @@ export function BrickComposer({
                 <div className="space-y-3 border-t border-[#1e2230] p-3.5">
                   <div>
                     <label className="mb-1 block text-[11px] text-slate-400">
-                      画面内要渲染的文字内容（启用后将自动压制「无文字」避坑词）
+                      画面内要渲染的文字内容（启用后将自动暂停「无文字」约束）
                     </label>
                     <input
                       type="text"
@@ -584,7 +651,7 @@ export function BrickComposer({
                           typography: { ...prev.typography, text: e.target.value },
                         }))
                       }
-                      placeholder='例如：MIDNIGHT ECHO 或 2026 LIVE TOUR'
+                      placeholder="例如：MIDNIGHT ECHO 或 2027 LIVE TOUR"
                       className="w-full rounded-lg border border-[#2a2e3f] bg-[#141720] px-3 py-2 text-xs text-white outline-none focus:border-fuchsia-400"
                     />
                   </div>
@@ -653,16 +720,13 @@ export function BrickComposer({
           </div>
         </section>
 
-        {/* STEP 3: Minimal Closed-Source Engine Bar */}
+        {/* STEP 3: Minimal Engine Controls */}
         <section className="rounded-2xl border border-[#242838] bg-[#12141c] p-4 sm:p-5">
           <div className="mb-4 flex items-center gap-2">
             <span className="flex h-5 w-5 items-center justify-center rounded-md bg-rose-500/20 text-[11px] font-bold text-rose-300">
               3
             </span>
-            <h2 className="text-sm font-semibold text-white">极简闭源引擎控制栏</h2>
-            <span className="text-[11px] text-slate-500">
-              砍掉 CFG/Steps/Sampler 杂项，只留 3 个真正起作用的开关
-            </span>
+            <h2 className="text-sm font-semibold text-white">画幅、护栏与参考图锚点槽</h2>
           </div>
 
           <div className="space-y-4">
@@ -691,11 +755,11 @@ export function BrickComposer({
               </div>
             </div>
 
-            {/* Positive Avoid Constraints */}
+            {/* Guardrails / Negative routing */}
             <div>
               <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-slate-300">
                 <ShieldCheck className="h-3.5 w-3.5 text-rose-400" />
-                避坑开关（自动编译为正向英文约束拼到末尾）
+                避坑护栏（Nano Banana 拼正向护栏 · Base/Tag 自动路由至 Negative 框 · Klein 跳过粉红大象）
               </div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {AVOID_CONSTRAINTS.map((item) => {
@@ -704,6 +768,9 @@ export function BrickComposer({
                     item.id === 'avoid_no_text' &&
                     state.typography.enabled &&
                     Boolean(state.typography.text.trim())
+                  const previewTerm = compiled.supportsNegative
+                    ? `NEG: ${item.negativeTerms}`
+                    : item.positiveGuardrail
                   return (
                     <button
                       key={item.id}
@@ -734,8 +801,8 @@ export function BrickComposer({
                           }`}
                         />
                       </div>
-                      <span className="mt-1 font-mono text-[10px] text-slate-400">
-                        {suppressedByTypo ? '（因启用文字排版已自动暂停）' : item.prompt}
+                      <span className="mt-1 line-clamp-1 font-mono text-[10px] text-slate-400">
+                        {suppressedByTypo ? '（因启用文字排版已自动暂停）' : previewTerm}
                       </span>
                     </button>
                   )
@@ -747,21 +814,26 @@ export function BrickComposer({
             <div>
               <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-slate-300">
                 <Layers className="h-3.5 w-3.5 text-amber-400" />
-                参考图挂载槽（出图提醒 · 1 张好锚点图顶 200 字提示词）
+                参考图挂载槽（1 张高质量标准锚点图顶 200 字提示词）
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {(
                   [
-                    { key: 'styleRef', title: '画风锚点图', hint: '选用带封面风格时自动挂载，也可手动拖入' },
-                    { key: 'characterRef', title: '角色设定图', hint: '拖入主角三视图 / 正脸标准立绘' },
+                    {
+                      key: 'styleRef',
+                      title: '画风锚点图',
+                      hint: '选用带封面风格时自动挂载，也可手动拖入',
+                    },
+                    {
+                      key: 'characterRef',
+                      title: '角色设定图',
+                      hint: '拖入主角三视图 / 正脸标准立绘',
+                    },
                   ] as const
                 ).map(({ key, title, hint }) => {
                   const slot = state[key]
                   return (
-                    <div
-                      key={key}
-                      className="rounded-xl border border-[#252938] bg-[#0e1017] p-3"
-                    >
+                    <div key={key} className="rounded-xl border border-[#252938] bg-[#0e1017] p-3">
                       <div className="mb-2 flex items-center justify-between">
                         <span className="text-xs font-semibold text-slate-200">{title}</span>
                         {slot.dataUrl && (
@@ -808,7 +880,7 @@ export function BrickComposer({
                               {slot.fileName || '已挂载参考图'}
                             </div>
                             <p className="mt-0.5 text-[11px] text-slate-400">
-                              复制 Prompt 后，顺手点大图或将原图拖入闭源生图网页即可。
+                              复制 Prompt 后，记得将参考图一并喂给生图模型。
                             </p>
                           </div>
                         </div>
@@ -847,12 +919,12 @@ export function BrickComposer({
       <div className="xl:col-span-4">
         <div className="xl:sticky xl:top-20">
           <PromptInspector
-            title="实战积木 Prompt 编译器"
-            subtitle="按闭源模型最优语序自动拼接：画风 → 主体动作 → 场景构图 → 光影氛围 → 约束"
+            title="实战积木 · 多模型编译器"
+            subtitle="自动按目标模型方言翻译画风、内容与对冲负向词"
             compiled={compiled}
             aspectRatioLabel={state.aspectRatioId}
-            outputFormat={state.outputFormat}
-            onFormatChange={(fmt) => onChange((prev) => ({ ...prev, outputFormat: fmt }))}
+            dialect={state.dialect}
+            onDialectChange={onDialectChange}
             referenceReminders={[
               {
                 label: '画风锚点图',
@@ -867,12 +939,14 @@ export function BrickComposer({
             ]}
             extraTopSlot={
               <div className="flex items-center justify-between rounded-xl border border-[#232736] bg-[#0e1017] px-3 py-2 text-[11px] text-slate-400">
-                <span className="flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-indigo-400" />
-                  <span>{selectedStyle ? selectedStyle.name : '临时自定义风格'}</span>
+                <span className="flex items-center gap-1.5 truncate">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-indigo-400" />
+                  <span className="truncate">
+                    {selectedStyle ? selectedStyle.name : '临时自定义风格'}
+                  </span>
                 </span>
                 {hasReskinOverride && (
-                  <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] text-amber-300">
+                  <span className="shrink-0 rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] text-amber-300">
                     已临时换皮
                   </span>
                 )}

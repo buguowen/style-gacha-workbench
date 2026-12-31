@@ -19,20 +19,23 @@ import {
   Zap,
 } from 'lucide-react'
 import {
-  ALL_SLOT_IDS,
   ASPECT_RATIOS,
   AVOID_CONSTRAINTS,
   CATEGORIES,
   findSelectionConflicts,
   getCardsForSlot,
+  getLayerSlotsForCategory,
+  getSlotMeta,
+  getSlotsForCategory,
   getStyleCard,
   LAYER3_SLOT_IDS,
-  SLOT_META,
 } from '../engine/catalog'
 import { compileStyleGachaPrompt } from '../engine/compiler'
 import { adaptSelectionToCategory, rollStyleSlots } from '../engine/gacha'
 import type {
   CategoryId,
+  CategoryInjectMode,
+  ModelDialect,
   SavedStyleAnchor,
   StyleLockState,
   StyleSelection,
@@ -41,14 +44,23 @@ import type {
 import { CardPickerModal } from './CardPickerModal'
 import { PromptInspector } from './PromptInspector'
 import { SaveStyleModal } from './SaveStyleModal'
+import { XyzExperimentModal } from './XyzExperimentModal'
 
 interface GachaWorkbenchProps {
   categoryId: CategoryId
+  categoryInject: CategoryInjectMode
   selection: StyleSelection
   locks: StyleLockState
-  onCategoryChange: (cat: CategoryId, nextSelection: StyleSelection) => void
+  dialect: ModelDialect
+  onCategoryChange: (
+    cat: CategoryId,
+    nextSelection: StyleSelection,
+    nextLocks: StyleLockState,
+  ) => void
+  onCategoryInjectChange: (mode: CategoryInjectMode) => void
   onSelectionChange: (nextSelection: StyleSelection) => void
   onLocksChange: (nextLocks: StyleLockState) => void
+  onDialectChange: (d: ModelDialect) => void
   onSaveStyle: (anchor: SavedStyleAnchor) => void
   onSendToComposer: () => void
 }
@@ -74,11 +86,15 @@ function CategoryIcon({ name, className }: { name: string; className?: string })
 
 export function GachaWorkbench({
   categoryId,
+  categoryInject,
   selection,
   locks,
+  dialect,
   onCategoryChange,
+  onCategoryInjectChange,
   onSelectionChange,
   onLocksChange,
+  onDialectChange,
   onSaveStyle,
   onSendToComposer,
 }: GachaWorkbenchProps) {
@@ -86,49 +102,62 @@ export function GachaWorkbench({
   const [lastFilteredCount, setLastFilteredCount] = useState(0)
   const [pickerSlot, setPickerSlot] = useState<StyleSlotId | null>(null)
   const [saveModalOpen, setSaveModalOpen] = useState(false)
+  const [xyzSlot, setXyzSlot] = useState<StyleSlotId | null>(null)
+  const [xyzOpen, setXyzOpen] = useState(false)
 
   // XYZ Whiteboard test controls in right rail
   const [useWhiteboard, setUseWhiteboard] = useState(true)
   const [customTestSubject, setCustomTestSubject] = useState('')
   const [aspectRatioId, setAspectRatioId] = useState('1:1')
   const [avoidIds, setAvoidIds] = useState<string[]>(['avoid_no_text', 'avoid_no_watermark'])
-  const [outputFormat, setOutputFormat] = useState<'natural' | 'booru'>('natural')
 
-  const conflicts = useMemo(() => findSelectionConflicts(selection), [selection])
+  const activeSlots = useMemo(() => getSlotsForCategory(categoryId), [categoryId])
+  const layer1Slots = useMemo(() => getLayerSlotsForCategory(categoryId, 1), [categoryId])
+  const layer2Slots = useMemo(() => getLayerSlotsForCategory(categoryId, 2), [categoryId])
+  const layer3Slots = useMemo(() => getLayerSlotsForCategory(categoryId, 3), [categoryId])
+
+  const conflicts = useMemo(
+    () => findSelectionConflicts(selection, categoryId),
+    [selection, categoryId],
+  )
 
   const compiled = useMemo(
     () =>
       compileStyleGachaPrompt({
         categoryId,
+        categoryInject,
         slots: selection,
         useWhiteboardSubject: useWhiteboard,
         customTestSubject,
         avoidIds,
-        aspectRatioId,
-        format: outputFormat,
+        dialect,
       }),
-    [categoryId, selection, useWhiteboard, customTestSubject, avoidIds, aspectRatioId, outputFormat],
+    [categoryId, categoryInject, selection, useWhiteboard, customTestSubject, avoidIds, dialect],
   )
 
   const pureStyleCompiled = useMemo(
     () =>
       compileStyleGachaPrompt({
         categoryId,
+        categoryInject,
         slots: selection,
         useWhiteboardSubject: false,
         customTestSubject: '',
         avoidIds: [],
-        aspectRatioId,
-        format: 'natural',
+        dialect,
       }),
-    [categoryId, selection, aspectRatioId],
+    [categoryId, categoryInject, selection, dialect],
   )
 
-  const lockedCount = ALL_SLOT_IDS.filter((id) => locks[id]).length
+  const lockedCount = activeSlots.filter((id) => Boolean(locks[id])).length
 
   const handleSelectCategory = (nextCat: CategoryId) => {
-    const { selection: adapted } = adaptSelectionToCategory(nextCat, selection, locks)
-    onCategoryChange(nextCat, adapted)
+    const { selection: adapted, locks: nextLocks } = adaptSelectionToCategory(
+      nextCat,
+      selection,
+      locks,
+    )
+    onCategoryChange(nextCat, adapted, nextLocks)
     setRollTick((t) => t + 1)
   }
 
@@ -137,7 +166,7 @@ export function GachaWorkbench({
       categoryId,
       selection,
       locks,
-      ALL_SLOT_IDS,
+      activeSlots,
     )
     onSelectionChange(rolled)
     setLastFilteredCount(filteredConflictsCount)
@@ -168,29 +197,15 @@ export function GachaWorkbench({
   }
 
   const lockCoreLayers = () => {
-    onLocksChange({
-      medium: true,
-      lineart: true,
-      geometry: true,
-      coloring: true,
-      detail: true,
-      palette: false,
-      texture: false,
-      fx: false,
-    })
+    const next: StyleLockState = {}
+    for (const s of activeSlots) {
+      next[s] = getSlotMeta(s).layer !== 3
+    }
+    onLocksChange(next)
   }
 
   const unlockAll = () => {
-    onLocksChange({
-      medium: false,
-      lineart: false,
-      geometry: false,
-      coloring: false,
-      detail: false,
-      palette: false,
-      texture: false,
-      fx: false,
-    })
+    onLocksChange({})
   }
 
   const handleAutoResolveConflicts = () => {
@@ -204,13 +219,32 @@ export function GachaWorkbench({
     onSelectionChange(fixed)
   }
 
+  const openXyzForSlot = (slotId?: StyleSlotId) => {
+    setXyzSlot(slotId ?? layer2Slots[0] ?? activeSlots[0])
+    setXyzOpen(true)
+  }
+
+  const layer2Title =
+    categoryId === 'photography'
+      ? 'Layer 2 · 摄影光学与影调四维（专属正交槽）'
+      : categoryId === 'render_3d'
+        ? 'Layer 2 · 三维材质与造型四维（专属正交槽）'
+        : 'Layer 2 · 画法四维（核心洗练区）'
+
   const renderSlotCard = (slotId: StyleSlotId, compact = false) => {
-    const meta = SLOT_META.find((m) => m.id === slotId)!
+    const meta = getSlotMeta(slotId)
     const card = getStyleCard(selection[slotId])
-    const isLocked = locks[slotId]
+    const isLocked = Boolean(locks[slotId])
     const poolCount = getCardsForSlot(slotId, categoryId).length
     const isConflicting = conflicts.some((c) => c.slotA === slotId || c.slotB === slotId)
     const isOutOfCategory = Boolean(card && !card.categories.includes(categoryId))
+    const cardPhrase = card
+      ? dialect === 'flux_klein'
+        ? card.short
+        : dialect === 'illustrious_tag'
+          ? card.booru
+          : card.natural
+      : ''
 
     return (
       <div
@@ -238,6 +272,14 @@ export function GachaWorkbench({
           </div>
 
           <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              onClick={() => openXyzForSlot(slotId)}
+              title={`对「${meta.name}」生成 XYZ 单变量对照测试`}
+              className="rounded-lg border border-transparent p-1.5 text-slate-400 transition hover:border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-300"
+            >
+              <FlaskConical className="h-3.5 w-3.5" />
+            </button>
             <button
               type="button"
               onClick={() => handleRollSingle(slotId)}
@@ -296,8 +338,8 @@ export function GachaWorkbench({
               </div>
 
               <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-[#1c202e] pt-2">
-                <span className="truncate font-mono text-[10px] text-indigo-300/80">
-                  {card.prompt}
+                <span className="truncate font-mono text-[10px] text-indigo-300/85">
+                  {cardPhrase}
                 </span>
                 <span className="shrink-0 text-[10px] text-slate-500 group-hover:text-indigo-300">
                   选卡({poolCount})
@@ -318,16 +360,45 @@ export function GachaWorkbench({
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
       {/* Left Main Area (8 cols) */}
       <div className="flex flex-col gap-5 xl:col-span-8">
-        {/* Layer 0: Category Chassis Filter */}
+        {/* Layer 0: Category Chassis Filter + Anti-Hijack Injection Control */}
         <section className="rounded-2xl border border-[#242838] bg-[#12141c] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-md bg-indigo-500/20 px-2 py-0.5 text-[11px] font-semibold text-indigo-300">
-                Layer 0 · 大类预设开关
+                Layer 0 · 领域底盘（动态切槽 + 过滤）
               </span>
               <span className="text-xs text-slate-400">
-                先定底层视觉世界观，自动屏蔽不兼容的下层卡片
+                切换 3D / 摄影会自动启用该领域专属正交槽位
               </span>
+            </div>
+
+            {/* Worldview Injection Strength Toggle */}
+            <div className="flex items-center gap-1.5 text-[11px]">
+              <span className="text-slate-500" title="关闭可防止大类先验词（如 anime）强行拉出黑线覆盖 Layer 2 无线画法">
+                大类词注入：
+              </span>
+              <div className="flex rounded-lg border border-[#282c3c] bg-[#0d0f15] p-0.5">
+                {(
+                  [
+                    { id: 'off', label: '纯过滤(推荐)' },
+                    { id: 'soft', label: '弱锚定' },
+                    { id: 'strong', label: '强锚定' },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => onCategoryInjectChange(opt.id)}
+                    className={`whitespace-nowrap rounded-md px-2 py-0.5 font-medium transition ${
+                      categoryInject === opt.id
+                        ? 'bg-indigo-500/25 text-indigo-200'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -355,7 +426,7 @@ export function GachaWorkbench({
                     <CategoryIcon name={cat.icon} className="h-4 w-4" />
                   </div>
                   <div className="text-xs font-semibold text-white">{cat.name}</div>
-                  <div className="mt-0.5 text-[10px] text-slate-400 line-clamp-1">{cat.nameEn}</div>
+                  <div className="mt-0.5 line-clamp-1 text-[10px] text-slate-400">{cat.nameEn}</div>
                 </button>
               )
             })}
@@ -383,7 +454,6 @@ export function GachaWorkbench({
               type="button"
               onClick={handleRollLayer3}
               className="flex items-center gap-1.5 rounded-xl border border-amber-500/35 bg-amber-500/10 px-3.5 py-2.5 text-xs font-medium text-amber-200 transition hover:bg-amber-500/20"
-              title="锁死画法，只洗练 Layer 3（配色 / 纹理 / 氛围）"
             >
               <Wand2 className="h-3.5 w-3.5" />
               只抽换皮 (L3)
@@ -391,12 +461,21 @@ export function GachaWorkbench({
 
             <button
               type="button"
+              onClick={() => openXyzForSlot()}
+              className="flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-emerald-200 transition hover:bg-emerald-500/20"
+              title="锁死其余 7 槽，对单一维度一键生成控制变量测试批次"
+            >
+              <FlaskConical className="h-3.5 w-3.5" />
+              XYZ 单变量对照
+            </button>
+
+            <button
+              type="button"
               onClick={lockCoreLayers}
               className="flex items-center gap-1.5 rounded-xl border border-[#2c3144] bg-[#191d2a] px-3 py-2.5 text-xs text-slate-300 transition hover:border-amber-400/40 hover:text-amber-200"
-              title="一键锁定 Layer 1 工具 + Layer 2 画法四维，专注测试不同换皮"
             >
               <Lock className="h-3.5 w-3.5" />
-              锁死画法 (L1+L2)
+              锁死核心 (L1+L2)
             </button>
 
             {lockedCount > 0 && (
@@ -418,14 +497,13 @@ export function GachaWorkbench({
               className="flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25"
             >
               <BookmarkPlus className="h-4 w-4" />
-              保存为我的风格
+              保存锚点
             </button>
 
             <button
               type="button"
               onClick={onSendToComposer}
               className="flex items-center gap-1.5 rounded-xl border border-[#31374d] bg-[#1b1f2e] px-3.5 py-2.5 text-xs font-medium text-slate-200 transition hover:border-indigo-400/50 hover:text-white"
-              title="把当前抽到的风格直接带去积木复用模式拼图"
             >
               去积木复用
               <ArrowRight className="h-3.5 w-3.5" />
@@ -440,9 +518,7 @@ export function GachaWorkbench({
               <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
               <span>
                 检测到手动组合存在互斥词：
-                {conflicts
-                  .map((c) => `「${c.cardA.name}」×「${c.cardB.name}」`)
-                  .join('；')}
+                {conflicts.map((c) => `「${c.cardA.name}」×「${c.cardB.name}」`).join('；')}
               </span>
             </div>
             <button
@@ -458,48 +534,46 @@ export function GachaWorkbench({
         {lastFilteredCount > 0 && conflicts.length === 0 && (
           <div className="flex items-center justify-between rounded-xl border border-[#222636] bg-[#11131b] px-3.5 py-2 text-[11px] text-slate-400">
             <span>
-              互斥引擎生效：本次抽卡已自动拦截 <strong className="text-indigo-300">{lastFilteredCount}</strong> 个互相打架的候选词条
+              互斥引擎生效：本次抽卡自动拦截{' '}
+              <strong className="text-indigo-300">{lastFilteredCount}</strong> 个冲突候选词
             </span>
-            <span className="text-slate-500">点击任意卡片正文可手动选卡</span>
+            <span className="text-slate-500">点击卡片右上角烧瓶图标可做单槽 XYZ 批量对照</span>
           </div>
         )}
 
-        {/* Layer 1: Medium */}
+        {/* Layer 1 */}
         <section>
           <div className="mb-2.5 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-sky-400" />
               <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
-                Layer 1 · 绘制工具（物理媒介）
+                Layer 1 · 物理媒介 / 成像载体
               </h2>
             </div>
-            <span className="text-[11px] text-slate-500">决定用什么工具画在什么载体上</span>
+            <span className="text-[11px] text-slate-500">决定画材、渲染引擎或胶片机身的底层物理逻辑</span>
           </div>
-          <div className="grid grid-cols-1">{renderSlotCard('medium')}</div>
+          <div className="grid grid-cols-1">{layer1Slots.map((s) => renderSlotCard(s))}</div>
         </section>
 
-        {/* Layer 2: 4 Orthogonal Dimensions */}
+        {/* Layer 2 (Dynamic per domain!) */}
         <section>
           <div className="mb-2.5 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-indigo-400" />
               <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
-                Layer 2 · 画法四维（核心洗练区）
+                {layer2Title}
               </h2>
             </div>
             <span className="text-[11px] text-slate-500">
-              线条 / 几何 / 上色 / 繁简 严格正交，互不串味
+              {layer2Slots.map((s) => getSlotMeta(s).name).join(' / ')} 严格正交
             </span>
           </div>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            {renderSlotCard('lineart')}
-            {renderSlotCard('geometry')}
-            {renderSlotCard('coloring')}
-            {renderSlotCard('detail')}
+            {layer2Slots.map((s) => renderSlotCard(s))}
           </div>
         </section>
 
-        {/* Layer 3: Reskin Module */}
+        {/* Layer 3 */}
         <section>
           <div className="mb-2.5 flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -513,9 +587,7 @@ export function GachaWorkbench({
             </span>
           </div>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-            {renderSlotCard('palette', true)}
-            {renderSlotCard('texture', true)}
-            {renderSlotCard('fx', true)}
+            {layer3Slots.map((s) => renderSlotCard(s, true))}
           </div>
         </section>
       </div>
@@ -524,12 +596,12 @@ export function GachaWorkbench({
       <div className="xl:col-span-4">
         <div className="xl:sticky xl:top-20">
           <PromptInspector
-            title="抽卡试跑 Prompt 编译器"
-            subtitle="复制后直接粘贴到 Nano Banana / FLUX 试跑画风"
+            title="抽卡试跑 · 多模型编译器"
+            subtitle="切换下方模型方言，自动适配词量与负向对冲框"
             compiled={compiled}
             aspectRatioLabel={aspectRatioId}
-            outputFormat={outputFormat}
-            onFormatChange={setOutputFormat}
+            dialect={dialect}
+            onDialectChange={onDialectChange}
             extraTopSlot={
               <div className="space-y-3 rounded-xl border border-[#232736] bg-[#0e1017] p-3">
                 {/* XYZ Control Variable Switch */}
@@ -557,7 +629,7 @@ export function GachaWorkbench({
 
                 {useWhiteboard ? (
                   <p className="text-[11px] leading-relaxed text-slate-400">
-                    已开启控制变量法：固定「中性影棚短发白T女生」，专心对比不同画风词条的真实视觉增量。
+                    已锁白板主体（Klein 模式下自动切短句），便于控制变量纯看画风增量。
                   </p>
                 ) : (
                   <input
@@ -573,7 +645,7 @@ export function GachaWorkbench({
                 <div className="border-t border-[#1e2230] pt-2.5">
                   <div className="mb-1.5 flex items-center gap-1.5 text-[11px] text-slate-400">
                     <SlidersHorizontal className="h-3 w-3" />
-                    试跑画幅与避坑约束
+                    试跑画幅与避坑护栏
                   </div>
                   <div className="mb-2 flex flex-wrap gap-1">
                     {ASPECT_RATIOS.slice(0, 4).map((ar) => (
@@ -628,6 +700,7 @@ export function GachaWorkbench({
         slotId={pickerSlot}
         categoryId={categoryId}
         selection={selection}
+        dialect={dialect}
         onSelect={(slot, cardId) => onSelectionChange({ ...selection, [slot]: cardId })}
         onClose={() => setPickerSlot(null)}
       />
@@ -635,10 +708,24 @@ export function GachaWorkbench({
       <SaveStyleModal
         open={saveModalOpen}
         categoryId={categoryId}
+        categoryInject={categoryInject}
         slots={selection}
-        defaultCorePrompt={pureStyleCompiled.fullPrompt}
+        defaultCorePrompt={pureStyleCompiled.positivePrompt}
         onSave={onSaveStyle}
         onClose={() => setSaveModalOpen(false)}
+      />
+
+      <XyzExperimentModal
+        open={xyzOpen}
+        initialSlot={xyzSlot}
+        categoryId={categoryId}
+        categoryInject={categoryInject}
+        baseSlots={selection}
+        useWhiteboardSubject={useWhiteboard}
+        customTestSubject={customTestSubject}
+        avoidIds={avoidIds}
+        dialect={dialect}
+        onClose={() => setXyzOpen(false)}
       />
     </div>
   )

@@ -9,8 +9,11 @@ export type CategoryId =
 export type StyleSlotId =
   | 'medium'
   | 'lineart'
+  | 'shader'
+  | 'optics'
   | 'geometry'
   | 'coloring'
+  | 'tone_curve'
   | 'detail'
   | 'palette'
   | 'texture'
@@ -18,13 +21,25 @@ export type StyleSlotId =
 
 export type StyleLayer = 1 | 2 | 3
 
+export type ModelDialect =
+  | 'nano_banana'
+  | 'flux_klein'
+  | 'flux_base'
+  | 'illustrious_tag'
+
+export type CategoryInjectMode = 'off' | 'soft' | 'strong'
+
 export interface CategoryPreset {
   id: CategoryId
   name: string
   nameEn: string
   desc: string
-  prompt: string
-  booru_tags: string
+  /** Ordered domain-native slot IDs (Layer 1 + Layer 2 + Layer 3) */
+  schemaSlots: StyleSlotId[]
+  /** Optional style anchor wording when CategoryInjectMode !== 'off' */
+  short: string
+  natural: string
+  booru: string
   accent: string
   icon: string
 }
@@ -45,8 +60,14 @@ export interface StyleCard {
   name: string
   nameEn: string
   desc: string
-  prompt: string
-  booru_tags?: string
+  /** Compact high-density pure-positive phrase for CFG=1 distilled models (FLUX.2 Klein / Turbo) */
+  short: string
+  /** Rich natural-language pure-positive phrase for Cloud Multimodal (Nano Banana) & Base models */
+  natural: string
+  /** Standard Booru tags for Illustrious-XL / Anima */
+  booru: string
+  /** Counter-terms emitted ONLY to models with a true Negative Prompt channel (Base / Illustrious) */
+  negative?: string
   categories: CategoryId[]
   conflicts: string[]
   swatches?: string[]
@@ -61,8 +82,9 @@ export interface DirectorCard {
   name: string
   nameEn: string
   desc: string
-  prompt: string
-  booru_tags?: string
+  short: string
+  natural: string
+  booru: string
   accent?: string
 }
 
@@ -100,17 +122,21 @@ export interface AvoidConstraintOption {
   id: string
   name: string
   desc: string
-  prompt: string
+  /** Positive guardrail phrase for Cloud Multimodal (Nano Banana) */
+  positiveGuardrail: string
+  /** True negative keywords for CFG>1 models (FLUX Base / Illustrious) */
+  negativeTerms: string
   defaultEnabled?: boolean
 }
 
-export type StyleSelection = Record<StyleSlotId, string | null>
-export type StyleLockState = Record<StyleSlotId, boolean>
+export type StyleSelection = Partial<Record<StyleSlotId, string | null>>
+export type StyleLockState = Partial<Record<StyleSlotId, boolean>>
 
 export interface SavedStyleAnchor {
   id: string
   name: string
   categoryId: CategoryId
+  categoryInject: CategoryInjectMode
   slots: StyleSelection
   coverImage?: string
   /** 资产三件套元数据 */
@@ -129,9 +155,13 @@ export interface ReferenceAnchorSlot {
   note?: string
 }
 
+export type StyleDriveMode = 'text_only' | 'ref_image_lead'
+
 export interface ComposerState {
   selectedStyleId: string | null
+  styleDriveMode: StyleDriveMode
   categoryId: CategoryId
+  categoryInject: CategoryInjectMode
   styleSlots: StyleSelection
   /** 单独覆盖 Layer 3 换皮，不改动基础风格锚点 */
   reskinOverrides: Partial<Record<'palette' | 'texture' | 'fx', string | null>>
@@ -145,12 +175,11 @@ export interface ComposerState {
   avoidIds: string[]
   styleRef: ReferenceAnchorSlot
   characterRef: ReferenceAnchorSlot
-  outputFormat: 'natural' | 'booru'
+  dialect: ModelDialect
 }
 
 export interface WorkspaceBackup {
-  version: 1
+  version: 2
   exportedAt: string
   savedStyles: SavedStyleAnchor[]
-  customTemplates?: ContentTemplate[]
 }

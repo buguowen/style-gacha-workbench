@@ -6,8 +6,9 @@
       "name": "电影感特写",
       "nameEn": "Cinematic Close-Up",
       "desc": "聚焦眼神与微表情，高情感冲击力",
-      "prompt": "intimate cinematic close-up shot focusing tightly on expression and eyes, shallow depth of field",
-      "booru_tags": "close-up, portrait, shallow depth of field"
+      "short": "intimate cinematic close-up shot focusing tightly on",
+      "natural": "intimate cinematic close-up shot focusing tightly on expression and eyes, shallow depth of field",
+      "booru": "close-up, portrait, shallow depth of field"
     },
     {
       "id": "comp_waist_up",
@@ -15,8 +16,9 @@
       "name": "半身立绘视角",
       "nameEn": "Waist-Up Character Shot",
       "desc": "兼顾面部表情、手势与上半身服饰细节，游戏立绘黄金构图",
-      "prompt": "crisp waist-up medium shot balancing facial expression, posture, and upper-body costume details",
-      "booru_tags": "upper body, cowboy shot"
+      "short": "crisp waist-up medium shot balancing facial expression",
+      "natural": "crisp waist-up medium shot balancing facial expression, posture, and upper-body costume details",
+      "booru": "upper body, cowboy shot"
     },
     {
       "id": "comp_low_angle_hero",
@@ -24,8 +26,9 @@
       "name": "压迫感低角度仰拍",
       "nameEn": "Dramatic Low-Angle Hero Shot",
       "desc": "相机贴地仰望主体，赋予强大气场、高大感与史诗张力",
-      "prompt": "dramatic low-angle worm's-eye view looking upward at the subject for towering heroic presence",
-      "booru_tags": "from below, low angle"
+      "short": "dramatic low-angle worm's-eye view looking upward at",
+      "natural": "dramatic low-angle worm's-eye view looking upward at the subject for towering heroic presence",
+      "booru": "from below, low angle"
     },
     {
       "id": "comp_high_angle_bird",
@@ -33,8 +36,9 @@
       "name": "戏剧性大俯拍",
       "nameEn": "Sweeping High-Angle Shot",
       "desc": "高空俯瞰视角，展现空间压迫、孤独感或复杂环境布局",
-      "prompt": "sweeping high-angle bird's-eye perspective looking sharply downward across the scene",
-      "booru_tags": "from above, high angle"
+      "short": "sweeping high-angle bird's-eye perspective looking sharply downward",
+      "natural": "sweeping high-angle bird's-eye perspective looking sharply downward across the scene",
+      "booru": "from above, high angle"
     },
     {
       "id": "comp_dutch_angle",
@@ -42,8 +46,9 @@
       "name": "动感荷兰角（倾斜）",
       "nameEn": "Dynamic Dutch Angle",
       "desc": "地平线刻意大幅倾斜，制造不安、爆发、摇滚或高速战斗动感",
-      "prompt": "energetic Dutch-angle tilted horizon composition creating immediate tension and kinetic momentum",
-      "booru_tags": "dutch angle, tilted frame"
+      "short": "energetic Dutch-angle tilted horizon composition creating immediate",
+      "natural": "energetic Dutch-angle tilted horizon composition creating immediate tension and kinetic momentum",
+      "booru": "dutch angle, tilted frame"
     },
     {
       "id": "comp_foreground_depth",
@@ -51,8 +56,9 @@
       "name": "前景遮挡纵深",
       "nameEn": "Layered Foreground Depth",
       "desc": "借虚化前景物件偷窥/框住主体，电影叙事感与空间层次瞬间拉满",
-      "prompt": "layered depth composition peeking past soft out-of-focus foreground elements to frame the subject",
-      "booru_tags": "foreground blur, depth of field, framed composition"
+      "short": "layered depth composition peeking past soft out-of-focus",
+      "natural": "layered depth composition peeking past soft out-of-focus foreground elements to frame the subject",
+      "booru": "foreground blur, depth of field, framed composition"
     },
     {
       "id": "comp_rule_of_thirds_space",
@@ -60,8 +66,9 @@
       "name": "三分法极简留白",
       "nameEn": "Rule of Thirds Negative Space",
       "desc": "主体偏置三分点，大片留白适合加标题字或营造孤独意境",
-      "prompt": "off-center rule-of-thirds composition with expansive clean negative space opposite the subject",
-      "booru_tags": "rule of thirds, negative space, off-center"
+      "short": "off-center rule-of-thirds composition with expansive clean negative",
+      "natural": "off-center rule-of-thirds composition with expansive clean negative space opposite the subject",
+      "booru": "rule of thirds, negative space, off-center"
     },
     {
       "id": "comp_wide_fisheye",
@@ -69,8 +76,9 @@
       "name": "超广角鱼眼张力",
       "nameEn": "Ultra-Wide Fisheye Tension",
       "desc": "近大远小强烈桶形透视，伸手/踢腿/街头潮流极具冲击力",
-      "prompt": "extreme ultra-wide fisheye lens perspective with dramatic foreshortening pulling the foreground toward the viewer",
-      "booru_tags": "fisheye, wide angle, foreshortening"
+      "short": "extreme ultra-wide fisheye lens perspective with dramatic",
+      "natural": "extreme ultra-wide fisheye lens perspective with dramatic foreshortening pulling the foreground toward the viewer",
+      "booru": "fisheye, wide angle, foreshortening"
     },
     {
       "id": "comp_symmetry_altar",
@@ -78,8 +86,9 @@
       "name": "绝对中心对称仪式感",
       "nameEn": "Sacred Central Symmetry",
       "desc": "韦斯·安德森/宗教感中心构图，庄严、神圣或悬疑感极强",
-      "prompt": "perfectly balanced centered symmetrical composition with commanding architectural alignment",
-      "booru_tags": "symmetrical composition, centered"
+      "short": "perfectly balanced centered symmetrical composition with commanding",
+      "natural": "perfectly balanced centered symmetrical composition with commanding architectural alignment",
+      "booru": "symmetrical composition, centered"
     },
     {
       "id": "comp_over_shoulder",
@@ -87,8 +96,9 @@
       "name": "过肩/背影叙事镜头",
       "nameEn": "Over-the-Shoulder Narrative",
       "desc": "贴近角色肩后望向远方，极强代入感，PV 分镜高频王牌",
-      "prompt": "immersive over-the-shoulder perspective from behind the subject looking out into the wider world",
-      "booru_tags": "from behind, over the shoulder, back view"
+      "short": "immersive over-the-shoulder perspective from behind subject looking",
+      "natural": "immersive over-the-shoulder perspective from behind the subject looking out into the wider world",
+      "booru": "from behind, over the shoulder, back view"
     },
     {
       "id": "comp_epic_wide_establishing",
@@ -96,8 +106,9 @@
       "name": "史诗大远景（人小景大）",
       "nameEn": "Epic Establishing Wide Shot",
       "desc": "渺小人物衬托宏伟世界观，开篇定场与壁纸首选",
-      "prompt": "vast epic establishing wide shot where a small figure emphasizes the monumental scale of the environment",
-      "booru_tags": "wide shot, scenery, small figure"
+      "short": "vast epic establishing wide shot where small",
+      "natural": "vast epic establishing wide shot where a small figure emphasizes the monumental scale of the environment",
+      "booru": "wide shot, scenery, small figure"
     },
     {
       "id": "comp_natural_frame",
@@ -105,8 +116,129 @@
       "name": "画中画框式构图",
       "nameEn": "Frame-Within-a-Frame",
       "desc": "用门窗、拱门、列车车厢自然框住主体，故事感满满",
-      "prompt": "deliberate frame-within-a-frame composition using surrounding architectural borders to enclose the subject",
-      "booru_tags": "framed, doorway framing, cinematic composition"
+      "short": "deliberate frame-within-a-frame composition using surrounding architectural borders",
+      "natural": "deliberate frame-within-a-frame composition using surrounding architectural borders to enclose the subject",
+      "booru": "framed, doorway framing, cinematic composition"
+    },
+    {
+      "id": "comp_extreme_eye_macro",
+      "type": "composition",
+      "name": "极致眼神/局部微距",
+      "nameEn": "Extreme Macro Insert",
+      "desc": "极近距离截取双眸、手指或关键道具，悬念与情感爆发力拉满",
+      "short": "dramatic extreme macro close-up crop focusing intensely",
+      "natural": "dramatic extreme macro close-up crop focusing intensely on an eye, hand gesture, or pivotal detail",
+      "booru": "extreme close-up, macro, eyes focus"
+    },
+    {
+      "id": "comp_full_body_dynamic",
+      "type": "composition",
+      "name": "全身动态造型立绘",
+      "nameEn": "Full-Body Dynamic Action",
+      "desc": "完整呈现头到脚的动态轮廓与服装剪影，角色展示与战斗海报首选",
+      "short": "complete full-body action framing showcasing dynamic head-to-toe silhouette",
+      "natural": "complete full-body action framing showcasing dynamic head-to-toe silhouette, footwear, and flowing garments",
+      "booru": "full body, dynamic pose"
+    },
+    {
+      "id": "comp_cowboy_shot",
+      "type": "composition",
+      "name": "美式牛仔七分身",
+      "nameEn": "Cowboy Mid-Thigh Shot",
+      "desc": "截取膝盖/大腿以上，兼顾拔刀/持枪手势与角色强大气场",
+      "short": "classic cowboy medium-wide shot framed from mid-thigh",
+      "natural": "classic cowboy medium-wide shot framed from mid-thigh upward highlighting stance, belt gear, and confidence",
+      "booru": "cowboy shot, thigh up"
+    },
+    {
+      "id": "comp_bird_topdown",
+      "type": "composition",
+      "name": "90° 上帝垂直俯视",
+      "nameEn": "Top-Down Flat-Lay View",
+      "desc": "完全垂直俯拍地面/床铺/草坪，极具几何平面美感与文艺抒情感",
+      "short": "strict ninety-degree top-down bird's-eye view looking straight",
+      "natural": "strict ninety-degree top-down bird's-eye view looking straight downward into a flat geometric arrangement",
+      "booru": "top-down, bird's-eye view, flat lay"
+    },
+    {
+      "id": "comp_reflection_mirror",
+      "type": "composition",
+      "name": "水洼/镜面双生倒影",
+      "nameEn": "Mirror & Puddle Reflection",
+      "desc": "借积水、玻璃或镜子映射角色另一面，双重隐喻与电影质感绝佳",
+      "short": "poetic reflective composition capturing subject alongside crisp",
+      "natural": "poetic reflective composition capturing the subject alongside a crisp mirror or rain-puddle double image",
+      "booru": "reflection, mirror, puddle reflection"
+    },
+    {
+      "id": "comp_diagonal_leading",
+      "type": "composition",
+      "name": "强对角线引导透视",
+      "nameEn": "Diagonal Leading Lines",
+      "desc": "借助铁轨、楼梯、屋檐斜线将目光如箭般锁向视觉焦点",
+      "short": "dynamic composition anchored by bold diagonal leading",
+      "natural": "dynamic composition anchored by bold diagonal leading lines sweeping directly toward the focal subject",
+      "booru": "leading lines, diagonal composition, perspective"
+    },
+    {
+      "id": "comp_two_shot_confront",
+      "type": "composition",
+      "name": "双人对峙正反张力",
+      "nameEn": "Two-Shot Confrontation",
+      "desc": "左右或前后双人形成戏剧对抗或情感呼应，叙事感瞬间爆棚",
+      "short": "tense cinematic two-shot balancing two opposing silhouettes",
+      "natural": "tense cinematic two-shot balancing two opposing silhouettes across the frame in dramatic confrontation",
+      "booru": "two-shot, facing each other, confrontation"
+    },
+    {
+      "id": "comp_silhouette_horizon",
+      "type": "composition",
+      "name": "极低地平线苍穹留白",
+      "nameEn": "Low-Horizon Vast Sky",
+      "desc": "地平线压至画面底端五分之一，巨幅云海与星空带来震撼宏大感",
+      "short": "expansive low-horizon composition where towering skies and",
+      "natural": "expansive low-horizon composition where towering skies and cloudscapes dominate eighty percent of the frame",
+      "booru": "low horizon, vast sky, cloudscape"
+    },
+    {
+      "id": "comp_split_screen_panel",
+      "type": "composition",
+      "name": "漫画/海报切割分镜",
+      "nameEn": "Graphic Split-Panel Layout",
+      "desc": "几何斜条分割多视角或特写叠加，极富现代潮流与 PV 剪辑节奏感",
+      "short": "stylized graphic split-panel layout slicing multiple dramatic",
+      "natural": "stylized graphic split-panel layout slicing multiple dramatic angles cleanly across a bold unified frame",
+      "booru": "split screen, comic panel, inset"
+    },
+    {
+      "id": "comp_isometric_cutaway",
+      "type": "composition",
+      "name": "等距箱庭剖面视角",
+      "nameEn": "Isometric Cutaway Diorama",
+      "desc": "如同切开一座精致迷你房间/建筑，一眼纵览丰富生活细节",
+      "short": "elevated isometric cutaway diorama angle revealing tidy",
+      "natural": "elevated isometric cutaway diorama angle revealing a tidy cross-section of interior storytelling details",
+      "booru": "isometric, cutaway, diorama view"
+    },
+    {
+      "id": "comp_peeking_pov",
+      "type": "composition",
+      "name": "第一人称主观沉浸视角",
+      "nameEn": "First-Person POV Shot",
+      "desc": "观众化身画中交互对象，强亲密感或强危机压迫代入体验",
+      "short": "immersive first-person POV angle directly engaging viewer",
+      "natural": "immersive first-person POV angle directly engaging the viewer as an immediate participant in the moment",
+      "booru": "pov, first person view, looking at viewer"
+    },
+    {
+      "id": "comp_spiral_golden",
+      "type": "composition",
+      "name": "黄金螺旋向心聚拢",
+      "nameEn": "Golden Spiral Flow",
+      "desc": "借披风、藤蔓、发丝或烟雾形成优雅螺旋动势，牢牢吸住视线",
+      "short": "graceful golden-spiral composition using swirling fabric",
+      "natural": "graceful golden-spiral composition using swirling fabric, hair, or architectural curves to pull focus inward",
+      "booru": "swirling composition, curved lines, golden ratio"
     }
   ],
   "lightings": [
@@ -116,8 +248,9 @@
       "name": "强烈逆光轮廓光（Rim Light）",
       "nameEn": "Dramatic Rim Backlight",
       "desc": "主光源从背后打来，在发丝和肩线勾勒出耀眼发亮的金/白边",
-      "prompt": "illuminated by intense dramatic backlighting that carves a glowing rim-light halo along hair and silhouette edges",
-      "booru_tags": "backlighting, rim light"
+      "short": "intense dramatic backlighting that carves glowing rim-light",
+      "natural": "illuminated by intense dramatic backlighting that carves a glowing rim-light halo along hair and silhouette edges",
+      "booru": "backlighting, rim light"
     },
     {
       "id": "light_god_rays",
@@ -125,8 +258,9 @@
       "name": "神圣丁达尔光束（God Rays）",
       "nameEn": "Volumetric Tyndall God Rays",
       "desc": "斜射光柱穿透空气尘埃或云隙，史诗感与神圣感爆棚",
-      "prompt": "pierced by sweeping volumetric Tyndall light beams slanting visibly through the atmospheric air",
-      "booru_tags": "god rays, volumetric lighting, sunbeams"
+      "short": "pierced by sweeping volumetric Tyndall light beams",
+      "natural": "pierced by sweeping volumetric Tyndall light beams slanting visibly through the atmospheric air",
+      "booru": "god rays, volumetric lighting, sunbeams"
     },
     {
       "id": "light_overcast_diffuse",
@@ -134,8 +268,9 @@
       "name": "柔和阴天散射光",
       "nameEn": "Soft Overcast Diffused Light",
       "desc": "无生硬投影，全局均匀柔和，最适合展示色彩微妙层次与静谧情绪",
-      "prompt": "wrapped in gentle, even overcast diffused daylight with soft shadowless ambient clarity",
-      "booru_tags": "soft lighting, overcast light, diffused light"
+      "short": "wrapped in gentle",
+      "natural": "wrapped in gentle, even overcast diffused daylight with soft shadowless ambient clarity",
+      "booru": "soft lighting, overcast light, diffused light"
     },
     {
       "id": "light_silhouette_contra",
@@ -143,8 +278,9 @@
       "name": "高对比剪影背光",
       "nameEn": "High-Contrast Silhouette Light",
       "desc": "极亮背景与深暗主体剪影碰撞，神秘、决绝、剧场感拉满",
-      "prompt": "set against a blazing bright backdrop casting the subject into a bold high-contrast partial silhouette",
-      "booru_tags": "silhouette, high contrast backlighting"
+      "short": "set against blazing bright backdrop casting subject",
+      "natural": "set against a blazing bright backdrop casting the subject into a bold high-contrast partial silhouette",
+      "booru": "silhouette, high contrast backlighting"
     },
     {
       "id": "light_warm_cool_split",
@@ -152,8 +288,9 @@
       "name": "冷暖双光源剧场光",
       "nameEn": "Dual Warm-Cool Split Lighting",
       "desc": "一侧暖橘/琥珀主光 + 另一侧冷青/蓝补光，立体感与高级感双杀",
-      "prompt": "sculpted by cinematic split dual-tone lighting with warm amber key light on one side and cool cyan fill light on the other",
-      "booru_tags": "split lighting, warm and cool light, bi-color lighting"
+      "short": "sculpted by cinematic split dual-tone lighting with",
+      "natural": "sculpted by cinematic split dual-tone lighting with warm amber key light on one side and cool cyan fill light on the other",
+      "booru": "split lighting, warm and cool light, bi-color lighting"
     },
     {
       "id": "light_golden_hour",
@@ -161,8 +298,9 @@
       "name": "黄昏黄金时刻斜射",
       "nameEn": "Golden Hour Low Sun",
       "desc": "日落前超低角度炽暖斜光，拉长投影，青春与告别氛围杀手锏",
-      "prompt": "drenched in low-angle golden hour sunset rays casting warm amber highlights and long stretched shadows",
-      "booru_tags": "golden hour, sunset lighting, warm sunlight"
+      "short": "drenched in low-angle golden hour sunset rays",
+      "natural": "drenched in low-angle golden hour sunset rays casting warm amber highlights and long stretched shadows",
+      "booru": "golden hour, sunset lighting, warm sunlight"
     },
     {
       "id": "light_neon_bounce",
@@ -170,8 +308,9 @@
       "name": "霓虹街景多彩反光",
       "nameEn": "Wet Neon Street Reflections",
       "desc": "来自周围灯牌与湿润地面的粉青紫彩色环境反射光",
-      "prompt": "lit by vibrant multi-colored neon signage and shimmering wet-surface reflections across the night air",
-      "booru_tags": "neon lights, colorful reflections, night lighting"
+      "short": "lit by vibrant multi-colored neon signage and",
+      "natural": "lit by vibrant multi-colored neon signage and shimmering wet-surface reflections across the night air",
+      "booru": "neon lights, colorful reflections, night lighting"
     },
     {
       "id": "light_rembrandt_side",
@@ -179,8 +318,9 @@
       "name": "伦勃朗剧场侧光",
       "nameEn": "Chiaroscuro Rembrandt Side Light",
       "desc": "经典 45 度硬朗侧主光，在暗部脸颊留出标志性亮三角，厚重高级",
-      "prompt": "modeled by moody chiaroscuro Rembrandt side lighting carving deep sculpted shadows and a bright cheek triangle",
-      "booru_tags": "chiaroscuro, side lighting, dramatic shadows"
+      "short": "modeled by moody chiaroscuro Rembrandt side lighting",
+      "natural": "modeled by moody chiaroscuro Rembrandt side lighting carving deep sculpted shadows and a bright cheek triangle",
+      "booru": "chiaroscuro, side lighting, dramatic shadows"
     },
     {
       "id": "light_top_spotlight",
@@ -188,8 +328,9 @@
       "name": "头顶聚光灯舞台感",
       "nameEn": "Overhead Stage Spotlight",
       "desc": "单一垂直强光束从正上方砸落，周围隐入深暗，焦点极其集中",
-      "prompt": "isolated beneath a piercing vertical overhead spotlight surrounded by deep theatrical darkness",
-      "booru_tags": "spotlight, top lighting, dramatic stage light"
+      "short": "isolated beneath piercing vertical overhead spotlight surrounded",
+      "natural": "isolated beneath a piercing vertical overhead spotlight surrounded by deep theatrical darkness",
+      "booru": "spotlight, top lighting, dramatic stage light"
     },
     {
       "id": "light_moonlit_night",
@@ -197,8 +338,9 @@
       "name": "清冷月光与星辉",
       "nameEn": "Silvery Moonlight Glow",
       "desc": "幽蓝清冷的高空月色漫射，静谧空灵的奇幻夜戏光感",
-      "prompt": "bathed in cool silvery moonlight and faint celestial ambient glow across dark nocturnal shadows",
-      "booru_tags": "moonlight, night atmosphere, cool blue light"
+      "short": "cool silvery moonlight and faint celestial ambient",
+      "natural": "bathed in cool silvery moonlight and faint celestial ambient glow across dark nocturnal shadows",
+      "booru": "moonlight, night atmosphere, cool blue light"
     },
     {
       "id": "light_window_blinds",
@@ -206,8 +348,9 @@
       "name": "窗格/百叶窗条纹光影",
       "nameEn": "Window Blinds Striped Shadows",
       "desc": "强烈几何条纹阴影切割人物与墙面，悬疑、复古或文艺感极强",
-      "prompt": "sliced by crisp geometric light-and-shadow stripes cast through Venetian window blinds",
-      "booru_tags": "venetian blinds shadow, striped lighting, dappled window light"
+      "short": "sliced by crisp geometric light-and-shadow stripes cast",
+      "natural": "sliced by crisp geometric light-and-shadow stripes cast through Venetian window blinds",
+      "booru": "venetian blinds shadow, striped lighting, dappled window light"
     },
     {
       "id": "light_water_caustics",
@@ -215,8 +358,129 @@
       "name": "水波焦散折射光",
       "nameEn": "Shimmering Water Caustics",
       "desc": "波光粼粼的水面折射网状光纹，清凉梦幻的夏日/水下神级光效",
-      "prompt": "dappled with dancing turquoise water caustic light patterns refracting organically across surfaces",
-      "booru_tags": "caustics, underwater light, dappled light"
+      "short": "dappled with dancing turquoise water caustic light",
+      "natural": "dappled with dancing turquoise water caustic light patterns refracting organically across surfaces",
+      "booru": "caustics, underwater light, dappled light"
+    },
+    {
+      "id": "light_dappled_foliage",
+      "type": "lighting",
+      "name": "树荫斑驳漏光（木漏日）",
+      "nameEn": "Komorebi Dappled Foliage Light",
+      "desc": "阳光穿过枝叶筛下的碎金光斑，极度温暖治愈的夏日午后光感",
+      "short": "dappled with warm organic komorebi sunlight filtering",
+      "natural": "dappled with warm organic komorebi sunlight filtering softly in shimmering leaf-shaped patches",
+      "booru": "komorebi, dappled sunlight, leaf shadows"
+    },
+    {
+      "id": "light_blue_hour",
+      "type": "lighting",
+      "name": "蓝调时刻暮色微光",
+      "nameEn": "Serene Blue Hour Twilight",
+      "desc": "日落后短暂的深邃钴蓝魔幻时刻，寂静、清澈、高级电影感爆表",
+      "short": "immersed in serene blue-hour twilight ambient radiance",
+      "natural": "immersed in serene blue-hour twilight ambient radiance balancing cool cobalt dusk against faint warm practical lights",
+      "booru": "blue hour, twilight lighting, dusk ambient"
+    },
+    {
+      "id": "light_underlight_horror",
+      "type": "lighting",
+      "name": "阴森底光（反常仰照）",
+      "nameEn": "Eerie Upward Underlighting",
+      "desc": "光源来自下方的手电/火光/法阵，颠覆正常阴影逻辑，诡谲压迫感十足",
+      "short": "lit unnervingly by stark upward underlighting casting",
+      "natural": "lit unnervingly by stark upward underlighting casting elongated upward shadows across expressive features",
+      "booru": "underlighting, lighting from below, eerie shadows"
+    },
+    {
+      "id": "light_candle_firelight",
+      "type": "lighting",
+      "name": "摇曳烛火与篝火暖光",
+      "nameEn": "Warm Flickering Firelight",
+      "desc": "低色温橘红跳动光源，衰减极快，营造温暖庇护或中世纪秘仪氛围",
+      "short": "warmed intimately by flickering amber candlelight or",
+      "natural": "warmed intimately by flickering amber candlelight or campfire glow falling off rapidly into velvety shadow",
+      "booru": "candlelight, firelight, warm amber glow"
+    },
+    {
+      "id": "light_harsh_noon_flash",
+      "type": "lighting",
+      "name": "硬朗直闪/烈日高反差",
+      "nameEn": "Harsh Direct Flash / High Noon",
+      "desc": "锐利漆黑投影与微过曝高光，潮酷街拍杂志、纪实感与夏日强光张力",
+      "short": "struck by crisp direct paparazzi flash or",
+      "natural": "struck by crisp direct paparazzi flash or blazing high-noon sunlight producing stark sharp-edged shadows",
+      "booru": "harsh lighting, direct flash, high contrast sun"
+    },
+    {
+      "id": "light_stained_glass_proj",
+      "type": "lighting",
+      "name": "彩绘玻璃光影投射",
+      "nameEn": "Stained-Glass Color Projection",
+      "desc": "宝石红蓝金彩窗光斑斜铺在脸颊与地面，神圣华丽的奇幻仪式光感",
+      "short": "painted across surfaces with vivid kaleidoscopic shafts",
+      "natural": "painted across surfaces with vivid kaleidoscopic shafts of light projected through cathedral stained glass",
+      "booru": "stained glass light, colorful projection"
+    },
+    {
+      "id": "light_eclipse_halo",
+      "type": "lighting",
+      "name": "日食/神环背耀光",
+      "nameEn": "Solar Eclipse Corona Light",
+      "desc": "主体正后方悬浮刺眼环状耀斑，神性降临与决战名场面专用神光",
+      "short": "crowned by blazing solar-eclipse corona halo directly",
+      "natural": "crowned by a blazing solar-eclipse corona halo directly behind the subject radiating intense rim rays",
+      "booru": "eclipse light, halo backlight, radiant corona"
+    },
+    {
+      "id": "light_emergency_red",
+      "type": "lighting",
+      "name": "暗室/警报猩红氛围光",
+      "nameEn": "Emergency Crimson Strobe",
+      "desc": "浓烈深红单一色光淹没空间，危机四伏、科幻失控或暗房冲洗质感",
+      "short": "drenched in pulsing emergency crimson red light",
+      "natural": "drenched in pulsing emergency crimson red light carving tense dramatic darkness across metallic edges",
+      "booru": "red lighting, alarm light, crimson glow"
+    },
+    {
+      "id": "light_bioluminescent",
+      "type": "lighting",
+      "name": "幽暗生物荧光漫照",
+      "nameEn": "Bioluminescent Ethereal Glow",
+      "desc": "来自荧光水母、菌菇或魔法符文的清冷幽绿/幽蓝自发光环境",
+      "short": "gently lit by eerie translucent bioluminescent teal",
+      "natural": "gently lit by eerie translucent bioluminescent teal and violet glow emerging naturally from the dark surroundings",
+      "booru": "bioluminescence, glowing flora, ethereal cyan light"
+    },
+    {
+      "id": "light_dawn_mist_pastel",
+      "type": "lighting",
+      "name": "清晨薄雾粉金晨光",
+      "nameEn": "Misty Pastel Dawn Light",
+      "desc": "第一缕柔和粉橘穿透乳白晨雾，希望、初醒与纯净新生氛围",
+      "short": "delicate rose-gold dawn sunlight dissolving gently through",
+      "natural": "softened by delicate rose-gold dawn sunlight dissolving gently through luminous pale morning mist",
+      "booru": "dawn lighting, morning mist, soft pastel sun"
+    },
+    {
+      "id": "light_screen_glow_face",
+      "type": "lighting",
+      "name": "暗夜屏幕冷光照脸",
+      "nameEn": "Cool Monitor / Phone Glow",
+      "desc": "漆黑房间内唯一冷蓝白电子屏幕光映亮眼眸，现代孤独感与赛博日常",
+      "short": "illuminated solely in dark by crisp cool",
+      "natural": "illuminated solely in the dark by the crisp cool cyan glow of a nearby digital screen reflecting in the eyes",
+      "booru": "screen glow, monitor light, dimly lit face"
+    },
+    {
+      "id": "light_lightning_flash",
+      "type": "lighting",
+      "name": "暴雨闪电惨白瞬照",
+      "nameEn": "Stark Lightning Flash",
+      "desc": "瞬息劈裂黑夜的炽白电光，冻结风雨与极致危机的戏剧反差",
+      "short": "frozen by blinding electric-white lightning flash carving",
+      "natural": "frozen by a blinding electric-white lightning flash carving razor-sharp stark contrast across storm shadows",
+      "booru": "lightning illumination, flash lighting, storm light"
     }
   ],
   "templates": [
@@ -249,6 +513,41 @@
       "zhHint": "赛博都市 / 科幻概念设定"
     },
     {
+      "id": "tpl_sub_schoolgirl",
+      "kind": "subject",
+      "name": "水手服/学院制服少女",
+      "prompt": "a quiet Japanese high school girl with wind-swept hair in a crisp navy sailor uniform carrying a worn leather satchel",
+      "zhHint": "青春文艺 / 日系日常主视觉"
+    },
+    {
+      "id": "tpl_sub_wuxia",
+      "kind": "subject",
+      "name": "古风仙侠抚琴者",
+      "prompt": "an ethereal Eastern mystic draped in flowing layered celadon silk robes carrying a lacquered guqin zither",
+      "zhHint": "新国风 / 水墨与东方奇幻"
+    },
+    {
+      "id": "tpl_sub_mechanic",
+      "kind": "subject",
+      "name": "废土少女机械师",
+      "prompt": "a resourceful wasteland mechanic wearing grease-stained canvas overalls, brass goggles pushed up on her forehead, and holding a heavy wrench",
+      "zhHint": "柴油朋克 / 冒险角色设定"
+    },
+    {
+      "id": "tpl_sub_witch",
+      "kind": "subject",
+      "name": "暗黑哥特星象魔女",
+      "prompt": "a poised gothic witch in a wide-brimmed velvet hat and embroidered midnight cloak surrounded by floating brass astrolabes",
+      "zhHint": "塔罗卡牌 / 哥特华丽插画"
+    },
+    {
+      "id": "tpl_sub_barista",
+      "kind": "subject",
+      "name": "治愈系复古咖啡师",
+      "prompt": "a gentle young barista in a striped linen apron and rolled-up sleeves carefully pouring a steaming ceramic cup",
+      "zhHint": "森系日杂 / 温暖绘本氛围"
+    },
+    {
       "id": "tpl_act_lookback",
       "kind": "action",
       "name": "迎风回眸凝视",
@@ -275,6 +574,41 @@
       "name": "闭眼忘情弹唱呐喊",
       "prompt": "leaning back fiercely while strumming hard with head tilted and mouth open in an electric raw shout",
       "zhHint": "摇滚乐队 / 青春爆发情绪"
+    },
+    {
+      "id": "tpl_act_chin_rest",
+      "kind": "action",
+      "name": "托腮静思凝望窗外",
+      "prompt": "resting chin gently in one palm beside the window, lost in quiet nostalgic thought with soft parted lips",
+      "zhHint": "文艺情绪特写 / 治愈日常"
+    },
+    {
+      "id": "tpl_act_reach_light",
+      "kind": "action",
+      "name": "伸手触碰悬浮光束",
+      "prompt": "reaching one outstretched hand delicately upward toward floating shafts of luminous dust and sky",
+      "zhHint": "PV 抒情高潮 / 希望感画面"
+    },
+    {
+      "id": "tpl_act_umbrella_walk",
+      "kind": "action",
+      "name": "雨中撑透明伞缓步",
+      "prompt": "walking slowly beneath a clear vinyl umbrella while glancing quietly toward the shimmering rainy reflections",
+      "zhHint": "雨夜都市 / 情绪氛围分镜"
+    },
+    {
+      "id": "tpl_act_leap_aim",
+      "kind": "action",
+      "name": "腾空后翻精准瞄准",
+      "prompt": "leaping backward in mid-air with twisting dynamic tension, one arm locked forward aiming with razor focus",
+      "zhHint": "动作大片 / 帅气战斗分镜"
+    },
+    {
+      "id": "tpl_act_lie_grass",
+      "kind": "action",
+      "name": "仰卧草坪望向苍穹",
+      "prompt": "lying relaxed across soft grass with arms spread open and eyes gazing peacefully upward at drifting clouds",
+      "zhHint": "垂直俯拍 / 夏日青春抒情"
     },
     {
       "id": "tpl_scn_plain_studio",
@@ -310,6 +644,41 @@
       "name": "废墟高架桥与风沙",
       "prompt": "standing on a crumbling elevated highway overpass overgrown with wild weeds beneath towering storm clouds",
       "zhHint": "末世废土 / 史诗感大战场"
+    },
+    {
+      "id": "tpl_scn_sakura_crossing",
+      "kind": "scene",
+      "name": "樱花飘落铁道口",
+      "prompt": "at a quaint suburban Japanese railroad crossing lined with blooming cherry blossom trees and glowing crossing signals",
+      "zhHint": "经典日系青春 / 春日氛围"
+    },
+    {
+      "id": "tpl_scn_gothic_cathedral",
+      "kind": "scene",
+      "name": "古老哥特彩窗大教堂",
+      "prompt": "inside a soaring ancient Gothic cathedral filled with tall stone arches and towering jewel-toned stained glass windows",
+      "zhHint": "史诗奇幻 / 彩光仪式感"
+    },
+    {
+      "id": "tpl_scn_midnight_konbini",
+      "kind": "scene",
+      "name": "深夜微光街角便利店",
+      "prompt": "outside a warmly lit lonely Japanese convenience store glowing quietly along an empty dark suburban street after midnight",
+      "zhHint": "现代孤独感 / 胶片夜拍绝配"
+    },
+    {
+      "id": "tpl_scn_floating_ruins",
+      "kind": "scene",
+      "name": "浮空云海古代神殿",
+      "prompt": "atop moss-draped ancient stone sanctuary ruins suspended high above an endless sunlit sea of towering clouds",
+      "zhHint": "奇幻冒险 / 大远景壁纸"
+    },
+    {
+      "id": "tpl_scn_attic_study",
+      "kind": "scene",
+      "name": "温暖木质阁楼书房",
+      "prompt": "inside a cozy cluttered wooden attic study overflowing with tall bookshelves, hanging dried herbs, and warm brass lamps",
+      "zhHint": "治愈绘本 / 温暖室内箱庭"
     }
   ],
   "typographyOptions": [
@@ -338,6 +707,18 @@
       "prompt": "crisp retro arcade pixel-art bitmap typography"
     },
     {
+      "id": "typo_font_calligraphy",
+      "group": "fontStyle",
+      "name": "东方狂草书法体",
+      "prompt": "bold expressive Eastern brush-calligraphy lettering with sweeping dry-ink tails"
+    },
+    {
+      "id": "typo_font_comic_block",
+      "group": "fontStyle",
+      "name": "美漫厚重立体标题字",
+      "prompt": "punchy heavy comic-book block display lettering with crisp extruded depth"
+    },
+    {
       "id": "typo_pos_top_center",
       "group": "position",
       "name": "顶部居中标题卡",
@@ -362,6 +743,18 @@
       "prompt": "tucked neatly into the bottom-left negative space as a minimal editorial label"
     },
     {
+      "id": "typo_pos_behind_subject",
+      "group": "position",
+      "name": "主体后方巨型杂志字",
+      "prompt": "spanning oversized across the mid-background partially occluded dramatically behind the main subject"
+    },
+    {
+      "id": "typo_pos_framed_edges",
+      "group": "position",
+      "name": "海报四边对称排布",
+      "prompt": "framed harmoniously along the upper and lower poster margins in balanced editorial symmetry"
+    },
+    {
       "id": "typo_mat_clean_flat",
       "group": "material",
       "name": "高对比纯平印刷",
@@ -384,6 +777,18 @@
       "group": "material",
       "name": "做旧印章斑驳",
       "prompt": "with subtly distressed vintage screen-print ink texture"
+    },
+    {
+      "id": "typo_mat_frosted_glass",
+      "group": "material",
+      "name": "半透明磨砂玻璃",
+      "prompt": "crafted as translucent frosted-glass lettering subtly refracting the colors behind it"
+    },
+    {
+      "id": "typo_mat_gold_foil",
+      "group": "material",
+      "name": "复古典藏烫金镶边",
+      "prompt": "stamped in gleaming warm antique gold foil with delicate embossed bevels"
     }
   ]
 }

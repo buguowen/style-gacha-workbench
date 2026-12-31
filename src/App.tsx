@@ -1,16 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import {
-  Bookmark,
-  Dices,
-  Download,
-  Layers,
-  Sparkles,
-  Upload,
-} from 'lucide-react'
+import { Bookmark, Dices, Download, Layers, Sparkles, Upload } from 'lucide-react'
 import { BrickComposer } from './components/BrickComposer'
 import { GachaWorkbench } from './components/GachaWorkbench'
 import { StyleLibraryDrawer } from './components/StyleLibraryDrawer'
-import { ALL_SLOT_IDS } from './engine/catalog'
 import { createEmptyLocks, createEmptySelection, rollStyleSlots } from './engine/gacha'
 import {
   buildWorkspaceBackup,
@@ -20,7 +12,9 @@ import {
 } from './engine/storage'
 import type {
   CategoryId,
+  CategoryInjectMode,
   ComposerState,
+  ModelDialect,
   SavedStyleAnchor,
   StyleLockState,
   StyleSelection,
@@ -33,32 +27,34 @@ export default function App() {
   const [savedStyles, setSavedStyles] = useState<SavedStyleAnchor[]>(() => loadSavedStyles())
   const [libraryOpen, setLibraryOpen] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
+  const [dialect, setDialect] = useState<ModelDialect>('flux_klein')
   const importInputRef = useRef<HTMLInputElement | null>(null)
 
-  // Mode 1: Gacha state (initialized with a clean anime roll)
+  // Mode 1: Gacha state (default Layer 0 injection OFF to prevent prior hijacking)
   const [gachaCategory, setGachaCategory] = useState<CategoryId>('anime')
+  const [gachaCategoryInject, setGachaCategoryInject] = useState<CategoryInjectMode>('off')
   const [gachaLocks, setGachaLocks] = useState<StyleLockState>(() => createEmptyLocks())
   const [gachaSelection, setGachaSelection] = useState<StyleSelection>(() => {
-    const { selection } = rollStyleSlots('anime', createEmptySelection(), createEmptyLocks(), ALL_SLOT_IDS)
+    const { selection } = rollStyleSlots('anime', createEmptySelection(), createEmptyLocks())
     return selection
   })
 
-  // Mode 2: Composer state (initialized with first saved style anchor if available)
+  // Mode 2: Composer state (initialized with #1 battle-tested starter anchor)
   const [composerState, setComposerState] = useState<ComposerState>(() => {
     const initialAnchor = loadSavedStyles()[0]
     return {
       selectedStyleId: initialAnchor?.id ?? null,
+      styleDriveMode: initialAnchor?.coverImage ? 'ref_image_lead' : 'text_only',
       categoryId: initialAnchor?.categoryId ?? 'anime',
+      categoryInject: initialAnchor?.categoryInject ?? 'off',
       styleSlots: initialAnchor ? { ...initialAnchor.slots } : { ...gachaSelection },
       reskinOverrides: {},
       subject:
-        'a rebellious teenage girl with tousled asymmetrical hair, wearing an oversized worn leather jacket and holding an electric bass guitar',
-      action:
-        'leaning back fiercely while strumming hard with head tilted and mouth open in an electric raw shout',
-      scene:
-        'on a rain-slicked narrow Tokyo back-alley street lined with humming neon signs at night',
-      compositionId: 'comp_dutch_angle',
-      lightingId: 'light_rim_backlight',
+        'cute girl with fluffy wavy cobalt-blue and violet bob hair, oversized glowing golden-orange eyes, rosy coral blush, wearing a bright mango-yellow sleeveless tunic over wide white sleeves',
+      action: 'looking gently upward to the right with a curious serene expression',
+      scene: 'against a vivid electric-blue to violet smooth gradient sky with tiny floating golden sparkles',
+      compositionId: 'comp_low_angle_hero',
+      lightingId: 'light_overcast_diffuse',
       typography: {
         enabled: false,
         text: '',
@@ -66,7 +62,7 @@ export default function App() {
         positionId: 'typo_pos_top_center',
         materialId: 'typo_mat_clean_flat',
       },
-      aspectRatioId: '16:9',
+      aspectRatioId: '3:4',
       avoidIds: ['avoid_no_text', 'avoid_no_watermark'],
       styleRef: {
         label: '画风锚点图',
@@ -76,13 +72,11 @@ export default function App() {
       characterRef: {
         label: '角色设定图',
       },
-      outputFormat: 'natural',
+      dialect: 'flux_klein',
     }
   })
 
-  const showToast = (msg: string) => {
-    setToast(msg)
-  }
+  const showToast = (msg: string) => setToast(msg)
 
   useEffect(() => {
     if (!toast) return
@@ -90,13 +84,16 @@ export default function App() {
     return () => window.clearTimeout(timer)
   }, [toast])
 
+  const handleGlobalDialectChange = (nextDialect: ModelDialect) => {
+    setDialect(nextDialect)
+    setComposerState((prev) => ({ ...prev, dialect: nextDialect }))
+  }
+
   const updateAndPersistStyles = (updater: (prev: SavedStyleAnchor[]) => SavedStyleAnchor[]) => {
     setSavedStyles((prev) => {
       const next = updater(prev)
       const res = persistSavedStyles(next)
-      if (!res.ok && res.error) {
-        showToast(res.error)
-      }
+      if (!res.ok && res.error) showToast(res.error)
       return next
     })
   }
@@ -119,8 +116,10 @@ export default function App() {
       ...prev,
       selectedStyleId: null,
       categoryId: gachaCategory,
+      categoryInject: gachaCategoryInject,
       styleSlots: { ...gachaSelection },
       reskinOverrides: {},
+      dialect,
     }))
     setMode('composer')
     showToast('已将当前抽卡配方带入「积木复用模式」')
@@ -130,9 +129,12 @@ export default function App() {
     setComposerState((prev) => ({
       ...prev,
       selectedStyleId: anchor.id,
+      styleDriveMode: anchor.coverImage ? 'ref_image_lead' : prev.styleDriveMode,
       categoryId: anchor.categoryId,
+      categoryInject: anchor.categoryInject ?? 'off',
       styleSlots: { ...anchor.slots },
       reskinOverrides: {},
+      dialect,
       styleRef: anchor.coverImage
         ? {
             label: '画风锚点图',
@@ -146,10 +148,11 @@ export default function App() {
 
   const handleLoadAnchorToGacha = (anchor: SavedStyleAnchor) => {
     setGachaCategory(anchor.categoryId)
+    setGachaCategoryInject(anchor.categoryInject ?? 'off')
     setGachaSelection({ ...anchor.slots })
     setGachaLocks(createEmptyLocks())
     setMode('gacha')
-    showToast(`已将「${anchor.name}」载入抽卡台，可锁定部分槽位继续洗练`)
+    showToast(`已将「${anchor.name}」载入抽卡台，可锁定部分槽位继续洗练或做 XYZ 对照`)
   }
 
   const handleExportJson = () => {
@@ -158,7 +161,7 @@ export default function App() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `style-gacha-backup-${new Date().toISOString().slice(0, 10)}.json`
+    a.download = `style-gacha-v2-backup-${new Date().toISOString().slice(0, 10)}.json`
     a.click()
     URL.revokeObjectURL(url)
     showToast(`已导出 ${savedStyles.length} 套风格锚点备份 JSON`)
@@ -199,12 +202,12 @@ export default function App() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-sm font-bold tracking-tight text-white">StyleGacha</h1>
-                <span className="rounded bg-indigo-500/15 px-1.5 py-0.5 text-[10px] font-medium text-indigo-300">
-                  V1 闭源主力版
+                <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300">
+                  V2 多模型正交实验台
                 </span>
               </div>
               <p className="hidden text-[11px] text-slate-400 sm:block">
-                正交三桶 · 抽卡洗练探索画风 → 沉淀锚点 → 积木复用出图
+                领域专属正交槽 · 零粉红大象纯正向 · 4 方言编译 · XYZ 单变量对照
               </p>
             </div>
           </div>
@@ -221,7 +224,7 @@ export default function App() {
               }`}
             >
               <Dices className="h-3.5 w-3.5" />
-              模式一 · 随机抽卡洗练
+              模式一 · 抽卡与 XYZ 实验
             </button>
             <button
               type="button"
@@ -284,14 +287,19 @@ export default function App() {
         {mode === 'gacha' ? (
           <GachaWorkbench
             categoryId={gachaCategory}
+            categoryInject={gachaCategoryInject}
             selection={gachaSelection}
             locks={gachaLocks}
-            onCategoryChange={(cat, adapted) => {
+            dialect={dialect}
+            onCategoryChange={(cat, adapted, nextLocks) => {
               setGachaCategory(cat)
               setGachaSelection(adapted)
+              setGachaLocks(nextLocks)
             }}
+            onCategoryInjectChange={setGachaCategoryInject}
             onSelectionChange={setGachaSelection}
             onLocksChange={setGachaLocks}
+            onDialectChange={handleGlobalDialectChange}
             onSaveStyle={handleSaveStyle}
             onSendToComposer={handleSendGachaToComposer}
           />
@@ -300,6 +308,7 @@ export default function App() {
             state={composerState}
             savedStyles={savedStyles}
             onChange={setComposerState}
+            onDialectChange={handleGlobalDialectChange}
             onSelectSavedStyle={handleLoadAnchorToComposer}
             onOpenLibrary={() => setLibraryOpen(true)}
             onGoToGacha={() => setMode('gacha')}

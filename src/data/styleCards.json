@@ -4,9 +4,20 @@
       "id": "anime",
       "name": "日系二次元插画",
       "nameEn": "Japanese Anime",
-      "desc": "日系动画原画、轻小说插画、赛璐璐与现代二次元厚涂体系",
-      "prompt": "Japanese anime illustration style",
-      "booru_tags": "anime style, 2d illustration",
+      "desc": "日系动画原画、轻小说插画、赛璐璐与现代东亚风格化插画",
+      "schemaSlots": [
+        "medium",
+        "lineart",
+        "geometry",
+        "coloring",
+        "detail",
+        "palette",
+        "texture",
+        "fx"
+      ],
+      "short": "stylized East Asian 2D illustration",
+      "natural": "stylized Japanese 2D illustration aesthetic",
+      "booru": "anime style, 2d illustration",
       "accent": "#818cf8",
       "icon": "sparkles"
     },
@@ -15,8 +26,19 @@
       "name": "美漫与欧美动画",
       "nameEn": "Western Comic & Animation",
       "desc": "强张力图形语言、美式漫画墨线、蜘蛛宇宙/欧风概念设定",
-      "prompt": "stylized Western comic and modern animation art style",
-      "booru_tags": "western comics, stylized cartoon",
+      "schemaSlots": [
+        "medium",
+        "lineart",
+        "geometry",
+        "coloring",
+        "detail",
+        "palette",
+        "texture",
+        "fx"
+      ],
+      "short": "stylized Western graphic animation",
+      "natural": "stylized Western comic and modern animated visual language",
+      "booru": "western comics, stylized cartoon",
       "accent": "#f97316",
       "icon": "zap"
     },
@@ -24,9 +46,20 @@
       "id": "render_3d",
       "name": "3D 渲染与风格化 CG",
       "nameEn": "Stylized 3D & CG",
-      "desc": "三渲二 NPR、潮玩盲盒质感、次世代写实或影视级 3D 渲染",
-      "prompt": "high-end 3D CG rendering",
-      "booru_tags": "3d render, cgi",
+      "desc": "三渲二 NPR、潮玩盲盒、琉璃折射与影视级 3D 渲染（专属材质着色器槽位）",
+      "schemaSlots": [
+        "medium",
+        "shader",
+        "geometry",
+        "coloring",
+        "detail",
+        "palette",
+        "texture",
+        "fx"
+      ],
+      "short": "stylized 3D CG render",
+      "natural": "high-craft stylized 3D CG rendering",
+      "booru": "3d render, cgi",
       "accent": "#06b6d4",
       "icon": "box"
     },
@@ -35,8 +68,19 @@
       "name": "传统架上绘画",
       "nameEn": "Traditional Fine Art",
       "desc": "水彩、油画、水墨、粉彩、版画等强物理颜料与纸面逻辑",
-      "prompt": "traditional hand-painted fine art medium",
-      "booru_tags": "traditional media, fine art",
+      "schemaSlots": [
+        "medium",
+        "lineart",
+        "geometry",
+        "coloring",
+        "detail",
+        "palette",
+        "texture",
+        "fx"
+      ],
+      "short": "traditional hand-painted artwork",
+      "natural": "traditional hand-painted fine art medium",
+      "booru": "traditional media, fine art",
       "accent": "#eab308",
       "icon": "palette"
     },
@@ -44,9 +88,20 @@
       "id": "photography",
       "name": "真实摄影与胶片",
       "nameEn": "Photography & Film",
-      "desc": "光学镜头成像、胶片感纪实、时尚人像与真实世界物理光学",
-      "prompt": "authentic live-action photography",
-      "booru_tags": "photorealistic, photography",
+      "desc": "光学镜头成像、胶片感纪实、时尚人像与真实世界物理光学（专属光学景深+影调曲线槽位）",
+      "schemaSlots": [
+        "medium",
+        "optics",
+        "geometry",
+        "tone_curve",
+        "detail",
+        "palette",
+        "texture",
+        "fx"
+      ],
+      "short": "authentic analog film photography",
+      "natural": "authentic live-action optical photography",
+      "booru": "photorealistic, photography",
       "accent": "#10b981",
       "icon": "camera"
     },
@@ -54,9 +109,20 @@
       "id": "pixel_retro",
       "name": "像素与复古游戏",
       "nameEn": "Pixel & Retro Game",
-      "desc": "16-bit / 32-bit 独立游戏点阵、经典街机与低多边形复古视觉",
-      "prompt": "crafted retro video game pixel art aesthetic",
-      "booru_tags": "pixel art, retro game artstyle",
+      "desc": "8-bit / 16-bit / 32-bit 独立游戏点阵、PC-98 与低多边形复古视觉",
+      "schemaSlots": [
+        "medium",
+        "lineart",
+        "geometry",
+        "coloring",
+        "detail",
+        "palette",
+        "texture",
+        "fx"
+      ],
+      "short": "crafted retro pixel game art",
+      "natural": "crafted retro video game pixel art aesthetic",
+      "booru": "pixel art, retro game artstyle",
       "accent": "#ec4899",
       "icon": "grid"
     }
@@ -66,41 +132,65 @@
       "id": "medium",
       "layer": 1,
       "layerLabel": "Layer 1 · 物理媒介",
-      "name": "绘制工具",
+      "name": "绘制工具 / 成像媒介",
       "nameEn": "Medium & Tool",
-      "boundary": "只管用什么工具画在什么载体上，决定笔触/成像的底层物理逻辑"
+      "boundary": "只管用什么工具、画材、渲染引擎或机身胶片成像，决定底层物理逻辑"
     },
     {
       "id": "lineart",
       "layer": 2,
       "layerLabel": "Layer 2 · 画法四维",
-      "name": "线条属性",
-      "nameEn": "Lineart",
-      "boundary": "只管轮廓线的有无、粗细、颜色与质感，不管形体比例"
+      "name": "线条与边界",
+      "nameEn": "Lineart & Edges",
+      "boundary": "只管轮廓线的形态、粗细、融色或纯色块衔接方式，不管形体比例"
+    },
+    {
+      "id": "shader",
+      "layer": 2,
+      "layerLabel": "Layer 2 · 三维四维",
+      "name": "材质着色器",
+      "nameEn": "3D Shader & Surface",
+      "boundary": "3D 专属：只管三维表面光学着色模型（NPR 卡通 / 次表面 / 陶瓷 / 琉璃 / 白膜）"
+    },
+    {
+      "id": "optics",
+      "layer": 2,
+      "layerLabel": "Layer 2 · 摄影四维",
+      "name": "光学镜头与景深",
+      "nameEn": "Lens Optics & Focus",
+      "boundary": "摄影专属：只管焦段光学透视、光圈景深虚化与焦内外过渡边缘"
     },
     {
       "id": "geometry",
       "layer": 2,
-      "layerLabel": "Layer 2 · 画法四维",
-      "name": "几何造型",
+      "layerLabel": "Layer 2 · 造型维度",
+      "name": "几何造型与比例",
       "nameEn": "Shape Language",
-      "boundary": "只管形体概括方式与形状语言，不管画面细节多少"
+      "boundary": "只管形体概括方式、头身比与剪影形状语言，不管画面细节多少"
     },
     {
       "id": "coloring",
       "layer": 2,
       "layerLabel": "Layer 2 · 画法四维",
-      "name": "上色方式",
+      "name": "上色与明暗画法",
       "nameEn": "Shading & Coloring",
-      "boundary": "只管明暗过渡怎么涂，不管光源从哪来（光影归导演积木）"
+      "boundary": "只管明暗过渡怎么涂或怎么着色，不管光源从哪来（光影归导演积木）"
+    },
+    {
+      "id": "tone_curve",
+      "layer": 2,
+      "layerLabel": "Layer 2 · 摄影四维",
+      "name": "曝光与影调曲线",
+      "nameEn": "Exposure & Tone Curve",
+      "boundary": "摄影专属：只管胶片/数码的宽容度、高光滚降、暗部反差与冲印偏色曲线"
     },
     {
       "id": "detail",
       "layer": 2,
-      "layerLabel": "Layer 2 · 画法四维",
+      "layerLabel": "Layer 2 · 信息密度",
       "name": "细节繁简度",
       "nameEn": "Detail Density",
-      "boundary": "只管画面信息量密度（抠到头发丝 vs 大块色块省略）"
+      "boundary": "只管画面信息量密度（极繁精雕 vs 大块色块概括）"
     },
     {
       "id": "palette",
@@ -116,7 +206,7 @@
       "layerLabel": "Layer 3 · 换皮模块",
       "name": "表面纹理",
       "nameEn": "Surface Texture",
-      "boundary": "只管叠加在最表层的微距材质或印刷颗粒，不改变笔刷逻辑"
+      "boundary": "只管叠加在最表层的微距纸纹、颗粒或印刷肌理，不改变底层媒介"
     },
     {
       "id": "fx",
@@ -124,7 +214,7 @@
       "layerLabel": "Layer 3 · 换皮模块",
       "name": "氛围特效",
       "nameEn": "Post FX & Mood",
-      "boundary": "只管后期滤镜、光学叠加与环境特效，纯干画亦是高级选项"
+      "boundary": "只管后期滤镜、光学叠加与空气粒子，纯干画亦是高级选项"
     }
   ],
   "cards": [
@@ -135,10 +225,18 @@
       "name": "数位硬笔赛璐璐",
       "nameEn": "Digital Hard-Brush Cel",
       "desc": "干净利落的数位板硬笔触，经典现代动画与手游立绘底盘",
-      "prompt": "drawn with crisp digital hard-edge brushes",
-      "booru_tags": "digital media, cel media",
-      "categories": ["anime", "western_comic"],
-      "conflicts": ["col_watercolor_wash", "col_pbr_realistic", "tex_canvas_oil"]
+      "short": "crisp digital hard-edge brushes",
+      "natural": "drawn with crisp digital hard-edge brushes",
+      "booru": "digital media, cel media",
+      "categories": [
+        "anime",
+        "western_comic"
+      ],
+      "conflicts": [
+        "col_watercolor_wash",
+        "col_pbr_realistic",
+        "tex_canvas_oil"
+      ]
     },
     {
       "id": "med_watercolor",
@@ -147,10 +245,19 @@
       "name": "透明水彩",
       "nameEn": "Transparent Watercolor",
       "desc": "通透水痕、自然渗色与轻盈留白，清新通透感极强",
-      "prompt": "painted in delicate transparent watercolor with organic pigment washes",
-      "booru_tags": "watercolor (medium)",
-      "categories": ["anime", "traditional"],
-      "conflicts": ["col_pbr_realistic", "col_pixel_dither", "tex_crt_scanline", "tex_matte_plastic"]
+      "short": "delicate transparent watercolor with organic pigment washes",
+      "natural": "painted in delicate transparent watercolor with organic pigment washes",
+      "booru": "watercolor (medium)",
+      "categories": [
+        "anime",
+        "traditional"
+      ],
+      "conflicts": [
+        "col_pbr_realistic",
+        "col_pixel_dither",
+        "tex_crt_scanline",
+        "tex_matte_plastic"
+      ]
     },
     {
       "id": "med_oil_impasto",
@@ -159,10 +266,19 @@
       "name": "厚涂油画",
       "nameEn": "Impasto Oil Painting",
       "desc": "饱满堆叠的油画笔触与刮刀厚重感，具备强艺术肌理",
-      "prompt": "executed in rich impasto oil paint with tactile palette-knife and bristle strokes",
-      "booru_tags": "oil painting (medium), impasto",
-      "categories": ["traditional", "anime", "western_comic"],
-      "conflicts": ["col_flat_no_shadow", "col_pixel_dither", "line_clean_thin_black"]
+      "short": "rich impasto oil paint with tactile palette-knife",
+      "natural": "executed in rich impasto oil paint with tactile palette-knife and bristle strokes",
+      "booru": "oil painting (medium), impasto",
+      "categories": [
+        "traditional",
+        "anime",
+        "western_comic"
+      ],
+      "conflicts": [
+        "col_flat_no_shadow",
+        "col_pixel_dither",
+        "line_clean_thin_black"
+      ]
     },
     {
       "id": "med_alcohol_marker",
@@ -171,10 +287,18 @@
       "name": "酒精马克笔",
       "nameEn": "Alcohol Marker",
       "desc": "Copic 马克笔叠色笔痕，手绘插画与工业设计感兼备",
-      "prompt": "rendered with vibrant alcohol marker strokes and layered ink washes",
-      "booru_tags": "marker (medium)",
-      "categories": ["anime", "western_comic", "traditional"],
-      "conflicts": ["col_pbr_realistic", "col_pixel_dither"]
+      "short": "vibrant alcohol marker strokes and layered ink washes",
+      "natural": "rendered with vibrant alcohol marker strokes and layered ink washes",
+      "booru": "marker (medium)",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional"
+      ],
+      "conflicts": [
+        "col_pbr_realistic",
+        "col_pixel_dither"
+      ]
     },
     {
       "id": "med_vector_flat",
@@ -183,10 +307,19 @@
       "name": "矢量扁平软件",
       "nameEn": "Vector Graphic Software",
       "desc": "精准贝塞尔曲线与锐利图形切割，适合平面海报与现代潮插",
-      "prompt": "crafted as sleek vector graphic illustration with razor-sharp geometric shapes",
-      "booru_tags": "vector art, graphic design",
-      "categories": ["anime", "western_comic"],
-      "conflicts": ["col_soft_impasto", "col_watercolor_wash", "tex_canvas_oil", "line_rough_sketch"]
+      "short": "sleek vector graphic illustration with razor-sharp geometric shapes",
+      "natural": "crafted as sleek vector graphic illustration with razor-sharp geometric shapes",
+      "booru": "vector art, graphic design",
+      "categories": [
+        "anime",
+        "western_comic"
+      ],
+      "conflicts": [
+        "col_soft_impasto",
+        "col_watercolor_wash",
+        "tex_canvas_oil",
+        "line_rough_sketch"
+      ]
     },
     {
       "id": "med_pencil_charcoal",
@@ -195,10 +328,19 @@
       "name": "铅笔与炭笔",
       "nameEn": "Graphite & Charcoal",
       "desc": "干涩颗粒排线与手绘纸面摩擦感，适合素描感与草图原画",
-      "prompt": "drawn in expressive graphite pencil and charcoal shading",
-      "booru_tags": "graphite (medium), charcoal (medium)",
-      "categories": ["traditional", "anime", "western_comic"],
-      "conflicts": ["col_pbr_realistic", "col_flat_no_shadow", "tex_clean_smooth"]
+      "short": "drawn in expressive graphite pencil and charcoal shading",
+      "natural": "drawn in expressive graphite pencil and charcoal shading",
+      "booru": "graphite (medium), charcoal (medium)",
+      "categories": [
+        "traditional",
+        "anime",
+        "western_comic"
+      ],
+      "conflicts": [
+        "col_pbr_realistic",
+        "col_flat_no_shadow",
+        "tex_clean_smooth"
+      ]
     },
     {
       "id": "med_ink_wash",
@@ -207,10 +349,18 @@
       "name": "东方水墨毛笔",
       "nameEn": "Eastern Ink & Brush",
       "desc": "毛笔提按顿挫、浓淡干湿与宣纸晕染的东方笔墨逻辑",
-      "prompt": "painted with expressive ink brush strokes and ink-wash tonal gradation",
-      "booru_tags": "ink (medium), sumi-e",
-      "categories": ["traditional", "anime"],
-      "conflicts": ["col_pbr_realistic", "col_pixel_dither", "tex_crt_scanline"]
+      "short": "painted with expressive ink brush strokes and",
+      "natural": "painted with expressive ink brush strokes and ink-wash tonal gradation",
+      "booru": "ink (medium), sumi-e",
+      "categories": [
+        "traditional",
+        "anime"
+      ],
+      "conflicts": [
+        "col_pbr_realistic",
+        "col_pixel_dither",
+        "tex_crt_scanline"
+      ]
     },
     {
       "id": "med_npr_toon_3d",
@@ -219,10 +369,18 @@
       "name": "三渲二 NPR 着色器",
       "nameEn": "3D NPR Toon Shader",
       "desc": "3D 空间结构叠加二次元手绘法线着色（如罪恶装备/崩铁质感）",
-      "prompt": "rendered with non-photorealistic 3D toon shaders combining crisp 3D geometry with hand-drawn shading",
-      "booru_tags": "3d cel shading, npr render",
-      "categories": ["render_3d", "anime"],
-      "conflicts": ["col_watercolor_wash", "tex_canvas_oil"]
+      "short": "stylized 3D toon shader render",
+      "natural": "stylized 3D toon-shaded CG combining crisp 3D geometry with hand-painted cel lighting",
+      "booru": "3d cel shading, npr render",
+      "categories": [
+        "render_3d",
+        "anime"
+      ],
+      "conflicts": [
+        "col_watercolor_wash",
+        "tex_canvas_oil"
+      ],
+      "negative": "photorealistic skin pores, raw photograph"
     },
     {
       "id": "med_blindbox_vinyl",
@@ -231,10 +389,18 @@
       "name": "潮玩盲盒 PVC 渲染",
       "nameEn": "Vinyl Toy 3D Render",
       "desc": "精致微缩手办/盲盒塑料、磨砂与陶瓷材质的 Octane/Blender 棚拍感",
-      "prompt": "rendered in stylized 3D designer vinyl toy aesthetic with soft studio material finish",
-      "booru_tags": "vinyl toy, figurine, 3d",
-      "categories": ["render_3d"],
-      "conflicts": ["line_rough_sketch", "line_bold_comic", "col_manga_halftone", "col_watercolor_wash"]
+      "short": "rendered in stylized 3D designer vinyl toy",
+      "natural": "rendered in stylized 3D designer vinyl toy aesthetic with soft studio material finish",
+      "booru": "vinyl toy, figurine, 3d",
+      "categories": [
+        "render_3d"
+      ],
+      "conflicts": [
+        "line_rough_sketch",
+        "line_bold_comic",
+        "col_manga_halftone",
+        "col_watercolor_wash"
+      ]
     },
     {
       "id": "med_unreal_cg",
@@ -243,10 +409,19 @@
       "name": "次世代影视 CG 引擎",
       "nameEn": "Next-Gen Cinematic CG",
       "desc": "高精度物理路径追踪与电影级材质渲染",
-      "prompt": "produced in cinematic path-traced 3D CGI with physically based materials",
-      "booru_tags": "photorealistic 3d, octane render",
-      "categories": ["render_3d"],
-      "conflicts": ["line_clean_thin_black", "line_bold_comic", "line_rough_sketch", "col_flat_no_shadow", "col_cel_hard"]
+      "short": "cinematic path-traced 3D CGI with physically based materials",
+      "natural": "produced in cinematic path-traced 3D CGI with physically based materials",
+      "booru": "photorealistic 3d, octane render",
+      "categories": [
+        "render_3d"
+      ],
+      "conflicts": [
+        "line_clean_thin_black",
+        "line_bold_comic",
+        "line_rough_sketch",
+        "col_flat_no_shadow",
+        "col_cel_hard"
+      ]
     },
     {
       "id": "med_35mm_film",
@@ -255,10 +430,19 @@
       "name": "35mm 胶片相机",
       "nameEn": "35mm Analog Film",
       "desc": "经典胶片宽容度、自然光学虚化与真实化学成像逻辑",
-      "prompt": "shot on 35mm analog film camera with natural optical depth of field",
-      "booru_tags": "analog photography, 35mm film",
-      "categories": ["photography"],
-      "conflicts": ["line_clean_thin_black", "line_bold_comic", "line_rough_sketch", "col_cel_hard", "col_flat_no_shadow"]
+      "short": "35mm analog film camera with natural optical",
+      "natural": "shot on 35mm analog film camera with natural optical depth of field",
+      "booru": "analog photography, 35mm film",
+      "categories": [
+        "photography"
+      ],
+      "conflicts": [
+        "line_clean_thin_black",
+        "line_bold_comic",
+        "line_rough_sketch",
+        "col_cel_hard",
+        "col_flat_no_shadow"
+      ]
     },
     {
       "id": "med_medium_format",
@@ -267,10 +451,19 @@
       "name": "中画幅数码棚拍",
       "nameEn": "Medium Format Digital",
       "desc": "极高解析力、丝滑焦外过渡与商业时尚杂志级锐度",
-      "prompt": "captured on a high-resolution medium format digital camera with razor-sharp editorial clarity",
-      "booru_tags": "medium format, studio photography",
-      "categories": ["photography"],
-      "conflicts": ["line_clean_thin_black", "line_bold_comic", "line_rough_sketch", "col_cel_hard", "col_flat_no_shadow"]
+      "short": "high-resolution medium format digital camera with razor-sharp",
+      "natural": "captured on a high-resolution medium format digital camera with razor-sharp editorial clarity",
+      "booru": "medium format, studio photography",
+      "categories": [
+        "photography"
+      ],
+      "conflicts": [
+        "line_clean_thin_black",
+        "line_bold_comic",
+        "line_rough_sketch",
+        "col_cel_hard",
+        "col_flat_no_shadow"
+      ]
     },
     {
       "id": "med_pixel_16bit",
@@ -279,10 +472,18 @@
       "name": "精雕 16-bit 像素点阵",
       "nameEn": "Crafted 16-bit Pixel Grid",
       "desc": "像素级逐点绘制，清晰网格边界，经典高完成度独立游戏美术",
-      "prompt": "meticulously hand-pixelled on a crisp 16-bit pixel art grid",
-      "booru_tags": "pixel art, 16-bit",
-      "categories": ["pixel_retro"],
-      "conflicts": ["col_soft_impasto", "col_pbr_realistic", "tex_watercolor_paper", "tex_canvas_oil"]
+      "short": "crisp 16-bit pixel art grid",
+      "natural": "meticulously hand-pixelled on a crisp 16-bit pixel art grid",
+      "booru": "pixel art, 16-bit",
+      "categories": [
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "col_soft_impasto",
+        "col_pbr_realistic",
+        "tex_watercolor_paper",
+        "tex_canvas_oil"
+      ]
     },
     {
       "id": "med_lowpoly_ps1",
@@ -291,12 +492,563 @@
       "name": "复古低多边形 PS1 引擎",
       "nameEn": "Retro PS1 Low-Poly",
       "desc": "粗像素贴图与硬朗低面数模型，千禧年怀旧电子梦核风",
-      "prompt": "rendered in nostalgic early-2000s low-poly 3D game aesthetics with crisp unfiltered textures",
-      "booru_tags": "lowpoly, ps1 style, retro 3d",
-      "categories": ["pixel_retro", "render_3d"],
-      "conflicts": ["detail_hyper_intricate", "col_watercolor_wash"]
+      "short": "retro PS1 low-poly crisp pixels",
+      "natural": "nostalgic early-2000s low-poly 3D game aesthetics with crisp nearest-neighbor pixel textures",
+      "booru": "lowpoly, ps1 style, retro 3d",
+      "categories": [
+        "pixel_retro",
+        "render_3d"
+      ],
+      "conflicts": [
+        "detail_hyper_intricate",
+        "col_watercolor_wash"
+      ],
+      "negative": "smooth high-poly subdivision, photorealistic pbr"
     },
-
+    {
+      "id": "med_gouache",
+      "slot": "medium",
+      "layer": 1,
+      "name": "不透明水粉（吉卜力厚涂感）",
+      "nameEn": "Matte Opaque Gouache",
+      "desc": "覆盖力极强的哑光粉质颜料，层次饱满、温润如手绘动画背景",
+      "short": "rich opaque matte gouache with velvety brush",
+      "natural": "painted in rich opaque matte gouache with velvety brush layering and tactile edges",
+      "booru": "gouache (medium)",
+      "categories": [
+        "traditional",
+        "anime",
+        "western_comic"
+      ],
+      "conflicts": [
+        "col_pbr_realistic",
+        "col_pixel_dither",
+        "tex_crt_scanline",
+        "tex_glossy_lacquer"
+      ]
+    },
+    {
+      "id": "med_colored_pencil",
+      "slot": "medium",
+      "layer": 1,
+      "name": "细腻彩铅叠色",
+      "nameEn": "Layered Colored Pencil",
+      "desc": "柔和蜡质排线叠出细腻渐变，温暖治愈的手作插画绘本质感",
+      "short": "illustrated with delicately layered colored pencils showing",
+      "natural": "illustrated with delicately layered colored pencils showing fine waxy cross-stroke grain",
+      "booru": "colored pencil (medium)",
+      "categories": [
+        "traditional",
+        "anime",
+        "western_comic"
+      ],
+      "conflicts": [
+        "col_pbr_realistic",
+        "col_pixel_dither",
+        "tex_clean_smooth"
+      ]
+    },
+    {
+      "id": "med_oil_pastel",
+      "slot": "medium",
+      "layer": 1,
+      "name": "油画棒与蜡笔",
+      "nameEn": "Chunky Oil Pastel",
+      "desc": "奶油般厚实粘稠的堆叠质感与粗犷涂抹痕迹，童趣且富有表现力",
+      "short": "created with bold chunky oil pastels leaving",
+      "natural": "created with bold chunky oil pastels leaving creamy smeared pigment and gritty edges",
+      "booru": "oil pastel, pastel (medium)",
+      "categories": [
+        "traditional",
+        "anime",
+        "western_comic"
+      ],
+      "conflicts": [
+        "line_clean_thin_black",
+        "col_pbr_realistic",
+        "col_pixel_dither",
+        "tex_clean_smooth"
+      ]
+    },
+    {
+      "id": "med_risograph",
+      "slot": "medium",
+      "layer": 1,
+      "name": "孔版印刷 Risograph",
+      "nameEn": "Risograph Duotone Print",
+      "desc": "独立出版物灵魂质感，大豆油墨颗粒、高彩专色叠印与轻微错位",
+      "short": "indie risograph art zine with grainy soy-ink",
+      "natural": "printed as an indie risograph art zine with grainy soy-ink overprinting and spot-color charm",
+      "booru": "risograph, printmaking",
+      "categories": [
+        "traditional",
+        "anime",
+        "western_comic"
+      ],
+      "conflicts": [
+        "col_pbr_realistic",
+        "col_soft_impasto",
+        "tex_clean_smooth"
+      ]
+    },
+    {
+      "id": "med_woodblock_ukiyoe",
+      "slot": "medium",
+      "layer": 1,
+      "name": "浮世绘木刻版画",
+      "nameEn": "Ukiyo-e Woodblock Print",
+      "desc": "手工雕版流线与矿物颜料套色平涂，古典东方装饰美学典范",
+      "short": "hand-carved woodblock ukiyo-e prints with flat mineral pigments",
+      "natural": "crafted in the tradition of hand-carved woodblock ukiyo-e prints with flat mineral pigments",
+      "booru": "ukiyo-e, woodblock print",
+      "categories": [
+        "traditional",
+        "anime"
+      ],
+      "conflicts": [
+        "col_pbr_realistic",
+        "col_pixel_dither",
+        "tex_crt_scanline"
+      ]
+    },
+    {
+      "id": "med_linocut",
+      "slot": "medium",
+      "layer": 1,
+      "name": "麻胶版画/铜版蚀刻",
+      "nameEn": "Linocut & Etching",
+      "desc": "锋利刻刀切削出的高反差黑白/单色肌理，复古书插与暗黑文艺风",
+      "short": "bold relief linocut and fine copperplate etching",
+      "natural": "carved as a bold relief linocut and fine copperplate etching print with stark gouged textures",
+      "booru": "linocut, etching, engraving",
+      "categories": [
+        "traditional",
+        "western_comic"
+      ],
+      "conflicts": [
+        "col_pbr_realistic",
+        "col_watercolor_wash",
+        "col_soft_impasto",
+        "col_pixel_dither"
+      ]
+    },
+    {
+      "id": "med_airbrush_retro",
+      "slot": "medium",
+      "layer": 1,
+      "name": "80s 复古气动喷枪",
+      "nameEn": "1980s Retro Airbrush",
+      "desc": "丝滑金属渐变与霓虹光晕，City Pop、复古机甲与科幻封面神级媒介",
+      "short": "sleek 1980s commercial illustration style with silky",
+      "natural": "airbrushed in sleek 1980s commercial illustration style with silky gradients and chrome sheen",
+      "booru": "airbrush, 1980s retro style",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional"
+      ],
+      "conflicts": [
+        "line_rough_sketch",
+        "tex_watercolor_paper",
+        "tex_canvas_oil"
+      ]
+    },
+    {
+      "id": "med_fountain_pen_wash",
+      "slot": "medium",
+      "layer": 1,
+      "name": "钢笔淡彩速写",
+      "nameEn": "Fountain Pen & Light Wash",
+      "desc": "随性流畅的钢笔线条配合轻盈通透水彩点染，旅行手账与建筑速写感",
+      "short": "crisp fountain pen ink accompanied by loose",
+      "natural": "sketched in crisp fountain pen ink accompanied by loose delicate watercolor tint washes",
+      "booru": "pen and wash, urban sketch",
+      "categories": [
+        "traditional",
+        "anime",
+        "western_comic"
+      ],
+      "conflicts": [
+        "col_pbr_realistic",
+        "col_pixel_dither",
+        "tex_crt_scanline"
+      ]
+    },
+    {
+      "id": "med_claymation",
+      "slot": "medium",
+      "layer": 1,
+      "name": "黏土定格动画",
+      "nameEn": "Stop-Motion Claymation",
+      "desc": "可见细微指纹压痕的手工黏土雕塑，微缩摄影棚拍的奇趣童话质感",
+      "short": "tactile modeling clay for handcrafted stop-motion miniature",
+      "natural": "sculpted from tactile modeling clay for a handcrafted stop-motion miniature diorama shoot",
+      "booru": "claymation, stop motion, clay sculpture",
+      "categories": [
+        "render_3d",
+        "traditional"
+      ],
+      "conflicts": [
+        "line_clean_thin_black",
+        "line_bold_comic",
+        "line_rough_sketch",
+        "col_cel_hard",
+        "col_flat_no_shadow"
+      ]
+    },
+    {
+      "id": "med_papercraft",
+      "slot": "medium",
+      "layer": 1,
+      "name": "立体纸雕/剪纸拼贴",
+      "nameEn": "Layered Papercraft Collage",
+      "desc": "多层手工卡纸切割叠放，呈现微妙的物理投影与精致手作层次",
+      "short": "intricately cut layered cardstock papercraft casting soft",
+      "natural": "assembled from intricately cut layered cardstock papercraft casting soft physical micro-shadows",
+      "booru": "papercraft, paper cutout, collage",
+      "categories": [
+        "traditional",
+        "render_3d",
+        "western_comic"
+      ],
+      "conflicts": [
+        "line_rough_sketch",
+        "col_soft_impasto",
+        "col_watercolor_wash"
+      ]
+    },
+    {
+      "id": "med_stained_glass",
+      "slot": "medium",
+      "layer": 1,
+      "name": "彩绘玻璃镶嵌",
+      "nameEn": "Cathedral Stained Glass",
+      "desc": "黑铅条分割的透光宝石色玻璃片，神圣华丽的中世纪教堂穹顶感",
+      "short": "luminous cathedral stained glass mosaic bound by",
+      "natural": "composed as luminous cathedral stained glass mosaic bound by dark lead came dividers",
+      "booru": "stained glass, mosaic",
+      "categories": [
+        "traditional",
+        "anime"
+      ],
+      "conflicts": [
+        "col_soft_impasto",
+        "col_pbr_realistic",
+        "line_rough_sketch",
+        "col_manga_halftone"
+      ]
+    },
+    {
+      "id": "med_ceramic_porcelain",
+      "slot": "medium",
+      "layer": 1,
+      "name": "釉面陶瓷/搪胶艺术",
+      "nameEn": "Glazed Porcelain & Ceramic",
+      "desc": "润泽冰裂釉光与雕塑级柔滑反射，高级艺术摆件与东方器物感",
+      "short": "fine glazed porcelain ceramic sculpture with luminous",
+      "natural": "crafted as fine glazed porcelain ceramic sculpture with luminous specular glaze and delicate sheen",
+      "booru": "porcelain, ceramic, glossy sculpture",
+      "categories": [
+        "render_3d",
+        "traditional"
+      ],
+      "conflicts": [
+        "line_rough_sketch",
+        "line_bold_comic",
+        "col_manga_halftone",
+        "col_flat_no_shadow"
+      ]
+    },
+    {
+      "id": "med_polaroid_instant",
+      "slot": "medium",
+      "layer": 1,
+      "name": "拍立得一次成像胶片",
+      "nameEn": "Polaroid Instant Film",
+      "desc": "偏柔和的复古显影色彩、低锐度与随性生活感纪实抓拍",
+      "short": "vintage instant Polaroid film with soft nostalgic",
+      "natural": "captured on vintage instant Polaroid film with soft nostalgic contrast and organic color fade",
+      "booru": "polaroid, instant film, candid photo",
+      "categories": [
+        "photography"
+      ],
+      "conflicts": [
+        "line_clean_thin_black",
+        "line_bold_comic",
+        "line_rough_sketch",
+        "col_cel_hard",
+        "col_flat_no_shadow"
+      ]
+    },
+    {
+      "id": "med_super8_vhs",
+      "slot": "medium",
+      "layer": 1,
+      "name": "Super 8 / VHS 复古录像",
+      "nameEn": "Lo-Fi Super 8 & VHS Tape",
+      "desc": "90年代家庭录像带柔焦、微弱色漂与极强梦核年代回忆感",
+      "short": "nostalgic lo-fi Super 8 and VHS magnetic",
+      "natural": "recorded on nostalgic lo-fi Super 8 and VHS magnetic tape with dreamy softness and vintage drift",
+      "booru": "vhs, super 8, lo-fi footage",
+      "categories": [
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "detail_hyper_intricate",
+        "line_clean_thin_black",
+        "line_bold_comic",
+        "col_cel_hard"
+      ]
+    },
+    {
+      "id": "med_pixel_8bit_crt",
+      "slot": "medium",
+      "layer": 1,
+      "name": "经典 8-bit 复古点阵",
+      "nameEn": "Classic 8-bit Retro Sprite",
+      "desc": "极低分辨率块状像素与严苛硬件色数，纯正红白机/街机怀旧灵魂",
+      "short": "chunky 8-bit retro arcade pixels",
+      "natural": "iconic low-resolution 8-bit arcade pixel art built from bold chunky pixel clusters",
+      "booru": "8-bit, retro pixel art, nes style",
+      "categories": [
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "detail_hyper_intricate",
+        "col_soft_impasto",
+        "col_pbr_realistic",
+        "tex_watercolor_paper"
+      ],
+      "negative": "high resolution smooth gradients, anti-aliasing blur"
+    },
+    {
+      "id": "med_hd2d_diorama",
+      "slot": "medium",
+      "layer": 1,
+      "name": "HD-2D 微缩景深像素",
+      "nameEn": "HD-2D Pixel Diorama",
+      "desc": "精雕 2D 像素人物置身 3D 移轴景深与现代体积光影之中（八方旅人风）",
+      "short": "rendered in modern HD-2D diorama style pairing",
+      "natural": "rendered in modern HD-2D diorama style pairing crisp pixel sprites with tilt-shift 3D depth and atmospheric light",
+      "booru": "hd-2d, pixel diorama, tilt-shift pixel",
+      "categories": [
+        "pixel_retro",
+        "render_3d"
+      ],
+      "conflicts": [
+        "col_watercolor_wash",
+        "tex_canvas_oil"
+      ]
+    },
+    {
+      "id": "med_ccd_2000s",
+      "slot": "medium",
+      "layer": 1,
+      "name": "千禧 CCD 卡片机",
+      "nameEn": "2000s Compact CCD Camera",
+      "desc": "略带直闪过曝、青绿偏色与怀旧颗粒的 Y2K 青春抓拍质感",
+      "short": "early-2000s compact digital CCD camera with nostalgic",
+      "natural": "shot on an early-2000s compact digital CCD camera with nostalgic flash crispness and slight cyan-green color drift",
+      "booru": "ccd camera, y2k photo, compact digital",
+      "categories": [
+        "photography"
+      ],
+      "conflicts": [
+        "line_clean_thin_black",
+        "line_bold_comic",
+        "line_rough_sketch",
+        "col_cel_hard",
+        "col_flat_no_shadow"
+      ]
+    },
+    {
+      "id": "med_wet_plate",
+      "slot": "medium",
+      "layer": 1,
+      "name": "19 世纪湿版火棉胶摄影",
+      "nameEn": "Antique Wet-Plate Collodion",
+      "desc": "极浅银版景深、暗角化学药液流痕与厚重历史肖像气质",
+      "short": "antique wet-plate collodion tintype photography with chemical",
+      "natural": "captured via antique wet-plate collodion tintype photography with chemical swirl artifacts and haunting shallow focus",
+      "booru": "wet plate, tintype, antique photography",
+      "categories": [
+        "photography",
+        "traditional"
+      ],
+      "conflicts": [
+        "line_clean_thin_black",
+        "line_bold_comic",
+        "col_cel_hard",
+        "col_flat_no_shadow",
+        "tex_clean_smooth"
+      ]
+    },
+    {
+      "id": "med_rangefinder_bw",
+      "slot": "medium",
+      "layer": 1,
+      "name": "黑白旁轴街头纪实镜头",
+      "nameEn": "Monochrome Rangefinder 35mm",
+      "desc": "徕卡式银盐黑白高反差纪实抓拍，暗部深邃、光影锐利克制",
+      "short": "classic rangefinder camera loaded with high-contrast black-and-white",
+      "natural": "shot on a classic rangefinder camera loaded with high-contrast black-and-white silver-gelatin film",
+      "booru": "black and white photo, street photography, monochrome film",
+      "categories": [
+        "photography"
+      ],
+      "conflicts": [
+        "line_clean_thin_black",
+        "line_bold_comic",
+        "col_cel_hard",
+        "col_flat_no_shadow",
+        "pal_high_contrast_pop",
+        "pal_neon_cyber",
+        "pal_pastel_dream"
+      ]
+    },
+    {
+      "id": "med_tilt_shift_macro",
+      "slot": "medium",
+      "layer": 1,
+      "name": "移轴微缩光学镜头",
+      "nameEn": "Optical Tilt-Shift Lens",
+      "desc": "极窄焦平面将宏大都市或人群化作精致微缩模型沙盘",
+      "short": "optical tilt-shift lens compressing scene into enchanting",
+      "natural": "photographed through an optical tilt-shift lens compressing the scene into an enchanting miniature scale world",
+      "booru": "tilt-shift, miniature photography, shallow depth",
+      "categories": [
+        "photography",
+        "render_3d"
+      ],
+      "conflicts": [
+        "line_clean_thin_black",
+        "line_bold_comic",
+        "col_cel_hard",
+        "col_flat_no_shadow"
+      ]
+    },
+    {
+      "id": "med_blender_clay_render",
+      "slot": "medium",
+      "layer": 1,
+      "name": "素模白膜雕塑渲染",
+      "nameEn": "Sculpted Matte Clay Render",
+      "desc": "极简灰白/陶土无贴图雕塑白膜，纯粹靠轮廓、比例与光影说话",
+      "short": "minimalist matte clay 3D sculpt",
+      "natural": "minimalist matte clay-shader 3D sculpture render showcasing pure silhouette and sculptural light",
+      "booru": "clay render, untextured 3d, sculpture render",
+      "categories": [
+        "render_3d"
+      ],
+      "conflicts": [
+        "col_watercolor_wash",
+        "line_rough_sketch",
+        "col_manga_halftone"
+      ],
+      "negative": "painted textures, 2d lineart"
+    },
+    {
+      "id": "med_voxel_3d",
+      "slot": "medium",
+      "layer": 1,
+      "name": "3D 体素积木渲染（Voxel）",
+      "nameEn": "3D Voxel Art Diorama",
+      "desc": "立方体体素拼筑的三维微缩世界，叠加精致全局光照极具独立游戏美感",
+      "short": "crisp colorful 3D voxel cubes bathed in",
+      "natural": "constructed from crisp colorful 3D voxel cubes bathed in refined ray-traced global illumination",
+      "booru": "voxel art, 3d pixel, blocky diorama",
+      "categories": [
+        "render_3d",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "detail_hyper_intricate",
+        "col_watercolor_wash",
+        "tex_canvas_oil"
+      ]
+    },
+    {
+      "id": "med_glass_refraction_3d",
+      "slot": "medium",
+      "layer": 1,
+      "name": "透明玻璃/亚克力 3D",
+      "nameEn": "Sculpted Clear Glass 3D",
+      "desc": "通透水晶、亚克力折射与焦散高光交织，潮酷未来主义概念渲染",
+      "short": "luminous refractive blown glass and frosted acrylic",
+      "natural": "modeled as luminous refractive blown glass and frosted acrylic 3D sculpture with crisp caustics",
+      "booru": "glass 3d, transparent sculpture, refraction",
+      "categories": [
+        "render_3d"
+      ],
+      "conflicts": [
+        "line_rough_sketch",
+        "line_bold_comic",
+        "col_manga_halftone",
+        "col_flat_no_shadow"
+      ]
+    },
+    {
+      "id": "med_pixel_32bit_arcade",
+      "slot": "medium",
+      "layer": 1,
+      "name": "32-bit 街机格斗精绘像素",
+      "nameEn": "32-bit Arcade Fighting Sprite",
+      "desc": "丰富动画帧与扎实色彩体积的巅峰 2D 街机像素艺术（SNK/卡普空质感）",
+      "short": "peak 32-bit arcade fighting-game craftsmanship with bold",
+      "natural": "hand-pixelled to peak 32-bit arcade fighting-game craftsmanship with bold expressive pixel volume",
+      "booru": "32-bit, arcade pixel art, capcom style pixel",
+      "categories": [
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "col_pbr_realistic",
+        "tex_watercolor_paper",
+        "tex_canvas_oil"
+      ]
+    },
+    {
+      "id": "med_ansi_pc98",
+      "slot": "medium",
+      "layer": 1,
+      "name": "日系 PC-98 复古电脑点阵",
+      "nameEn": "Japanese PC-98 Retro Pixel",
+      "desc": "90 年代经典 16 色抖动光影美学，浓厚日式赛博与神秘悬疑电子味",
+      "short": "illustrated in nostalgic 1990s Japanese PC-98 16-color",
+      "natural": "illustrated in nostalgic 1990s Japanese PC-98 16-color computer pixel art with dramatic patterned dithering",
+      "booru": "pc-98, retro computer art, dithered pixel",
+      "categories": [
+        "pixel_retro",
+        "anime"
+      ],
+      "conflicts": [
+        "col_pbr_realistic",
+        "tex_watercolor_paper",
+        "tex_canvas_oil"
+      ]
+    },
+    {
+      "id": "med_soft_airbrush_digital",
+      "slot": "medium",
+      "layer": 1,
+      "name": "柔光奶油数位喷枪（实测王牌）",
+      "nameEn": "Soft Airbrush Digital Art",
+      "desc": "经 Flux2-Klein 00059 与 Nano Banana 双模型实测验证的柔光喷枪底盘，极度丝滑治愈",
+      "short": "soft airbrush digital art",
+      "natural": "velvety soft airbrush digital painting with creamy luminous color transitions",
+      "booru": "airbrush, soft digital painting",
+      "negative": "harsh black ink, rough charcoal, noisy grit",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional"
+      ],
+      "conflicts": [
+        "col_manga_halftone",
+        "col_pixel_dither",
+        "tex_crt_scanline"
+      ]
+    },
     {
       "id": "line_clean_thin_black",
       "slot": "lineart",
@@ -304,10 +1056,20 @@
       "name": "极细干净黑线",
       "nameEn": "Ultra-Clean Thin Black Ink",
       "desc": "均匀克制的极细闭合黑线，精致轻小说与现代番剧质感",
-      "prompt": "defined by ultra-clean delicate thin black lineart",
-      "booru_tags": "thin lineart, clean lineart",
-      "categories": ["anime", "western_comic", "traditional"],
-      "conflicts": ["med_oil_impasto", "med_unreal_cg", "med_35mm_film", "med_medium_format"]
+      "short": "ultra-clean delicate thin black lineart",
+      "natural": "defined by ultra-clean delicate thin black lineart",
+      "booru": "thin lineart, clean lineart",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional"
+      ],
+      "conflicts": [
+        "med_oil_impasto",
+        "med_unreal_cg",
+        "med_35mm_film",
+        "med_medium_format"
+      ]
     },
     {
       "id": "line_dynamic_thick_thin",
@@ -316,10 +1078,20 @@
       "name": "粗犷变动黑线",
       "nameEn": "Dynamic Varying-Weight Ink",
       "desc": "轻重缓急明显的强节奏手绘墨线，极富力量感与动态张力",
-      "prompt": "framed by bold expressive black lineart with strong line-weight variation",
-      "booru_tags": "bold lineart, varying line weight",
-      "categories": ["anime", "western_comic", "traditional"],
-      "conflicts": ["med_unreal_cg", "med_35mm_film", "med_medium_format", "med_blindbox_vinyl"]
+      "short": "bold expressive black lineart with strong line-weight variation",
+      "natural": "framed by bold expressive black lineart with strong line-weight variation",
+      "booru": "bold lineart, varying line weight",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional"
+      ],
+      "conflicts": [
+        "med_unreal_cg",
+        "med_35mm_film",
+        "med_medium_format",
+        "med_blindbox_vinyl"
+      ]
     },
     {
       "id": "line_colored_soft",
@@ -328,10 +1100,19 @@
       "name": "彩色融色线稿",
       "nameEn": "Colored Blended Lineart",
       "desc": "轮廓线随局部固有色变色并轻微融入色块，通透温柔高级",
-      "prompt": "featuring soft colored lineart that harmonizes seamlessly into the color fills",
-      "booru_tags": "colored lineart, soft lineart",
-      "categories": ["anime", "traditional", "western_comic"],
-      "conflicts": ["med_35mm_film", "med_medium_format", "col_manga_halftone"]
+      "short": "soft colored lineart that harmonizes seamlessly into",
+      "natural": "featuring soft colored lineart that harmonizes seamlessly into the color fills",
+      "booru": "colored lineart, soft lineart",
+      "categories": [
+        "anime",
+        "traditional",
+        "western_comic"
+      ],
+      "conflicts": [
+        "med_35mm_film",
+        "med_medium_format",
+        "col_manga_halftone"
+      ]
     },
     {
       "id": "line_lineless",
@@ -340,10 +1121,18 @@
       "name": "无线纯色块边界",
       "nameEn": "Lineless Shape Edges",
       "desc": "彻底取消描边，纯粹依靠明暗与色彩对比切分前后形体",
-      "prompt": "completely lineless, separating forms purely through clean color planes and value contrast",
-      "booru_tags": "no lineart, lineless",
-      "categories": ["anime", "western_comic", "traditional", "render_3d"],
-      "conflicts": ["col_manga_halftone"]
+      "short": "lineless soft blended color borders",
+      "natural": "lineless color-block borders where forms separate purely through hue and brightness transitions",
+      "booru": "no lineart, lineless",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional"
+      ],
+      "conflicts": [
+        "col_manga_halftone"
+      ],
+      "negative": "black outlines, dark lineart, ink contours, comic outlines"
     },
     {
       "id": "line_rough_sketch",
@@ -352,10 +1141,21 @@
       "name": "粗糙草稿原画线",
       "nameEn": "Raw Sketchy Keyframe Lines",
       "desc": "保留未擦净的辅助线、飞白与爆发笔势，极具 Sakuga 生命力",
-      "prompt": "driven by raw, loose, sketchy animation-keyframe linework with visible energetic strokes",
-      "booru_tags": "sketch, rough lineart, genga",
-      "categories": ["anime", "western_comic", "traditional"],
-      "conflicts": ["med_vector_flat", "med_blindbox_vinyl", "med_unreal_cg", "med_35mm_film", "med_medium_format"]
+      "short": "raw sketchy keyframe lines",
+      "natural": "driven by raw, loose, sketchy animation-keyframe linework with visible energetic strokes",
+      "booru": "sketch, rough lineart, genga",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional"
+      ],
+      "conflicts": [
+        "med_vector_flat",
+        "med_blindbox_vinyl",
+        "med_unreal_cg",
+        "med_35mm_film",
+        "med_medium_format"
+      ]
     },
     {
       "id": "line_bold_comic",
@@ -364,10 +1164,20 @@
       "name": "高反差美漫黑影描边",
       "nameEn": "Heavy Comic Ink & Spotted Blacks",
       "desc": "粗厚轮廓叠加大量纯黑剪影块面（Spotted Blacks），视觉冲击极强",
-      "prompt": "anchored by heavy graphic ink outlines and dramatic pools of solid black ink shadows",
-      "booru_tags": "heavy ink, comic lineart, high contrast ink",
-      "categories": ["western_comic", "anime"],
-      "conflicts": ["med_blindbox_vinyl", "med_unreal_cg", "med_35mm_film", "med_medium_format", "col_watercolor_wash"]
+      "short": "heavy graphic ink outlines and dramatic pools",
+      "natural": "anchored by heavy graphic ink outlines and dramatic pools of solid black ink shadows",
+      "booru": "heavy ink, comic lineart, high contrast ink",
+      "categories": [
+        "western_comic",
+        "anime"
+      ],
+      "conflicts": [
+        "med_blindbox_vinyl",
+        "med_unreal_cg",
+        "med_35mm_film",
+        "med_medium_format",
+        "col_watercolor_wash"
+      ]
     },
     {
       "id": "line_pixel_crisp",
@@ -376,24 +1186,445 @@
       "name": "单像素清晰描边",
       "nameEn": "Crisp 1px Pixel Outline",
       "desc": "无抗锯齿的单像素硬边缘与精选色阶描边，经典像素立绘感",
-      "prompt": "outlined with crisp single-pixel selective-color edges and zero anti-aliasing blur",
-      "booru_tags": "pixel outline, crisp edges",
-      "categories": ["pixel_retro"],
+      "short": "crisp 1px selective pixel edges",
+      "natural": "crisp single-pixel selective-color hard edges with razor-clean pixel boundaries",
+      "booru": "pixel outline, crisp edges",
+      "categories": [
+        "pixel_retro"
+      ],
+      "conflicts": [],
+      "negative": "blurry anti-aliasing, painterly brush strokes"
+    },
+    {
+      "id": "line_tapered_brush_ink",
+      "slot": "lineart",
+      "layer": 2,
+      "name": "毛笔提按飞白线",
+      "nameEn": "Calligraphic Dry-Brush Ink",
+      "desc": "东方毛笔粗细急转与枯笔飞白肌理，侠气凛冽、气韵生动",
+      "short": "sweeping calligraphic brush-ink lines rich in tapering",
+      "natural": "contoured with sweeping calligraphic brush-ink lines rich in tapering flicks and dry-brush texture",
+      "booru": "calligraphy lineart, brush ink",
+      "categories": [
+        "traditional",
+        "anime",
+        "western_comic"
+      ],
+      "conflicts": [
+        "med_unreal_cg",
+        "med_35mm_film",
+        "med_medium_format",
+        "med_vector_flat",
+        "med_blindbox_vinyl"
+      ]
+    },
+    {
+      "id": "line_fountain_hatch",
+      "slot": "lineart",
+      "layer": 2,
+      "name": "钢笔交叉排线轮廓",
+      "nameEn": "Fine Cross-Hatched Ink",
+      "desc": "古典钢笔/蘸水笔细致排线过渡轮廓，极具复古书籍插画质感",
+      "short": "delicate dip-pen ink contours woven with refined",
+      "natural": "defined by delicate dip-pen ink contours woven with refined cross-hatched shading lines",
+      "booru": "crosshatching, pen lineart",
+      "categories": [
+        "traditional",
+        "anime",
+        "western_comic"
+      ],
+      "conflicts": [
+        "med_unreal_cg",
+        "med_35mm_film",
+        "med_medium_format",
+        "med_blindbox_vinyl"
+      ]
+    },
+    {
+      "id": "line_broken_loose",
+      "slot": "lineart",
+      "layer": 2,
+      "name": "断续松弛呼吸线",
+      "nameEn": "Broken Breathing Lineart",
+      "desc": "轮廓线在受光处刻意断开留白，轻盈通透且极具高级空气感",
+      "short": "airy broken lineart that dissolves softly along",
+      "natural": "drawn with airy broken lineart that dissolves softly along bright light-facing edges",
+      "booru": "broken lineart, delicate sketch",
+      "categories": [
+        "anime",
+        "traditional",
+        "western_comic"
+      ],
+      "conflicts": [
+        "med_unreal_cg",
+        "med_35mm_film",
+        "med_medium_format",
+        "col_manga_halftone"
+      ]
+    },
+    {
+      "id": "line_double_jitter",
+      "slot": "lineart",
+      "layer": 2,
+      "name": "双重错位颤抖线",
+      "nameEn": "Jittery Double-Pass Lines",
+      "desc": "带微颤与双层描边错位感，朋克独立动画与焦虑情绪张力利器",
+      "short": "raw jittery double-pass ink lines with nervous",
+      "natural": "energized by raw jittery double-pass ink lines with nervous hand-drawn misalignment",
+      "booru": "messy lineart, double outline, shaky lines",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional"
+      ],
+      "conflicts": [
+        "med_unreal_cg",
+        "med_35mm_film",
+        "med_medium_format",
+        "med_blindbox_vinyl",
+        "med_vector_flat"
+      ]
+    },
+    {
+      "id": "line_white_knockout",
+      "slot": "lineart",
+      "layer": 2,
+      "name": "反白/浅色荧光描边",
+      "nameEn": "Inverted White Knockout Outline",
+      "desc": "深色背景下的纯白或亮色轮廓线，潮玩贴纸与平面海报辨识度爆棚",
+      "short": "crisp inverted white knockout outlines that pop",
+      "natural": "traced in crisp inverted white knockout outlines that pop sharply against darker grounds",
+      "booru": "white outline, glowing white lines",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "med_35mm_film",
+        "med_medium_format",
+        "col_manga_halftone"
+      ]
+    },
+    {
+      "id": "line_hard_geometric",
+      "slot": "lineart",
+      "layer": 2,
+      "name": "工业制图等宽硬线",
+      "nameEn": "Technical Drafting Uniform Line",
+      "desc": "针管笔般绝对均匀的精准几何描边，科幻蓝图、机甲设定与法式漫风",
+      "short": "razor-uniform technical drafting pen lines of precise",
+      "natural": "outlined with razor-uniform technical drafting pen lines of precise architectural clarity",
+      "booru": "uniform lineart, technical drawing, ligne claire",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional"
+      ],
+      "conflicts": [
+        "med_35mm_film",
+        "med_medium_format",
+        "med_oil_impasto"
+      ]
+    },
+    {
+      "id": "line_colored_neon_rim",
+      "slot": "lineart",
+      "layer": 2,
+      "name": "电光霓虹描边线",
+      "nameEn": "Glowing Neon Edge Lines",
+      "desc": "暗夜之中以品红、电青或激光橙勾勒发光轮廓，赛博视觉冲击拉满",
+      "short": "razor-bright glowing neon contour lines radiating electric",
+      "natural": "edged with razor-bright glowing neon contour lines radiating electric color into the dark",
+      "booru": "neon outlines, glowing lineart",
+      "categories": [
+        "anime",
+        "western_comic",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "med_35mm_film",
+        "med_medium_format",
+        "col_manga_halftone",
+        "col_watercolor_wash"
+      ]
+    },
+    {
+      "id": "line_woodcut_carved",
+      "slot": "lineart",
+      "layer": 2,
+      "name": "版画刻刀硬边棱线",
+      "nameEn": "Carved Relief Block Lines",
+      "desc": "刀锋切削般带有几何棱角与细微锯齿的厚重刻线，沧桑有力",
+      "short": "stark angular relief-print lines echoing hand-carved wood",
+      "natural": "chiseled with stark angular relief-print lines echoing hand-carved wood and linoleum edges",
+      "booru": "carved lineart, woodcut lines",
+      "categories": [
+        "traditional",
+        "western_comic",
+        "anime"
+      ],
+      "conflicts": [
+        "med_unreal_cg",
+        "med_35mm_film",
+        "med_medium_format",
+        "med_blindbox_vinyl"
+      ]
+    },
+    {
+      "id": "line_pixel_lineless",
+      "slot": "lineart",
+      "layer": 2,
+      "name": "无线融合像素边界",
+      "nameEn": "Lineless Blended Pixel Forms",
+      "desc": "摒弃生硬黑框，纯靠像素阶调对比塑形，细腻现代独立游戏风",
+      "short": "lineless clustered pixel color edges",
+      "natural": "clean lineless pixel forms sculpted purely through clustered hue contrast and crisp pixel steps",
+      "booru": "lineless pixel art, soft pixel edges",
+      "categories": [
+        "pixel_retro"
+      ],
+      "conflicts": [],
+      "negative": "black pixel outline, thick dark border"
+    },
+    {
+      "id": "line_pixel_dark_selective",
+      "slot": "lineart",
+      "layer": 2,
+      "name": "色相偏移柔和像素描边",
+      "nameEn": "Selective-Hue Pixel Outline",
+      "desc": "受光处用深彩描边、暗部用更深色收边，告别死黑框的高级像素技法",
+      "short": "selective-hue tinted pixel outlines that shift darker",
+      "natural": "finished with selective-hue tinted pixel outlines that shift darker in shadow and softer toward light",
+      "booru": "selective outline, tinted pixel lineart",
+      "categories": [
+        "pixel_retro"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "line_blended_soft_edges",
+      "slot": "lineart",
+      "layer": 2,
+      "name": "柔焦融色云雾边界（实测王牌）",
+      "nameEn": "Dreamy Soft-Focus Blended Edges",
+      "desc": "边缘微微失焦融化进空气与背景中，零生硬轮廓线，奶油绘本感灵魂开关",
+      "short": "dreamy soft-focus blended edges",
+      "natural": "dreamy soft-focus color borders dissolving smoothly into surrounding light and hue",
+      "booru": "lineless, soft edges, blurred edges",
+      "negative": "black outlines, dark lineart, crisp ink contours, heavy outlines",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional"
+      ],
+      "conflicts": [
+        "col_manga_halftone",
+        "med_vector_flat"
+      ]
+    },
+    {
+      "id": "shd_npr_toon",
+      "slot": "shader",
+      "layer": 2,
+      "name": "三渲二卡通法线着色（NPR Toon）",
+      "nameEn": "3D NPR Toon Shader",
+      "desc": "三维模型表面强制切出锐利二次元明暗阶调与法线描边感",
+      "short": "3D NPR toon shader with crisp cel steps",
+      "natural": "non-photorealistic 3D toon shader with stylized normal-edited cel steps",
+      "booru": "3d cel shading, npr shader",
+      "negative": "photorealistic skin pores, gritty raw photo",
+      "categories": [
+        "render_3d"
+      ],
+      "conflicts": [
+        "med_unreal_cg"
+      ]
+    },
+    {
+      "id": "shd_sss_vinyl",
+      "slot": "shader",
+      "layer": 2,
+      "name": "潮玩盲盒哑光次表面（Soft Vinyl SSS）",
+      "nameEn": "Soft-Touch Vinyl SSS Shader",
+      "desc": "微透光的磨砂 PVC 与软胶次表面散射，泡泡玛特/Blender 精致手办质感",
+      "short": "soft-touch matte vinyl subsurface scattering",
+      "natural": "smooth designer vinyl shader with gentle subsurface scattering and satin sheen",
+      "booru": "vinyl material, subsurface scattering, toy render",
+      "negative": "2d sketch lines, flat vector",
+      "categories": [
+        "render_3d"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "shd_pbr_cinematic",
+      "slot": "shader",
+      "layer": 2,
+      "name": "物理路径追踪写实材质（PBR）",
+      "nameEn": "Physically-Based Cinematic PBR",
+      "desc": "精准金属度、粗糙度微划痕与真实肌肤毛孔级物理光反射",
+      "short": "physically accurate PBR path-traced materials",
+      "natural": "cinematic physically based PBR materials with realistic roughness micro-detail and specular depth",
+      "booru": "pbr materials, photorealistic 3d, octane render",
+      "negative": "2d cel shading, cartoon outlines",
+      "categories": [
+        "render_3d"
+      ],
+      "conflicts": [
+        "med_npr_toon_3d",
+        "med_lowpoly_ps1"
+      ]
+    },
+    {
+      "id": "shd_clay_matcap",
+      "slot": "shader",
+      "layer": 2,
+      "name": "白膜黏土雕塑着色（Clay MatCap）",
+      "nameEn": "Matte Sculpting Clay Shader",
+      "desc": "纯净哑光陶土/石膏质地，剔除贴图干扰，尽显雕塑体块与柔和闭塞影",
+      "short": "matte sculpted clay shader with soft AO",
+      "natural": "clean matte clay sculpting shader highlighting pure volume and creamy ambient occlusion",
+      "booru": "clay render, matte 3d",
+      "negative": "glossy chrome, busy textures",
+      "categories": [
+        "render_3d"
+      ],
+      "conflicts": [
+        "med_glass_refraction_3d"
+      ]
+    },
+    {
+      "id": "shd_crystal_glass",
+      "slot": "shader",
+      "layer": 2,
+      "name": "琉璃水晶折射着色（Refractive Glass）",
+      "nameEn": "Refractive Crystal & Frosted Glass",
+      "desc": "透明玻璃、磨砂亚克力与薄膜虹彩焦散，清冷前卫概念视觉",
+      "short": "refractive crystal glass and frosted acrylic shader",
+      "natural": "luminous refractive crystal glass and frosted acrylic shaders casting prismatic caustics",
+      "booru": "glass material, transparent 3d, refraction",
+      "negative": "opaque flat paper, charcoal",
+      "categories": [
+        "render_3d"
+      ],
+      "conflicts": [
+        "med_blender_clay_render"
+      ]
+    },
+    {
+      "id": "shd_porcelain_glaze",
+      "slot": "shader",
+      "layer": 2,
+      "name": "高光釉面陶瓷着色（Glazed Ceramic）",
+      "nameEn": "Luminous Glazed Porcelain",
+      "desc": "温润冰裂高光瓷釉与细腻镜面反射，东方器物与艺术雕塑气质",
+      "short": "glossy glazed porcelain ceramic shader",
+      "natural": "luminous kiln-fired porcelain glaze with silky translucent ceramic depth and crisp specular highlights",
+      "booru": "porcelain material, ceramic glaze, glossy 3d",
+      "negative": "rough matte grunge, 2d ink",
+      "categories": [
+        "render_3d"
+      ],
       "conflicts": []
     },
     {
       "id": "line_natural_optical",
-      "slot": "lineart",
+      "slot": "optics",
       "layer": 2,
       "name": "自然物理轮廓（无描边）",
       "nameEn": "Natural Optical Edges",
       "desc": "遵循真实镜头或三维几何的物理边缘与自然景深衰减",
-      "prompt": "with purely natural physical edges and optical focus falloff, free of drawn outlines",
-      "booru_tags": "realistic edges, no outlines",
-      "categories": ["photography", "render_3d"],
+      "short": "natural 50mm optical focus falloff",
+      "natural": "natural 50mm prime lens rendering with authentic optical edges and smooth focus falloff",
+      "booru": "realistic edges, no outlines",
+      "categories": [
+        "photography"
+      ],
+      "conflicts": [],
+      "negative": "drawn outlines, comic lineart, cartoon edges"
+    },
+    {
+      "id": "line_soft_bokeh_edge",
+      "slot": "optics",
+      "layer": 2,
+      "name": "大光圈柔焦虚化边缘",
+      "nameEn": "Shallow f/1.2 Optical Falloff",
+      "desc": "焦内睫毛锐利、焦外轮廓迅速化作奶油般柔滑散景过渡",
+      "short": "wide f/1.2 creamy bokeh depth",
+      "natural": "wide-aperture f/1.2 optical rendering with razor-sharp focal subject melting into creamy bokeh",
+      "booru": "shallow depth of field, soft edges, bokeh background",
+      "categories": [
+        "photography"
+      ],
+      "conflicts": [],
+      "negative": "flat 2d outlines, deep uniform sharpness"
+    },
+    {
+      "id": "line_sharp_f8_edge",
+      "slot": "optics",
+      "layer": 2,
+      "name": "小光圈全景深锐利边缘",
+      "nameEn": "Deep f/8 Crisp Optical Clarity",
+      "desc": "前景到远景每一道物理轮廓都极其扎实清澈，建筑与纪实大片利器",
+      "short": "deep f/8 crisp architectural focus",
+      "natural": "deep-focus f/8 optical clarity keeping foreground and background crisp end to end",
+      "booru": "deep focus, sharp focus, crisp photography",
+      "categories": [
+        "photography"
+      ],
+      "conflicts": [],
+      "negative": "heavy blur, shallow bokeh"
+    },
+    {
+      "id": "opt_35mm_street",
+      "slot": "optics",
+      "layer": 2,
+      "name": "35mm 人文纪实广角焦段",
+      "nameEn": "35mm Documentary Prime Lens",
+      "desc": "自带空间呼吸感与轻度环境透视，最经典街头纪实与生活感焦段",
+      "short": "35mm prime documentary lens perspective",
+      "natural": "classic 35mm documentary prime lens rendering with natural environmental depth and crisp presence",
+      "booru": "35mm lens, documentary photography",
+      "negative": "artificial cgi look, cartoon lines",
+      "categories": [
+        "photography"
+      ],
       "conflicts": []
     },
-
+    {
+      "id": "opt_85mm_portrait",
+      "slot": "optics",
+      "layer": 2,
+      "name": "85mm 空气切割人像定焦",
+      "nameEn": "85mm Telephoto Portrait Compression",
+      "desc": "优美空间压缩感与顺滑焦外光斑，人物面部比例最端正高级",
+      "short": "85mm portrait telephoto creamy compression",
+      "natural": "flattering 85mm telephoto portrait lens with silky background compression and luminous bokeh circles",
+      "booru": "85mm lens, telephoto portrait, creamy bokeh",
+      "negative": "wide-angle distortion, cartoon outlines",
+      "categories": [
+        "photography"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "opt_anamorphic_cinema",
+      "slot": "optics",
+      "layer": 2,
+      "name": "变形宽银幕电影镜头",
+      "nameEn": "Anamorphic Cinema Glass",
+      "desc": "标志性椭圆散景光斑、轻微边缘呼吸畸变与院线电影镜头灵魂",
+      "short": "anamorphic cinema lens oval bokeh",
+      "natural": "vintage anamorphic cinema glass rendering distinctive oval bokeh and subtle edge optical character",
+      "booru": "anamorphic lens, cinematic photography, oval bokeh",
+      "negative": "flat smartphone snapshot",
+      "categories": [
+        "photography"
+      ],
+      "conflicts": []
+    },
     {
       "id": "geo_sharp_angular",
       "slot": "geometry",
@@ -401,9 +1632,16 @@
       "name": "锐利硬朗几何切面",
       "nameEn": "Sharp Angular Facets",
       "desc": "多用直线、尖角与硬朗折面概括人体与服饰，酷飒锋利",
-      "prompt": "built with sharp angular shape language and crisp faceted silhouettes",
-      "booru_tags": "angular, sharp shapes",
-      "categories": ["anime", "western_comic", "render_3d", "traditional", "pixel_retro"],
+      "short": "sharp angular shape language and crisp faceted silhouettes",
+      "natural": "built with sharp angular shape language and crisp faceted silhouettes",
+      "booru": "angular, sharp shapes",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "pixel_retro"
+      ],
       "conflicts": []
     },
     {
@@ -413,9 +1651,16 @@
       "name": "圆润柔软曲线",
       "nameEn": "Soft Organic Curves",
       "desc": "流畅柔和的弧线与温和体块，亲和治愈、优雅轻盈",
-      "prompt": "shaped with flowing organic curves and gentle rounded silhouettes",
-      "booru_tags": "soft shapes, rounded forms",
-      "categories": ["anime", "western_comic", "render_3d", "traditional", "pixel_retro"],
+      "short": "flowing organic curves and gentle rounded silhouettes",
+      "natural": "shaped with flowing organic curves and gentle rounded silhouettes",
+      "booru": "soft shapes, rounded forms",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "pixel_retro"
+      ],
       "conflicts": []
     },
     {
@@ -425,9 +1670,16 @@
       "name": "写实解剖比例",
       "nameEn": "Realistic Anatomical Proportions",
       "desc": "严谨真实的头身比与骨骼肌肉结构，写实摄影与厚涂插画基石",
-      "prompt": "grounded in realistic human proportions and believable structural anatomy",
-      "booru_tags": "realistic proportions, semi-realistic anatomy",
-      "categories": ["anime", "western_comic", "render_3d", "traditional", "photography"],
+      "short": "realistic human proportions and believable structural anatomy",
+      "natural": "grounded in realistic human proportions and believable structural anatomy",
+      "booru": "realistic proportions, semi-realistic anatomy",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography"
+      ],
       "conflicts": []
     },
     {
@@ -437,9 +1689,15 @@
       "name": "夸张拉伸变形（板机社/美漫风）",
       "nameEn": "Exaggerated Dynamic Distortion",
       "desc": "透视夸张拉扯、大对比形体节奏，极富动画张力与叛逆感",
-      "prompt": "stylized with bold exaggerated proportions, dynamic squash-and-stretch silhouettes, and punchy perspective distortion",
-      "booru_tags": "exaggerated anatomy, dynamic stylized forms",
-      "categories": ["anime", "western_comic", "render_3d", "pixel_retro"],
+      "short": "bold exaggerated proportions",
+      "natural": "stylized with bold exaggerated proportions, dynamic squash-and-stretch silhouettes, and punchy perspective distortion",
+      "booru": "exaggerated anatomy, dynamic stylized forms",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "pixel_retro"
+      ],
       "conflicts": []
     },
     {
@@ -449,9 +1707,15 @@
       "name": "Q版三头身圆萌造型",
       "nameEn": "Chibi / Toy Proportions",
       "desc": "大头短身、简化四肢与高度凝练的可爱体块，盲盒与萌系首选",
-      "prompt": "designed in charming compact chibi proportions with playful rounded toy-like forms",
-      "booru_tags": "chibi, cute proportions",
-      "categories": ["anime", "western_comic", "render_3d", "pixel_retro"],
+      "short": "charming compact chibi proportions with playful rounded",
+      "natural": "designed in charming compact chibi proportions with playful rounded toy-like forms",
+      "booru": "chibi, cute proportions",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "pixel_retro"
+      ],
       "conflicts": []
     },
     {
@@ -461,12 +1725,162 @@
       "name": "修长时尚剪影",
       "nameEn": "Elongated Fashion Silhouette",
       "desc": "拉长的优雅颈线与纤细肢体剪影，类似时尚插画与美学番剧",
-      "prompt": "composed with slender elongated fashion-illustration proportions and dramatic sweeping silhouettes",
-      "booru_tags": "slender, elongated silhouette, fashion illustration",
-      "categories": ["anime", "western_comic", "traditional", "photography"],
+      "short": "slender elongated fashion-illustration proportions and dramatic sweeping silhouettes",
+      "natural": "composed with slender elongated fashion-illustration proportions and dramatic sweeping silhouettes",
+      "booru": "slender, elongated silhouette, fashion illustration",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional",
+        "photography"
+      ],
       "conflicts": []
     },
-
+    {
+      "id": "geo_boxy_blocky",
+      "slot": "geometry",
+      "layer": 2,
+      "name": "方正积木体块",
+      "nameEn": "Blocky Square Forms",
+      "desc": "以厚实方正与清晰直线建立稳固结构，机甲、潮流卡通与像素感极强",
+      "short": "sturdy boxy geometric forms and confident squared-off silhouettes",
+      "natural": "constructed from sturdy boxy geometric forms and confident squared-off silhouettes",
+      "booru": "blocky, square shapes, geometric figure",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "pixel_retro"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "geo_heavy_monumental",
+      "slot": "geometry",
+      "layer": 2,
+      "name": "敦实厚重雕塑感",
+      "nameEn": "Heavy Monumental Mass",
+      "desc": "宽厚体量、稳重下盘与雕塑般块面张力，史诗奇幻与硬汉美漫首选",
+      "short": "sculpted with weighty monumental proportions",
+      "natural": "sculpted with weighty monumental proportions, broad heroic massing, and grounded sculptural poise",
+      "booru": "broad forms, monumental silhouette, muscular stylized",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "geo_tapered_triangular",
+      "slot": "geometry",
+      "layer": 2,
+      "name": "锐利倒三角攻击势",
+      "nameEn": "Sharp Triangular Silhouette",
+      "desc": "极富尖刺感与动势导向的三角形形体语言，反派/刺客/高速动作利器",
+      "short": "razor-tapered triangular shape motifs evoking sharp agility",
+      "natural": "driven by razor-tapered triangular shape motifs evoking sharp agility and aggressive momentum",
+      "booru": "triangular silhouette, sharp stylized",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "pixel_retro"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "geo_paper_cut_silhouette",
+      "slot": "geometry",
+      "layer": 2,
+      "name": "平面图形剪影概括",
+      "nameEn": "Flat Graphic Cutout Forms",
+      "desc": "高度概括为清晰剪影组合，像艺术海报与创意 OP 片头般抓眼",
+      "short": "distilled into bold interlocking flat graphic cutout",
+      "natural": "distilled into bold interlocking flat graphic cutout silhouettes with pure visual readability",
+      "booru": "flat silhouette, graphic shapes, geometric cutout",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional",
+        "pixel_retro"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "geo_lanky_quirky",
+      "slot": "geometry",
+      "layer": 2,
+      "name": "怪诞瘦长独立动画比例",
+      "nameEn": "Quirky Lanky Indie Proportions",
+      "desc": "略微夸张拉长的四肢与戏谑骨相，独立动画/蒂姆·伯顿暗黑童话感",
+      "short": "quirky lanky limbs and subtly offbeat gothic-storybook stylization",
+      "natural": "proportioned with quirky lanky limbs and subtly offbeat gothic-storybook stylization",
+      "booru": "lanky, quirky proportions, gothic cartoon",
+      "categories": [
+        "western_comic",
+        "anime",
+        "render_3d",
+        "traditional"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "geo_retro_moe_90s",
+      "slot": "geometry",
+      "layer": 2,
+      "name": "90s 经典日漫骨相比例",
+      "nameEn": "90s Classic Anime Proportions",
+      "desc": "略宽眼距、柔和下颌与怀旧头身比，瞬间唤醒千禧年前夕老番剧质感",
+      "short": "nostalgic 1990s anime character proportions",
+      "natural": "drawn with nostalgic 1990s anime character proportions, slightly wider expressive eyes, and classic poised silhouettes",
+      "booru": "1990s (style), retro anime proportions",
+      "categories": [
+        "anime",
+        "pixel_retro"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "geo_heroic_8head",
+      "slot": "geometry",
+      "layer": 2,
+      "name": "黄金八头身古典比例",
+      "nameEn": "Classical Heroic 8-Head",
+      "desc": "均衡典雅的学院派八头身人体美感，油画史诗与庄严角色设定基石",
+      "short": "classical heroic eight-head-tall proportions with noble museum-worthy",
+      "natural": "balanced in classical heroic eight-head-tall proportions with noble museum-worthy silhouette rhythm",
+      "booru": "classical proportions, heroic stature",
+      "categories": [
+        "traditional",
+        "render_3d",
+        "photography",
+        "anime",
+        "western_comic"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "geo_isometric_mini",
+      "slot": "geometry",
+      "layer": 2,
+      "name": "等距微缩立体体块",
+      "nameEn": "Isometric Miniature Geometry",
+      "desc": "整齐精致的斜二测微缩沙盘语言，独立游戏箱庭与建筑插画绝配",
+      "short": "crisp isometric miniature geometry with tidy readable",
+      "natural": "modeled as crisp isometric miniature geometry with tidy readable modular structures",
+      "booru": "isometric, miniature, diorama proportions",
+      "categories": [
+        "render_3d",
+        "pixel_retro",
+        "anime",
+        "western_comic"
+      ],
+      "conflicts": []
+    },
     {
       "id": "col_cel_hard",
       "slot": "coloring",
@@ -474,10 +1888,19 @@
       "name": "硬边二分赛璐璐",
       "nameEn": "Hard-Edge Cel Shading",
       "desc": "明暗交界线干净利落切开，经典番剧动画的爽快光影块面",
-      "prompt": "colored with crisp two-tone hard-edge cel shading and clean shadow boundaries",
-      "booru_tags": "cel shading, hard shadow",
-      "categories": ["anime", "western_comic", "render_3d"],
-      "conflicts": ["med_unreal_cg", "med_35mm_film", "med_medium_format"]
+      "short": "crisp two-tone hard-edge cel shading and clean",
+      "natural": "colored with crisp two-tone hard-edge cel shading and clean shadow boundaries",
+      "booru": "cel shading, hard shadow",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d"
+      ],
+      "conflicts": [
+        "med_unreal_cg",
+        "med_35mm_film",
+        "med_medium_format"
+      ]
     },
     {
       "id": "col_soft_impasto",
@@ -486,10 +1909,19 @@
       "name": "柔和渐变厚涂",
       "nameEn": "Painterly Soft-Edge Blending",
       "desc": "明暗过渡细腻柔和并带有丰富冷暖环境色互反，立体雕塑感强",
-      "prompt": "shaded with lush painterly gradients, subtle color-temperature shifts, and smooth tonal transitions",
-      "booru_tags": "painterly, soft shading, blended colors",
-      "categories": ["anime", "western_comic", "traditional", "render_3d"],
-      "conflicts": ["med_vector_flat", "med_pixel_16bit"]
+      "short": "lush painterly gradients",
+      "natural": "shaded with lush painterly gradients, subtle color-temperature shifts, and smooth tonal transitions",
+      "booru": "painterly, soft shading, blended colors",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional",
+        "render_3d"
+      ],
+      "conflicts": [
+        "med_vector_flat",
+        "med_pixel_16bit"
+      ]
     },
     {
       "id": "col_flat_no_shadow",
@@ -498,10 +1930,23 @@
       "name": "纯平涂无阴影",
       "nameEn": "Pure Graphic Flat Fill",
       "desc": "完全弱化体积阴影，用纯色块与图案对比构建极简平面设计感",
-      "prompt": "rendered in pure graphic flat color fills with minimal to no volumetric shading",
-      "booru_tags": "flat color, no shading",
-      "categories": ["anime", "western_comic", "traditional", "pixel_retro"],
-      "conflicts": ["med_oil_impasto", "med_pencil_charcoal", "med_unreal_cg", "med_35mm_film", "med_medium_format"]
+      "short": "pure solid graphic flat color fills",
+      "natural": "uniform unmodulated graphic flat color fills with clean poster-like color planes",
+      "booru": "flat color, no shading",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "med_oil_impasto",
+        "med_pencil_charcoal",
+        "med_unreal_cg",
+        "med_35mm_film",
+        "med_medium_format"
+      ],
+      "negative": "volumetric shading, heavy gradients, 3d shadows, realistic lighting"
     },
     {
       "id": "col_rough_brush_blocks",
@@ -510,10 +1955,19 @@
       "name": "粗笔刷大色块涂抹",
       "nameEn": "Expressive Rough Brush Blocks",
       "desc": "不追求平滑过渡，保留干脆利落的笔刷切块与生猛色块碰撞",
-      "prompt": "painted with bold expressive brush color-blocks and unapologetic raw strokes",
-      "booru_tags": "painterly strokes, rough coloring, color blocking",
-      "categories": ["anime", "western_comic", "traditional"],
-      "conflicts": ["med_vector_flat", "med_35mm_film", "med_medium_format"]
+      "short": "painted with bold expressive brush color-blocks and",
+      "natural": "painted with bold expressive brush color-blocks and unapologetic raw strokes",
+      "booru": "painterly strokes, rough coloring, color blocking",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional"
+      ],
+      "conflicts": [
+        "med_vector_flat",
+        "med_35mm_film",
+        "med_medium_format"
+      ]
     },
     {
       "id": "col_manga_halftone",
@@ -522,10 +1976,22 @@
       "name": "黑白漫画网点影调",
       "nameEn": "Monochrome Screentone Shading",
       "desc": "放弃彩色明暗，用黑白反差与网点疏密表现灰阶质感",
-      "prompt": "shaded in high-contrast monochrome ink and classic manga screentone patterns",
-      "booru_tags": "monochrome, screentone, manga shading",
-      "categories": ["anime", "western_comic", "traditional"],
-      "conflicts": ["med_blindbox_vinyl", "line_colored_soft", "line_lineless", "pal_high_contrast_pop", "pal_neon_cyber", "pal_pastel_dream"]
+      "short": "shaded in high-contrast monochrome ink and classic",
+      "natural": "shaded in high-contrast monochrome ink and classic manga screentone patterns",
+      "booru": "monochrome, screentone, manga shading",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional"
+      ],
+      "conflicts": [
+        "med_blindbox_vinyl",
+        "line_colored_soft",
+        "line_lineless",
+        "pal_high_contrast_pop",
+        "pal_neon_cyber",
+        "pal_pastel_dream"
+      ]
     },
     {
       "id": "col_watercolor_wash",
@@ -534,10 +2000,21 @@
       "name": "水彩晕染透明叠色",
       "nameEn": "Translucent Wash Layering",
       "desc": "水色边缘微微沉淀，通过透明罩染叠加出空气感层次",
-      "prompt": "colored with translucent wet-on-wet pigment blooms and layered soft washes",
-      "booru_tags": "watercolor shading, color wash",
-      "categories": ["anime", "traditional"],
-      "conflicts": ["med_digital_cel", "med_vector_flat", "med_npr_toon_3d", "med_blindbox_vinyl", "med_lowpoly_ps1", "line_bold_comic"]
+      "short": "translucent wet-on-wet pigment blooms and layered soft washes",
+      "natural": "colored with translucent wet-on-wet pigment blooms and layered soft washes",
+      "booru": "watercolor shading, color wash",
+      "categories": [
+        "anime",
+        "traditional"
+      ],
+      "conflicts": [
+        "med_digital_cel",
+        "med_vector_flat",
+        "med_npr_toon_3d",
+        "med_blindbox_vinyl",
+        "med_lowpoly_ps1",
+        "line_bold_comic"
+      ]
     },
     {
       "id": "col_pbr_realistic",
@@ -546,10 +2023,20 @@
       "name": "写实物理光影（PBR/次表面）",
       "nameEn": "Physically-Based Realistic Shading",
       "desc": "真实肌肤次表面散射、精确高光反射与自然漫反射衰减",
-      "prompt": "rendered with physically accurate light falloff, nuanced specular reflections, and realistic subsurface scattering",
-      "booru_tags": "pbr, realistic lighting, subsurface scattering",
-      "categories": ["render_3d", "photography"],
-      "conflicts": ["med_digital_cel", "med_watercolor", "med_alcohol_marker", "med_pencil_charcoal", "med_ink_wash", "med_pixel_16bit"]
+      "short": "physically accurate light falloff",
+      "natural": "rendered with physically accurate light falloff, nuanced specular reflections, and realistic subsurface scattering",
+      "booru": "pbr, realistic lighting, subsurface scattering",
+      "categories": [
+        "render_3d"
+      ],
+      "conflicts": [
+        "med_digital_cel",
+        "med_watercolor",
+        "med_alcohol_marker",
+        "med_pencil_charcoal",
+        "med_ink_wash",
+        "med_pixel_16bit"
+      ]
     },
     {
       "id": "col_pixel_dither",
@@ -558,12 +2045,378 @@
       "name": "限定色板抖动像素着色",
       "nameEn": "Indexed Palette Pixel Dithering",
       "desc": "克制色数配合棋盘格抖动过渡，纯正复古像素高阶画法",
-      "prompt": "shaded using a disciplined indexed color palette with crafted pixel-art dithering clusters",
-      "booru_tags": "dithering, limited palette, pixel shading",
-      "categories": ["pixel_retro"],
-      "conflicts": ["med_watercolor", "med_oil_impasto", "med_alcohol_marker", "med_ink_wash"]
+      "short": "shaded using disciplined indexed color palette with",
+      "natural": "shaded using a disciplined indexed color palette with crafted pixel-art dithering clusters",
+      "booru": "dithering, limited palette, pixel shading",
+      "categories": [
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "med_watercolor",
+        "med_oil_impasto",
+        "med_alcohol_marker",
+        "med_ink_wash"
+      ]
     },
-
+    {
+      "id": "col_three_tone_cel",
+      "slot": "coloring",
+      "layer": 2,
+      "name": "三阶精修剧场版赛璐璐",
+      "nameEn": "Three-Tone Theatrical Cel",
+      "desc": "固有色+一阶主阴影+二阶深闭塞+锐利高光带，动画电影级完成度",
+      "short": "colored in rich theatrical three-tone cel shading",
+      "natural": "colored in rich theatrical three-tone cel shading with crisp ambient occlusion shadows and sharp highlight bands",
+      "booru": "multi-tone cel shading, anime theatrical shading",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d"
+      ],
+      "conflicts": [
+        "med_unreal_cg",
+        "med_35mm_film",
+        "med_medium_format"
+      ]
+    },
+    {
+      "id": "col_duotone_limited",
+      "slot": "coloring",
+      "layer": 2,
+      "name": "双色/三色专色叠印平涂",
+      "nameEn": "Limited Duotone Overprint",
+      "desc": "极度克制仅用 2~3 个专色套叠出丰富视觉层次，海报设计感极强",
+      "short": "printed in striking limited duotone and tri-tone",
+      "natural": "printed in striking limited duotone and tri-tone spot-color fills with bold overprint overlap",
+      "booru": "duotone, limited palette, spot color",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "col_pbr_realistic",
+        "med_unreal_cg",
+        "med_35mm_film",
+        "med_medium_format"
+      ]
+    },
+    {
+      "id": "col_airbrush_gradient",
+      "slot": "coloring",
+      "layer": 2,
+      "name": "光滑喷枪丝滑渐变",
+      "nameEn": "Silky Airbrush Gradients",
+      "desc": "无缝光滑的色阶过渡与奶油般光泽感，80s 都市流行与梦幻科幻招牌",
+      "short": "ultra-smooth airbrushed gradients and glossy tonal transitions",
+      "natural": "shaded with ultra-smooth airbrushed gradients and glossy tonal transitions across rounded volumes",
+      "booru": "airbrush shading, smooth gradient",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional",
+        "render_3d"
+      ],
+      "conflicts": [
+        "med_vector_flat",
+        "med_pixel_16bit",
+        "med_pixel_8bit_crt",
+        "med_linocut"
+      ]
+    },
+    {
+      "id": "col_hatch_shading",
+      "slot": "coloring",
+      "layer": 2,
+      "name": "纯线条交叉排线明暗",
+      "nameEn": "Pure Ink Hatching Values",
+      "desc": "不用大块晕染，完全依赖疏密变化的交叉排线构筑厚重体积感",
+      "short": "shaded purely through dense rhythmic ink hatching",
+      "natural": "shaded purely through dense rhythmic ink hatching and directional cross-line value gradations",
+      "booru": "hatching shading, crosshatching values",
+      "categories": [
+        "traditional",
+        "western_comic",
+        "anime"
+      ],
+      "conflicts": [
+        "med_unreal_cg",
+        "med_35mm_film",
+        "med_medium_format",
+        "med_blindbox_vinyl",
+        "med_vector_flat"
+      ]
+    },
+    {
+      "id": "col_impasto_palette_knife",
+      "slot": "coloring",
+      "layer": 2,
+      "name": "厚重刮刀块面切色",
+      "nameEn": "Thick Palette-Knife Color Slabs",
+      "desc": "粗犷雕塑感颜料切块堆叠，棱角分明且光线反射极具美术馆张力",
+      "short": "heavy sculpted palette-knife slabs of thick vibrant",
+      "natural": "blocked in with heavy sculpted palette-knife slabs of thick vibrant pigment catching crisp directional texture",
+      "booru": "palette knife, thick paint, textured brushwork",
+      "categories": [
+        "traditional",
+        "anime",
+        "western_comic"
+      ],
+      "conflicts": [
+        "med_vector_flat",
+        "med_pixel_16bit",
+        "med_pixel_8bit_crt",
+        "med_35mm_film",
+        "med_medium_format"
+      ]
+    },
+    {
+      "id": "col_ink_wash_mono",
+      "slot": "coloring",
+      "layer": 2,
+      "name": "水墨焦浓重淡清五色",
+      "nameEn": "Five-Tone Ink Wash Dilution",
+      "desc": "以墨代色、浓淡干湿自然交融，空灵写意的东方山水与人物神韵",
+      "short": "rendered in expressive monochrome ink-wash gradation shifting",
+      "natural": "rendered in expressive monochrome ink-wash gradation shifting smoothly from velvety jet black to faint misty gray",
+      "booru": "sumi-e shading, ink wash, grayscale",
+      "categories": [
+        "traditional",
+        "anime"
+      ],
+      "conflicts": [
+        "med_blindbox_vinyl",
+        "med_unreal_cg",
+        "med_pixel_16bit",
+        "med_pixel_8bit_crt",
+        "pal_high_contrast_pop",
+        "pal_neon_cyber",
+        "pal_pastel_dream"
+      ]
+    },
+    {
+      "id": "col_neon_glow_cel",
+      "slot": "coloring",
+      "layer": 2,
+      "name": "赛璐璐叠电光反光边",
+      "nameEn": "Neon-Edge Cel Coloring",
+      "desc": "硬朗暗部色块叠加高饱和荧光反光切边，夜赛博动画高燃利器",
+      "short": "high-contrast dark cel shadows sliced cleanly by",
+      "natural": "shaded with high-contrast dark cel shadows sliced cleanly by hyper-saturated glowing neon bounce edges",
+      "booru": "neon cel shading, glowing rim coloring",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d"
+      ],
+      "conflicts": [
+        "med_35mm_film",
+        "med_medium_format",
+        "med_watercolor",
+        "med_ink_wash"
+      ]
+    },
+    {
+      "id": "col_stained_translucent",
+      "slot": "coloring",
+      "layer": 2,
+      "name": "透光宝石晶体分片着色",
+      "nameEn": "Translucent Jewel-Facet Fill",
+      "desc": "类似琉璃与水晶的内部折射透光分色，华丽耀眼的奇幻魔法质感",
+      "short": "translucent jewel facets with glowing internal color",
+      "natural": "illuminated from within like translucent jewel facets with glowing internal color refraction and glassy breaks",
+      "booru": "translucent coloring, crystal shading, jewel tones",
+      "categories": [
+        "anime",
+        "render_3d",
+        "traditional",
+        "western_comic"
+      ],
+      "conflicts": [
+        "col_manga_halftone",
+        "med_35mm_film",
+        "med_pencil_charcoal"
+      ]
+    },
+    {
+      "id": "col_matcap_clay",
+      "slot": "coloring",
+      "layer": 2,
+      "name": "柔光哑光雕塑着色（MatCap）",
+      "nameEn": "Soft Matte Clay AO Shading",
+      "desc": "柔和闭塞阴影与细腻丝绒高光，极适合表现干净可爱的三维体块",
+      "short": "soft ambient occlusion crevices and silky matte",
+      "natural": "shaded with soft ambient occlusion crevices and silky matte diffuse falloff reminiscent of sculpted clay",
+      "booru": "ambient occlusion, matte shading, clay lighting",
+      "categories": [
+        "render_3d"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "col_iridescent_glass_shader",
+      "slot": "coloring",
+      "layer": 2,
+      "name": "薄膜干涉琉璃折射着色",
+      "nameEn": "Thin-Film Iridescent Glass",
+      "desc": "随视角折射出青紫金光泽的透明介质着色，未来潮玩与视觉海报绝配",
+      "short": "prismatic thin-film interference",
+      "natural": "shaded with prismatic thin-film interference, glossy glass fresnel edges, and luminous internal refraction",
+      "booru": "iridescent shader, fresnel, glass lighting",
+      "categories": [
+        "render_3d"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "col_pixel_hue_shift",
+      "slot": "coloring",
+      "layer": 2,
+      "name": "高阶色相偏移像素阶调",
+      "nameEn": "Hue-Shifted Pixel Ramps",
+      "desc": "暗部往紫蓝偏、高光往暖黄偏，鲜活立体、绝不发灰脏乱的像素神技",
+      "short": "lush hue-shifted pixel ramps pushing shadows cool",
+      "natural": "colored with lush hue-shifted pixel ramps pushing shadows cool violet-blue and highlights luminous warm yellow",
+      "booru": "hue shifting, vibrant pixel shading",
+      "categories": [
+        "pixel_retro"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "col_pixel_pc98_dither",
+      "slot": "coloring",
+      "layer": 2,
+      "name": "PC-98 网格条纹高反差抖动",
+      "nameEn": "PC-98 Stipple-Grid Dithering",
+      "desc": "经典横纹与棋盘格高密度交织，呈现极致迷幻复古电子灰阶",
+      "short": "shaded through dramatic crisp horizontal-stripe and checkerboard",
+      "natural": "shaded through dramatic crisp horizontal-stripe and checkerboard stipple dithering across stark color ramps",
+      "booru": "heavy dithering, pc-98 shading, stipple pixel",
+      "categories": [
+        "pixel_retro"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "col_velvety_soft_blend",
+      "slot": "coloring",
+      "layer": 2,
+      "name": "丝绒柔光色块融色（实测王牌）",
+      "nameEn": "Velvety Blended Color Shapes",
+      "desc": "暗部全用高纯度蓝紫/桃粉冷暖反光替代灰黑，色彩通透如发光软糖",
+      "short": "velvety blended color shapes, warm-cool bounce",
+      "natural": "velvety blended color-field shapes illuminated by luminous warm-cool color bounce",
+      "booru": "soft shading, colorful shadows, glowing colors",
+      "negative": "muddy gray shadows, harsh black shadows, flat unshaded",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional",
+        "render_3d"
+      ],
+      "conflicts": [
+        "col_manga_halftone",
+        "col_ink_wash_mono"
+      ]
+    },
+    {
+      "id": "col_film_halation_response",
+      "slot": "tone_curve",
+      "layer": 2,
+      "name": "电影胶片宽容度柔和曲线",
+      "nameEn": "Log-Curve Cinema Color Grade",
+      "desc": "暗部微青、高光柔和滚降不死白，院线级电影调色影调逻辑",
+      "short": "cinema log curve milky shadows",
+      "natural": "smooth cinema film tone curve with lifted milky shadows and gentle highlight roll-off",
+      "booru": "cinematic color grading, film tone, soft contrast",
+      "categories": [
+        "photography"
+      ],
+      "conflicts": [],
+      "negative": "clipped harsh contrast, over-sharpened digital look"
+    },
+    {
+      "id": "col_cross_process",
+      "slot": "tone_curve",
+      "layer": 2,
+      "name": "反转片交叉冲洗偏色",
+      "nameEn": "Cross-Processed Analog Shift",
+      "desc": "暗部泛青紫、亮部偏黄绿的实验胶片反差，复古先锋时尚味拉满",
+      "short": "cross-processed teal-amber film shift",
+      "natural": "punchy cross-processed film tone curve shifting shadows toward deep teal and highlights toward warm amber",
+      "booru": "cross processing, retro film colors, high contrast",
+      "categories": [
+        "photography"
+      ],
+      "conflicts": [],
+      "negative": "neutral sterile white balance"
+    },
+    {
+      "id": "col_high_key_fashion",
+      "slot": "tone_curve",
+      "layer": 2,
+      "name": "高调通透杂志影调",
+      "nameEn": "High-Key Editorial Luminance",
+      "desc": "大片明亮洁净留白与轻柔浅灰阴影，日杂封面与洁净时尚大片首选",
+      "short": "airy high-key bright editorial exposure",
+      "natural": "airy high-key editorial exposure with luminous bright whites and delicate pale shadows",
+      "booru": "high key, bright exposure, editorial photo",
+      "categories": [
+        "photography"
+      ],
+      "conflicts": [],
+      "negative": "muddy dark shadows, underexposed gloom"
+    },
+    {
+      "id": "tone_low_key_chiaroscuro",
+      "slot": "tone_curve",
+      "layer": 2,
+      "name": "低调深暗影调（Low-Key）",
+      "nameEn": "Moody Low-Key Exposure",
+      "desc": "大面积深邃丝绒暗部包裹少量精准高光，神秘肃穆且富有戏剧压迫感",
+      "short": "moody low-key velvety dark exposure",
+      "natural": "moody low-key exposure anchored in rich velvety shadow blacks with sculpted pools of selective highlight",
+      "booru": "low key, dark photography, dramatic exposure",
+      "negative": "washed-out bright white, flat overexposure",
+      "categories": [
+        "photography"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "tone_kodak_portra_warm",
+      "slot": "tone_curve",
+      "layer": 2,
+      "name": "柯达人像暖润负片曲线",
+      "nameEn": "Warm Analog Portrait Negative Curve",
+      "desc": "肤色粉嫩通透、高光极其耐过曝、阴影略带奶油暖灰的经典负片质感",
+      "short": "warm pastel analog portrait film curve",
+      "natural": "warm forgiving analog portrait-film curve with luminous natural skin tones and creamy soft highlights",
+      "booru": "kodak portra aesthetic, warm film tone",
+      "negative": "harsh digital contrast, neon oversaturation",
+      "categories": [
+        "photography"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "tone_silver_halide_contrast",
+      "slot": "tone_curve",
+      "layer": 2,
+      "name": "银盐高反差硬调曲线",
+      "nameEn": "Punchy Silver-Halide Contrast",
+      "desc": "黑得扎实、白得透亮、中间调干脆利落的经典暗房冲印高反差",
+      "short": "punchy high-contrast darkroom silver tone",
+      "natural": "punchy darkroom silver-halide tone curve with deep crisp blacks and sparkling brilliant highlights",
+      "booru": "high contrast film, punchy shadows",
+      "negative": "flat muddy gray, low contrast haze",
+      "categories": [
+        "photography"
+      ],
+      "conflicts": []
+    },
     {
       "id": "detail_hyper_intricate",
       "slot": "detail",
@@ -571,10 +2424,19 @@
       "name": "极繁精致抠细节（大立绘级）",
       "nameEn": "Hyper-Intricate High Detail",
       "desc": "发丝、蕾丝、金属雕花与环境小物全数精雕细琢，信息密度拉满",
-      "prompt": "packed with hyper-intricate fine details, delicate hair strands, ornate fabric folds, and richly crafted micro-elements",
-      "booru_tags": "intricate details, ultra detailed",
-      "categories": ["anime", "western_comic", "render_3d", "traditional", "photography"],
-      "conflicts": ["med_lowpoly_ps1"]
+      "short": "hyper-intricate fine details",
+      "natural": "packed with hyper-intricate fine details, delicate hair strands, ornate fabric folds, and richly crafted micro-elements",
+      "booru": "intricate details, ultra detailed",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography"
+      ],
+      "conflicts": [
+        "med_lowpoly_ps1"
+      ]
     },
     {
       "id": "detail_balanced",
@@ -583,9 +2445,17 @@
       "name": "适中常规完成度",
       "nameEn": "Balanced Editorial Polish",
       "desc": "视觉中心精绘、次要区域适度概括，主次清晰耐看",
-      "prompt": "finished with balanced visual density, refined focal details, and clean secondary areas",
-      "booru_tags": "balanced detail, clean composition",
-      "categories": ["anime", "western_comic", "render_3d", "traditional", "photography", "pixel_retro"],
+      "short": "balanced visual density",
+      "natural": "finished with balanced visual density, refined focal details, and clean secondary areas",
+      "booru": "balanced detail, clean composition",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
       "conflicts": []
     },
     {
@@ -595,10 +2465,17 @@
       "name": "极简大块省略（Sakuga 高燃原画感）",
       "nameEn": "Minimalist Sakuga Simplification",
       "desc": "为了爆发力与速度感，故意省去琐碎细节，头发衣褶合成大色块",
-      "prompt": "deliberately simplified with bold massed shapes and omitted micro-details, evoking high-energy sakuga animation keyframes",
-      "booru_tags": "simplified details, sakuga aesthetic, bold shapes",
-      "categories": ["anime", "western_comic", "traditional", "pixel_retro"],
-      "conflicts": []
+      "short": "bold simplified massed shapes, sakuga",
+      "natural": "deliberately simplified bold massed color shapes evoking high-energy sakuga animation keyframes",
+      "booru": "simplified details, sakuga aesthetic, bold shapes",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional",
+        "pixel_retro"
+      ],
+      "conflicts": [],
+      "negative": "hyper-intricate micro-details, dense cluttered textures, fine individual hair strands"
     },
     {
       "id": "detail_zen_negative_space",
@@ -607,10 +2484,19 @@
       "name": "极简留白概括",
       "nameEn": "Minimalist Negative Space",
       "desc": "高度克制画面元素，以大面积呼吸留白衬托核心剪影",
-      "prompt": "distilled to minimalist graphic clarity with generous breathing negative space and zero visual clutter",
-      "booru_tags": "minimalism, simple details, negative space",
-      "categories": ["anime", "western_comic", "render_3d", "traditional", "photography", "pixel_retro"],
-      "conflicts": []
+      "short": "minimalist clean graphic negative space",
+      "natural": "distilled minimalist graphic clarity with generous calm breathing space around the focal silhouette",
+      "booru": "minimalism, simple details, negative space",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": [],
+      "negative": "cluttered background, busy ornaments, visual noise"
     },
     {
       "id": "detail_micro_tactile",
@@ -619,12 +2505,137 @@
       "name": "微距超写实材质细节",
       "nameEn": "Micro-Tactile Materiality",
       "desc": "纤维织纹、肌肤毛孔、尘埃划痕与真实物理磨损纤毫毕现",
-      "prompt": "rich in authentic micro-tactile surface details, fabric weave, subtle imperfections, and physical wear",
-      "booru_tags": "hyperrealistic texture, micro details",
-      "categories": ["render_3d", "photography", "traditional"],
+      "short": "authentic micro-tactile surface details",
+      "natural": "rich in authentic micro-tactile surface details, fabric weave, subtle imperfections, and physical wear",
+      "booru": "hyperrealistic texture, micro details",
+      "categories": [
+        "render_3d",
+        "photography",
+        "traditional"
+      ],
       "conflicts": []
     },
-
+    {
+      "id": "detail_selective_focus",
+      "slot": "detail",
+      "layer": 2,
+      "name": "视觉中心精绘/边缘省略",
+      "nameEn": "Focal-First Selective Detail",
+      "desc": "眼睛与核心道具精雕细琢，外围衣摆与背景大笔概括虚化，大师级控场",
+      "short": "masterful selective detail",
+      "natural": "rendered with masterful selective detail, razor-crisp on the focal face and loosening into bold painterly strokes toward the edges",
+      "booru": "selective detail, painterly edges",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional",
+        "render_3d",
+        "photography"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "detail_ornate_maximalist",
+      "slot": "detail",
+      "layer": 2,
+      "name": "新艺术/洛可可极繁装饰",
+      "nameEn": "Ornate Art-Nouveau Maximalism",
+      "desc": "满铺藤蔓花卉、鎏金纹章与精密装饰线条，塔罗牌与典藏海报风",
+      "short": "lavishly embellished with ornate Art-Nouveau motifs",
+      "natural": "lavishly embellished with ornate Art-Nouveau motifs, curling botanical filigree, and dense decorative splendor",
+      "booru": "art nouveau, ornate, maximalist detail",
+      "categories": [
+        "anime",
+        "traditional",
+        "western_comic",
+        "render_3d"
+      ],
+      "conflicts": [
+        "med_lowpoly_ps1",
+        "med_pixel_8bit_crt"
+      ]
+    },
+    {
+      "id": "detail_mechanical_grebles",
+      "slot": "detail",
+      "layer": 2,
+      "name": "硬核工业机械琐细",
+      "nameEn": "Dense Mechanical Greebles",
+      "desc": "密集排布的接缝、管线、螺栓与警示标贴，机甲/科幻工业概念最爱",
+      "short": "engineered with dense mechanical panel lines",
+      "natural": "engineered with dense mechanical panel lines, exposed cabling, precision rivets, and intricate industrial greebles",
+      "booru": "mechanical details, sci-fi greebles, intricate machinery",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "photography"
+      ],
+      "conflicts": [
+        "med_lowpoly_ps1",
+        "med_pixel_8bit_crt"
+      ]
+    },
+    {
+      "id": "detail_sketch_incomplete",
+      "slot": "detail",
+      "layer": 2,
+      "name": "未完成感随性留白草稿",
+      "nameEn": "Deliberately Unfinished Sketch",
+      "desc": "抓准核心神韵即停笔，保留大量透气空白与未收尾的飞舞笔触",
+      "short": "unfinished around periphery",
+      "natural": "left artistically unfinished around the periphery, fading gracefully into raw sketch lines and open untouched ground",
+      "booru": "unfinished, loose sketch detail, open background",
+      "categories": [
+        "anime",
+        "traditional",
+        "western_comic"
+      ],
+      "conflicts": [
+        "med_unreal_cg",
+        "med_35mm_film",
+        "med_medium_format"
+      ]
+    },
+    {
+      "id": "detail_storybook_cozy",
+      "slot": "detail",
+      "layer": 2,
+      "name": "治愈绘本温暖小物密度",
+      "nameEn": "Cozy Storybook Prop Richness",
+      "desc": "错落有致的盆栽、杯盏、书本等生活气息细节，耐看而不拥挤杂乱",
+      "short": "charming lived-in storybook details",
+      "natural": "enriched with charming lived-in storybook details, cozy household touches, and inviting narrative warmth",
+      "booru": "cozy detail, storybook illustration, lived-in",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional",
+        "render_3d",
+        "pixel_retro"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "detail_pixel_minimal_icon",
+      "slot": "detail",
+      "layer": 2,
+      "name": "极简图标符号化概括",
+      "nameEn": "Ultra-Minimal Iconic Clarity",
+      "desc": "极致删减至最核心识别符号，零多余噪点，缩到指甲盖大依然清晰",
+      "short": "ultra-minimal iconic silhouette clarity",
+      "natural": "stripped-down iconic minimal clarity readable instantly even at small thumbnail scale",
+      "booru": "iconic minimalism, simple clean design",
+      "categories": [
+        "pixel_retro",
+        "western_comic",
+        "anime",
+        "traditional",
+        "render_3d"
+      ],
+      "conflicts": [],
+      "negative": "cluttered micro-details, noisy textures"
+    },
     {
       "id": "pal_desaturated_cool",
       "slot": "palette",
@@ -632,11 +2643,25 @@
       "name": "低饱和冷蓝灰",
       "nameEn": "Muted Cool Slate Blue",
       "desc": "克制沉静、电影感十足的青灰与冰蓝基调，清冷疏离",
-      "prompt": "unified by a muted cool slate-blue and overcast silver-gray color palette",
-      "booru_tags": "muted colors, cool palette, blue-gray",
-      "categories": ["anime", "western_comic", "render_3d", "traditional", "photography", "pixel_retro"],
+      "short": "muted cool slate-blue and overcast silver-gray color palette",
+      "natural": "unified by a muted cool slate-blue and overcast silver-gray color palette",
+      "booru": "muted colors, cool palette, blue-gray",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
       "conflicts": [],
-      "swatches": ["#1e293b", "#475569", "#64748b", "#94a3b8", "#cbd5e1"]
+      "swatches": [
+        "#1e293b",
+        "#475569",
+        "#64748b",
+        "#94a3b8",
+        "#cbd5e1"
+      ]
     },
     {
       "id": "pal_high_contrast_pop",
@@ -645,11 +2670,26 @@
       "name": "高饱和强撞色",
       "nameEn": "High-Saturation Pop Clash",
       "desc": "明艳跳跃的互补强撞色，潮流海报与高燃摇滚视觉首选",
-      "prompt": "energized by a bold high-saturation pop-art color palette with vivid complementary clashes",
-      "booru_tags": "vibrant colors, high saturation, colorful",
-      "categories": ["anime", "western_comic", "render_3d", "traditional", "pixel_retro"],
-      "conflicts": ["col_manga_halftone"],
-      "swatches": ["#ef4444", "#facc15", "#06b6d4", "#ec4899", "#18181b"]
+      "short": "bold high-saturation pop-art color palette with vivid",
+      "natural": "energized by a bold high-saturation pop-art color palette with vivid complementary clashes",
+      "booru": "vibrant colors, high saturation, colorful",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "col_manga_halftone"
+      ],
+      "swatches": [
+        "#ef4444",
+        "#facc15",
+        "#06b6d4",
+        "#ec4899",
+        "#18181b"
+      ]
     },
     {
       "id": "pal_retro_warm_amber",
@@ -658,11 +2698,25 @@
       "name": "复古暖黄胶片",
       "nameEn": "Nostalgic Warm Amber",
       "desc": "90年代动画与老照片的焦糖琥珀与淡奶白暖调，怀旧温情",
-      "prompt": "bathed in a nostalgic warm amber, muted ochre, and faded cream vintage palette",
-      "booru_tags": "warm colors, retro palette, sepia tint",
-      "categories": ["anime", "western_comic", "render_3d", "traditional", "photography", "pixel_retro"],
+      "short": "nostalgic warm amber",
+      "natural": "bathed in a nostalgic warm amber, muted ochre, and faded cream vintage palette",
+      "booru": "warm colors, retro palette, sepia tint",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
       "conflicts": [],
-      "swatches": ["#451a03", "#b45309", "#f59e0b", "#fde68a", "#fef3c7"]
+      "swatches": [
+        "#451a03",
+        "#b45309",
+        "#f59e0b",
+        "#fde68a",
+        "#fef3c7"
+      ]
     },
     {
       "id": "pal_neon_cyber",
@@ -671,11 +2725,26 @@
       "name": "霓虹赛博品红青",
       "nameEn": "Cyberpunk Magenta & Cyan",
       "desc": "深暗夜色基底上刺眼品红与电光青绿碰撞，都市科幻氛围拉满",
-      "prompt": "styled in an electric cyberpunk palette of deep midnight indigo slashed with neon magenta and cyan",
-      "booru_tags": "neon palette, cyberpunk colors, magenta and cyan",
-      "categories": ["anime", "western_comic", "render_3d", "photography", "pixel_retro"],
-      "conflicts": ["col_manga_halftone"],
-      "swatches": ["#0f0720", "#312e81", "#ec4899", "#22d3ee", "#a855f7"]
+      "short": "electric cyberpunk palette of deep midnight indigo",
+      "natural": "styled in an electric cyberpunk palette of deep midnight indigo slashed with neon magenta and cyan",
+      "booru": "neon palette, cyberpunk colors, magenta and cyan",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "col_manga_halftone"
+      ],
+      "swatches": [
+        "#0f0720",
+        "#312e81",
+        "#ec4899",
+        "#22d3ee",
+        "#a855f7"
+      ]
     },
     {
       "id": "pal_bw_red_accent",
@@ -684,11 +2753,25 @@
       "name": "极简黑白红点缀",
       "nameEn": "Stark B&W with Crimson Accent",
       "desc": "极高辨识度的无彩色黑白世界，仅以一抹朱红引爆视觉焦点",
-      "prompt": "restricted to a striking monochrome black-and-white palette punctuated by a single vivid crimson red accent",
-      "booru_tags": "black and white, spot color, red accent",
-      "categories": ["anime", "western_comic", "render_3d", "traditional", "photography", "pixel_retro"],
+      "short": "striking monochrome black-and-white palette punctuated by single",
+      "natural": "restricted to a striking monochrome black-and-white palette punctuated by a single vivid crimson red accent",
+      "booru": "black and white, spot color, red accent",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
       "conflicts": [],
-      "swatches": ["#09090b", "#3f3f46", "#d4d4d8", "#fafafa", "#dc2626"]
+      "swatches": [
+        "#09090b",
+        "#3f3f46",
+        "#d4d4d8",
+        "#fafafa",
+        "#dc2626"
+      ]
     },
     {
       "id": "pal_pastel_dream",
@@ -697,11 +2780,27 @@
       "name": "粉彩莫兰迪低对比",
       "nameEn": "Soft Morandi Pastel",
       "desc": "高明度粉雾灰调，温柔梦幻、无侵略性的治愈氛围",
-      "prompt": "harmonized in a dreamy high-key pastel Morandi palette of dusty rose, sage mint, and soft lavender",
-      "booru_tags": "pastel colors, soft palette, muted pastel",
-      "categories": ["anime", "western_comic", "render_3d", "traditional", "photography", "pixel_retro"],
-      "conflicts": ["col_manga_halftone"],
-      "swatches": ["#f5d0fe", "#fbcfe8", "#bae6fd", "#bbf7d0", "#e2e8f0"]
+      "short": "dreamy high-key pastel Morandi palette of dusty rose",
+      "natural": "harmonized in a dreamy high-key pastel Morandi palette of dusty rose, sage mint, and soft lavender",
+      "booru": "pastel colors, soft palette, muted pastel",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "col_manga_halftone"
+      ],
+      "swatches": [
+        "#f5d0fe",
+        "#fbcfe8",
+        "#bae6fd",
+        "#bbf7d0",
+        "#e2e8f0"
+      ]
     },
     {
       "id": "pal_gothic_gold",
@@ -710,11 +2809,25 @@
       "name": "暗黑哥特深金红",
       "nameEn": "Dark Baroque Gold & Burgundy",
       "desc": "深曜石黑底配酒红与古铜金，华丽肃穆的史诗哥特气质",
-      "prompt": "anchored in a rich dark gothic palette of obsidian black, deep burgundy, and tarnished antique gold",
-      "booru_tags": "dark palette, gold and crimson, gothic colors",
-      "categories": ["anime", "western_comic", "render_3d", "traditional", "photography", "pixel_retro"],
+      "short": "anchored in rich dark gothic palette of",
+      "natural": "anchored in a rich dark gothic palette of obsidian black, deep burgundy, and tarnished antique gold",
+      "booru": "dark palette, gold and crimson, gothic colors",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
       "conflicts": [],
-      "swatches": ["#0c0a09", "#450a0a", "#991b1b", "#b45309", "#fcd34d"]
+      "swatches": [
+        "#0c0a09",
+        "#450a0a",
+        "#991b1b",
+        "#b45309",
+        "#fcd34d"
+      ]
     },
     {
       "id": "pal_summer_azure",
@@ -723,13 +2836,392 @@
       "name": "夏日透明青空薄荷",
       "nameEn": "Crisp Summer Sky & Mint",
       "desc": "高透亮钴蓝、积雨云纯白与浅薄荷绿，典型新海诚式清新夏日",
-      "prompt": "illuminated by a refreshing summer palette of translucent cerulean sky blue, crisp cloud white, and sunlit mint green",
-      "booru_tags": "bright blue palette, summer colors, clear sky",
-      "categories": ["anime", "render_3d", "traditional", "photography", "pixel_retro"],
+      "short": "refreshing summer palette of translucent cerulean sky blue",
+      "natural": "illuminated by a refreshing summer palette of translucent cerulean sky blue, crisp cloud white, and sunlit mint green",
+      "booru": "bright blue palette, summer colors, clear sky",
+      "categories": [
+        "anime",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
       "conflicts": [],
-      "swatches": ["#0284c7", "#38bdf8", "#e0f2fe", "#34d399", "#fef08a"]
+      "swatches": [
+        "#0284c7",
+        "#38bdf8",
+        "#e0f2fe",
+        "#34d399",
+        "#fef08a"
+      ]
     },
-
+    {
+      "id": "pal_earth_olive",
+      "slot": "palette",
+      "layer": 3,
+      "name": "大地苔绿与陶土暖棕",
+      "nameEn": "Earthy Terracotta & Olive",
+      "desc": "森林苔藓、赤陶泥瓦与亚麻米色，吉卜力与自然治愈旅途基调",
+      "short": "warm earthy palette of mossy olive green",
+      "natural": "grounded in a warm earthy palette of mossy olive green, baked terracotta, and raw natural linen",
+      "booru": "earthy tones, olive green, terracotta",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "col_ink_wash_mono"
+      ],
+      "swatches": [
+        "#3f4a2e",
+        "#6b705c",
+        "#a5a58d",
+        "#cb997e",
+        "#b5654d"
+      ]
+    },
+    {
+      "id": "pal_midnight_indigo_gold",
+      "slot": "palette",
+      "layer": 3,
+      "name": "午夜群青与星月金",
+      "nameEn": "Midnight Indigo & Star Gold",
+      "desc": "深邃蓝夜衬托璀璨星芒金黄，奇幻史诗、塔罗占星与童话夜戏首选",
+      "short": "enchanting nocturnal palette of deep midnight indigo",
+      "natural": "steeped in an enchanting nocturnal palette of deep midnight indigo accented with gleaming starlight gold",
+      "booru": "indigo and gold, starry palette, royal night",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "col_ink_wash_mono"
+      ],
+      "swatches": [
+        "#0f172a",
+        "#1e1b4b",
+        "#3730a3",
+        "#f59e0b",
+        "#fef08a"
+      ]
+    },
+    {
+      "id": "pal_crimson_noir",
+      "slot": "palette",
+      "layer": 3,
+      "name": "暗夜绯红悬疑",
+      "nameEn": "Noir Charcoal & Blood Crimson",
+      "desc": "压抑炭黑与炙热深红碰撞，复仇、惊悚、硬派动作极强戏剧张力",
+      "short": "brooding noir charcoal shadows slashed sharply with",
+      "natural": "dominated by brooding noir charcoal shadows slashed sharply with deep blood crimson",
+      "booru": "dark red palette, noir colors, crimson and black",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "col_ink_wash_mono"
+      ],
+      "swatches": [
+        "#09090b",
+        "#1c1917",
+        "#450a0a",
+        "#b91c1c",
+        "#ef4444"
+      ]
+    },
+    {
+      "id": "pal_sunset_vaporwave",
+      "slot": "palette",
+      "layer": 3,
+      "name": "落日蒸汽波粉紫橙",
+      "nameEn": "Vaporwave Sunset Haze",
+      "desc": "珊瑚橙、霓虹粉与暮光紫丝滑融合，80s 怀旧合成器浪漫滤镜",
+      "short": "nostalgic vaporwave sunset gradient of coral orange",
+      "natural": "glowing in a nostalgic vaporwave sunset gradient of coral orange, electric rose pink, and deep twilight violet",
+      "booru": "vaporwave palette, synthwave sunset, pink and purple",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "col_ink_wash_mono",
+        "col_manga_halftone"
+      ],
+      "swatches": [
+        "#2e1065",
+        "#7e22ce",
+        "#ec4899",
+        "#fb7185",
+        "#fdba74"
+      ]
+    },
+    {
+      "id": "pal_washi_traditional",
+      "slot": "palette",
+      "layer": 3,
+      "name": "东方靛青青瓷朱砂",
+      "nameEn": "Traditional Indigo & Vermilion",
+      "desc": "沉静蓝靛、温润天青配一抹朱砂红，新国风、和风浮世绘高级典雅",
+      "short": "classical Eastern pigments of faded indigo",
+      "natural": "harmonized in classical Eastern pigments of faded indigo, pale celadon jade, aged ivory, and crisp vermilion",
+      "booru": "traditional colors, indigo and vermilion, japanese palette",
+      "categories": [
+        "traditional",
+        "anime",
+        "western_comic",
+        "render_3d",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "col_ink_wash_mono"
+      ],
+      "swatches": [
+        "#1d3557",
+        "#457b9d",
+        "#a8dadc",
+        "#f1faee",
+        "#e63946"
+      ]
+    },
+    {
+      "id": "pal_acid_lime_black",
+      "slot": "palette",
+      "layer": 3,
+      "name": "酸性荧光绿与曜石黑",
+      "nameEn": "Acid Lime & Carbon Black",
+      "desc": "前卫锐利的科技机能撞色，街头滑板、潮玩海报与赛博 UI 视觉炸弹",
+      "short": "cutting-edge techwear palette of matte carbon black",
+      "natural": "electrified by a cutting-edge techwear palette of matte carbon black and razor-bright acid lime",
+      "booru": "acid green, black and lime, techwear palette",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "col_ink_wash_mono",
+        "col_manga_halftone"
+      ],
+      "swatches": [
+        "#09090b",
+        "#18181b",
+        "#3f3f46",
+        "#84cc16",
+        "#bef264"
+      ]
+    },
+    {
+      "id": "pal_matcha_cream",
+      "slot": "palette",
+      "layer": 3,
+      "name": "抹茶奶白日杂治愈",
+      "nameEn": "Matcha Green & Warm Cream",
+      "desc": "柔和清透的日式生活美学配色，咖啡厅日常、温柔手账与文艺插画绝配",
+      "short": "gentle Japanese editorial palette of dusty matcha green",
+      "natural": "softened by a gentle Japanese editorial palette of dusty matcha green, warm oat cream, and pale walnut",
+      "booru": "matcha green, cream palette, soft warm",
+      "categories": [
+        "anime",
+        "traditional",
+        "render_3d",
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "col_ink_wash_mono"
+      ],
+      "swatches": [
+        "#586f52",
+        "#8ba17f",
+        "#d4dfc7",
+        "#f7f3e8",
+        "#a98467"
+      ]
+    },
+    {
+      "id": "pal_sepia_archival",
+      "slot": "palette",
+      "layer": 3,
+      "name": "怀旧棕褐老照片",
+      "nameEn": "Archival Sepia & Ivory",
+      "desc": "泛黄文献与古典蚀刻的温暖棕褐单色调，历史厚重与时光记忆感",
+      "short": "timeless archival sepia brown",
+      "natural": "toned in timeless archival sepia brown, warm umber shadows, and faded parchment ivory",
+      "booru": "sepia, vintage monochrome, archival tone",
+      "categories": [
+        "traditional",
+        "photography",
+        "anime",
+        "western_comic",
+        "render_3d",
+        "pixel_retro"
+      ],
+      "conflicts": [],
+      "swatches": [
+        "#2b1e16",
+        "#5c4033",
+        "#8d6e63",
+        "#d7ccc8",
+        "#f5ebe0"
+      ]
+    },
+    {
+      "id": "pal_prismatic_iridescent",
+      "slot": "palette",
+      "layer": 3,
+      "name": "镭射珠光虹彩",
+      "nameEn": "Iridescent Prism Pearl",
+      "desc": "气泡与水晶折射般的柔和七彩光泽，潮流 3D 盲盒、梦幻虚拟偶像首选",
+      "short": "delicate iridescent pearl",
+      "natural": "shimmering with delicate iridescent pearl, holographic opal shifts, and prismatic pastel reflections",
+      "booru": "iridescent, holographic colors, pearl sheen",
+      "categories": [
+        "render_3d",
+        "anime",
+        "photography",
+        "western_comic"
+      ],
+      "conflicts": [
+        "col_ink_wash_mono",
+        "col_manga_halftone"
+      ],
+      "swatches": [
+        "#e0f2fe",
+        "#f5d0fe",
+        "#fde68a",
+        "#99f6e4",
+        "#c4b5fd"
+      ]
+    },
+    {
+      "id": "pal_cold_industrial",
+      "slot": "palette",
+      "layer": 3,
+      "name": "冷峻钢灰与工业锈橙",
+      "nameEn": "Steel Gray & Industrial Rust",
+      "desc": "铁锈橙唤醒冰冷水泥与金属灰，废土科幻、机甲基地与写实军工美学",
+      "short": "cold industrial slate steel and weathered concrete",
+      "natural": "calibrated in cold industrial slate steel and weathered concrete punctuated by oxidized rust orange",
+      "booru": "industrial palette, gray and orange, rusty tones",
+      "categories": [
+        "render_3d",
+        "photography",
+        "anime",
+        "western_comic",
+        "traditional",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "col_ink_wash_mono"
+      ],
+      "swatches": [
+        "#1f2937",
+        "#4b5563",
+        "#9ca3af",
+        "#c2410c",
+        "#f97316"
+      ]
+    },
+    {
+      "id": "pal_cherry_blossom_dusk",
+      "slot": "palette",
+      "layer": 3,
+      "name": "樱花暮色粉桃蓝紫",
+      "nameEn": "Sakura Dusk & Twilight Blue",
+      "desc": "黄昏天际暮蓝与温柔樱粉交织，极度浪漫的日系青春与电影告别氛围",
+      "short": "poetic sakura dusk palette balancing soft blossom",
+      "natural": "washed in a poetic sakura dusk palette balancing soft blossom pink against cool twilight periwinkle blue",
+      "booru": "pink and blue, sakura dusk, twilight colors",
+      "categories": [
+        "anime",
+        "traditional",
+        "render_3d",
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "col_ink_wash_mono",
+        "col_manga_halftone"
+      ],
+      "swatches": [
+        "#312e81",
+        "#6366f1",
+        "#c4b5fd",
+        "#f9a8d4",
+        "#ffe4e6"
+      ]
+    },
+    {
+      "id": "pal_gameboy_4shade",
+      "slot": "palette",
+      "layer": 3,
+      "name": "掌机四阶豆绿色板",
+      "nameEn": "Classic 4-Shade Handheld Green",
+      "desc": "极致复古辨识度的四阶单色橄榄液晶屏色调，纯正独立怀旧风情",
+      "short": "nostalgic four-shade retro handheld LCD olive-green monochrome palette",
+      "natural": "strictly limited to a nostalgic four-shade retro handheld LCD olive-green monochrome palette",
+      "booru": "game boy palette, 4 colors, green monochrome",
+      "categories": [
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "col_pbr_realistic"
+      ],
+      "swatches": [
+        "#0f380f",
+        "#306230",
+        "#8bac0f",
+        "#9bbc0f"
+      ]
+    },
+    {
+      "id": "pal_electric_blue_mango",
+      "slot": "palette",
+      "layer": 3,
+      "name": "电光蓝紫 × 芒果暖黄撞色（实测王牌）",
+      "nameEn": "Electric Cobalt-Violet & Mango Gold",
+      "desc": "高透亮钴蓝渐变紫罗兰碰撞明艳芒果黄与珊瑚桃粉腮红，吸睛治愈天花板",
+      "short": "vivid cobalt-blue violet, warm mango-yellow, coral blush",
+      "natural": "vivid high-clarity palette of electric cobalt blue fading into dreamy violet with bright mango-yellow and rosy coral accents",
+      "booru": "blue and yellow palette, purple gradient, vibrant colors",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "col_manga_halftone",
+        "col_ink_wash_mono"
+      ],
+      "swatches": [
+        "#1d4ed8",
+        "#6366f1",
+        "#a855f7",
+        "#fbbf24",
+        "#fb7185"
+      ]
+    },
     {
       "id": "tex_clean_smooth",
       "slot": "texture",
@@ -737,10 +3229,20 @@
       "name": "干净无噪点（纯粹表面）",
       "nameEn": "Pristine Clean Surface",
       "desc": "极度纯净的现代数字画面表面，无多余颗粒与纸纹干扰",
-      "prompt": "with a pristine, ultra-clean noise-free surface finish",
-      "booru_tags": "clean surface, smooth finish",
-      "categories": ["anime", "western_comic", "render_3d", "photography", "pixel_retro"],
-      "conflicts": ["med_pencil_charcoal"]
+      "short": "pristine silky smooth clean surface",
+      "natural": "pristine ultra-clean velvety smooth digital surface finish",
+      "booru": "clean surface, smooth finish",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "med_pencil_charcoal"
+      ],
+      "negative": "heavy film grain, noisy paper texture, dirt, scratches, grunge"
     },
     {
       "id": "tex_watercolor_paper",
@@ -749,10 +3251,17 @@
       "name": "冷压水彩纸纹",
       "nameEn": "Cold-Press Watercolor Paper",
       "desc": "细腻柔和的凹凸水彩纸纤维肌理，瞬间增添手作温度",
-      "prompt": "overlaid with subtle cold-press watercolor paper grain across the canvas",
-      "booru_tags": "paper texture, watercolor paper",
-      "categories": ["anime", "western_comic", "traditional"],
-      "conflicts": ["med_pixel_16bit"]
+      "short": "subtle cold-press watercolor paper grain across canvas",
+      "natural": "overlaid with subtle cold-press watercolor paper grain across the canvas",
+      "booru": "paper texture, watercolor paper",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional"
+      ],
+      "conflicts": [
+        "med_pixel_16bit"
+      ]
     },
     {
       "id": "tex_film_grain",
@@ -761,9 +3270,16 @@
       "name": "35mm 胶片颗粒",
       "nameEn": "Fine 35mm Film Grain",
       "desc": "有机胶片卤化银微颗粒，打破塑料数码感，提升电影质感",
-      "prompt": "finished with organic fine 35mm analog film grain",
-      "booru_tags": "film grain, analog texture",
-      "categories": ["anime", "western_comic", "render_3d", "traditional", "photography"],
+      "short": "organic fine 35mm analog film grain",
+      "natural": "finished with organic fine 35mm analog film grain",
+      "booru": "film grain, analog texture",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography"
+      ],
       "conflicts": []
     },
     {
@@ -773,9 +3289,14 @@
       "name": "印刷半调网点（Halftone）",
       "nameEn": "Retro Halftone Print Dots",
       "desc": "蜘蛛宇宙/复古漫刊式的印刷网点与轻微套色错位质感",
-      "prompt": "textured with stylized vintage comic halftone dot matrices and subtle print ink texture",
-      "booru_tags": "halftone, print texture",
-      "categories": ["anime", "western_comic", "render_3d"],
+      "short": "stylized vintage comic halftone dot matrices and",
+      "natural": "textured with stylized vintage comic halftone dot matrices and subtle print ink texture",
+      "booru": "halftone, print texture",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d"
+      ],
       "conflicts": []
     },
     {
@@ -785,10 +3306,20 @@
       "name": "亚麻油画布肌理",
       "nameEn": "Woven Linen Canvas Grain",
       "desc": "厚实编织帆布底纹，强化传统架上绘画与美术馆厚重感",
-      "prompt": "carrying the tactile weave of primed linen oil-painting canvas",
-      "booru_tags": "canvas texture",
-      "categories": ["traditional", "anime", "western_comic"],
-      "conflicts": ["med_digital_cel", "med_vector_flat", "med_npr_toon_3d", "med_pixel_16bit"]
+      "short": "tactile weave of primed linen oil-painting canvas",
+      "natural": "carrying the tactile weave of primed linen oil-painting canvas",
+      "booru": "canvas texture",
+      "categories": [
+        "traditional",
+        "anime",
+        "western_comic"
+      ],
+      "conflicts": [
+        "med_digital_cel",
+        "med_vector_flat",
+        "med_npr_toon_3d",
+        "med_pixel_16bit"
+      ]
     },
     {
       "id": "tex_vintage_aged",
@@ -797,9 +3328,15 @@
       "name": "做旧泛黄折痕纸",
       "nameEn": "Aged Vintage Poster Wear",
       "desc": "岁月沉淀的微泛黄、轻折痕与旧海报磨边，复古叙事感极强",
-      "prompt": "weathered with gentle vintage paper yellowing, subtle creases, and archival print wear",
-      "booru_tags": "aged paper, vintage texture, worn",
-      "categories": ["anime", "western_comic", "traditional", "photography"],
+      "short": "gentle vintage paper yellowing",
+      "natural": "weathered with gentle vintage paper yellowing, subtle creases, and archival print wear",
+      "booru": "aged paper, vintage texture, worn",
+      "categories": [
+        "anime",
+        "western_comic",
+        "traditional",
+        "photography"
+      ],
       "conflicts": []
     },
     {
@@ -809,10 +3346,18 @@
       "name": "CRT 显像管扫描线",
       "nameEn": "CRT Monitor Scanlines",
       "desc": "老式电视/街机显像管水平扫描线与荧光微粒，复古电子味拉满",
-      "prompt": "viewed through subtle retro CRT monitor scanlines and phosphor pixel glow",
-      "booru_tags": "scanlines, crt effect, retro display",
-      "categories": ["pixel_retro", "anime", "render_3d"],
-      "conflicts": ["med_watercolor", "med_ink_wash"]
+      "short": "subtle retro CRT monitor scanlines and phosphor",
+      "natural": "viewed through subtle retro CRT monitor scanlines and phosphor pixel glow",
+      "booru": "scanlines, crt effect, retro display",
+      "categories": [
+        "pixel_retro",
+        "anime",
+        "render_3d"
+      ],
+      "conflicts": [
+        "med_watercolor",
+        "med_ink_wash"
+      ]
     },
     {
       "id": "tex_matte_plastic",
@@ -821,12 +3366,370 @@
       "name": "磨砂潮玩亚光肌理",
       "nameEn": "Soft-Touch Matte Vinyl",
       "desc": "类似盲盒手办的微磨砂细腻反光表面，精致可爱",
-      "prompt": "finished with a smooth soft-touch matte vinyl and delicate satin sheen",
-      "booru_tags": "matte texture, plastic material",
-      "categories": ["render_3d"],
-      "conflicts": ["med_watercolor"]
+      "short": "smooth soft-touch matte vinyl and delicate satin sheen",
+      "natural": "finished with a smooth soft-touch matte vinyl and delicate satin sheen",
+      "booru": "matte texture, plastic material",
+      "categories": [
+        "render_3d"
+      ],
+      "conflicts": [
+        "med_watercolor"
+      ]
     },
-
+    {
+      "id": "tex_risograph_misprint",
+      "slot": "texture",
+      "layer": 3,
+      "name": "孔版套色错位颗粒",
+      "nameEn": "Risograph Color Misregistration",
+      "desc": "边缘轻微 CMYK/专色错位叠加粗颗粒油墨，独立潮流出版物味拉满",
+      "short": "authentic risograph ink grain and subtle charming",
+      "natural": "bearing authentic risograph ink grain and subtle charming color-plate misregistration along edges",
+      "booru": "misregistration, chromatic print shift, ink grain",
+      "categories": [
+        "traditional",
+        "anime",
+        "western_comic",
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "tex_clean_smooth"
+      ]
+    },
+    {
+      "id": "tex_xuan_rice_paper",
+      "slot": "texture",
+      "layer": 3,
+      "name": "手工宣纸长纤维",
+      "nameEn": "Handmade Xuan Rice Paper",
+      "desc": "温润绵柔的植物纤维纹路与轻渗色肌理，东方水墨与国风插画灵魂",
+      "short": "delicate fibrous handmade xuan rice paper with",
+      "natural": "resting on delicate fibrous handmade xuan rice paper with subtle natural parchment flecks",
+      "booru": "rice paper texture, washi paper",
+      "categories": [
+        "traditional",
+        "anime"
+      ],
+      "conflicts": [
+        "med_pixel_16bit",
+        "med_pixel_8bit_crt",
+        "tex_clean_smooth"
+      ]
+    },
+    {
+      "id": "tex_sketchbook_tooth",
+      "slot": "texture",
+      "layer": 3,
+      "name": "粗糙速写本纸齿纹",
+      "nameEn": "Toothy Sketchbook Grain",
+      "desc": "明显颗粒感的干性绘图纸面，让笔刷与铅笔摩擦感跃然屏幕",
+      "short": "dry toothy sketchbook paper grain catching every",
+      "natural": "textured with dry toothy sketchbook paper grain catching every drawn stroke subtly",
+      "booru": "sketch paper texture, rough paper grain",
+      "categories": [
+        "traditional",
+        "anime",
+        "western_comic"
+      ],
+      "conflicts": [
+        "med_pixel_16bit",
+        "med_pixel_8bit_crt",
+        "tex_clean_smooth"
+      ]
+    },
+    {
+      "id": "tex_dust_scratches",
+      "slot": "texture",
+      "layer": 3,
+      "name": "老放映胶片划痕微尘",
+      "nameEn": "Film Dust & Fine Scratches",
+      "desc": "细微竖向划痕与零星灰尘斑点，瞬间赋予老电影与回忆杀叙事厚度",
+      "short": "vintage projector micro-scratches",
+      "natural": "lightly dusted with vintage projector micro-scratches, tiny flecks, and analog archival wear",
+      "booru": "film scratches, vintage dust, aged film",
+      "categories": [
+        "photography",
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional"
+      ],
+      "conflicts": [
+        "tex_clean_smooth"
+      ]
+    },
+    {
+      "id": "tex_glossy_lacquer",
+      "slot": "texture",
+      "layer": 3,
+      "name": "高光清漆/玻璃釉面",
+      "nameEn": "Glossy Lacquer & Clear Coat",
+      "desc": "高级瓷器、跑车烤漆或湿润镜面般锐利洁净的反射表层",
+      "short": "sleek glossy clear-coat lacquer finish with crisp",
+      "natural": "sealed under a sleek glossy clear-coat lacquer finish with crisp reflective sheen",
+      "booru": "glossy texture, lacquered finish, shiny surface",
+      "categories": [
+        "render_3d",
+        "photography",
+        "anime",
+        "traditional"
+      ],
+      "conflicts": [
+        "med_gouache",
+        "med_pencil_charcoal"
+      ]
+    },
+    {
+      "id": "tex_fabric_knit",
+      "slot": "texture",
+      "layer": 3,
+      "name": "粗纺毛毡与织布纹理",
+      "nameEn": "Soft Felt & Woven Textile",
+      "desc": "细腻毛绒与布艺编织触感，温暖童话定格、潮玩毛绒与手工绘本杀器",
+      "short": "warm tactile woven textile and soft brushed",
+      "natural": "infused with warm tactile woven textile and soft brushed felt micro-fibers",
+      "booru": "felt texture, fabric grain, textile finish",
+      "categories": [
+        "render_3d",
+        "traditional",
+        "anime",
+        "western_comic"
+      ],
+      "conflicts": [
+        "med_pixel_16bit",
+        "med_pixel_8bit_crt"
+      ]
+    },
+    {
+      "id": "tex_screenprint_grit",
+      "slot": "texture",
+      "layer": 3,
+      "name": "丝网印刷粗粝斑驳",
+      "nameEn": "Distressed Screen-Print Grit",
+      "desc": "乐队周边、街头潮流海报那种用力压印后的微小剥落与油墨噪点",
+      "short": "gritty distressed screen-print speckle",
+      "natural": "roughened with gritty distressed screen-print speckle, ink bleed, and subtle edge flaking",
+      "booru": "screenprint, grunge texture, distressed ink",
+      "categories": [
+        "western_comic",
+        "anime",
+        "traditional",
+        "photography"
+      ],
+      "conflicts": [
+        "tex_clean_smooth"
+      ]
+    },
+    {
+      "id": "tex_gold_foil_emboss",
+      "slot": "texture",
+      "layer": 3,
+      "name": "局部烫金箔压花肌理",
+      "nameEn": "Gilded Gold-Foil Leaf",
+      "desc": "若隐若现的金属箔反光与典藏卡面压痕，瞬间拉升华贵收藏感",
+      "short": "subtle gilded gold-foil leaf accents and embossed",
+      "natural": "embellished with subtle gilded gold-foil leaf accents and embossed luxury collector-card luster",
+      "booru": "gold leaf, foil texture, gilded accent",
+      "categories": [
+        "traditional",
+        "anime",
+        "render_3d",
+        "western_comic"
+      ],
+      "conflicts": [
+        "med_pixel_8bit_crt"
+      ]
+    },
+    {
+      "id": "tex_lcd_dot_matrix",
+      "slot": "texture",
+      "layer": 3,
+      "name": "掌机点阵像素网格",
+      "nameEn": "Handheld LCD Dot Matrix",
+      "desc": "微细透明液晶格栅纹理，瞬间唤起掌机屏幕前的童年回忆",
+      "short": "crisp subtle retro handheld LCD dot-matrix pixel",
+      "natural": "displayed behind a crisp subtle retro handheld LCD dot-matrix pixel grid sheen",
+      "booru": "pixel grid, lcd texture, gameboy screen",
+      "categories": [
+        "pixel_retro"
+      ],
+      "conflicts": [
+        "tex_clean_smooth",
+        "med_watercolor",
+        "med_oil_impasto"
+      ]
+    },
+    {
+      "id": "tex_vhs_phosphor",
+      "slot": "texture",
+      "layer": 3,
+      "name": "街机荧光溢出柔晕",
+      "nameEn": "Arcade Phosphor Glow Grid",
+      "desc": "亮像素边缘微弱泛出 RGB 荧光束光晕，暗夜街机厅灵魂质地",
+      "short": "vintage arcade RGB shadow-mask phosphor bloom and",
+      "natural": "glowing subtly through vintage arcade RGB shadow-mask phosphor bloom and warm screen curvature",
+      "booru": "phosphor glow, arcade crt, retro screen",
+      "categories": [
+        "pixel_retro",
+        "render_3d"
+      ],
+      "conflicts": [
+        "tex_clean_smooth",
+        "med_watercolor",
+        "med_ink_wash"
+      ]
+    },
+    {
+      "id": "fx_lens_flare",
+      "slot": "fx",
+      "layer": 3,
+      "name": "变形宽银幕横向炫光",
+      "nameEn": "Anamorphic Lens Flare",
+      "desc": "强光源拉出的水平光丝与彩虹光晕，科幻电影感与高燃逆光招牌",
+      "short": "sweeping cinematic anamorphic lens flare and subtle",
+      "natural": "streaked with sweeping cinematic anamorphic lens flare and subtle optical starbursts",
+      "booru": "lens flare, anamorphic flare",
+      "categories": [
+        "anime",
+        "render_3d",
+        "photography",
+        "western_comic"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "fx_rain_streaks",
+      "slot": "fx",
+      "layer": 3,
+      "name": "斜落雨丝与水汽雾气",
+      "nameEn": "Slanting Rain & Wet Mist",
+      "desc": "动感雨线与轻薄水雾弥漫空气，悲伤、悬疑或夜色氛围瞬间沉浸",
+      "short": "crisp slanting rain streaks",
+      "natural": "veiled in crisp slanting rain streaks, airborne mist spray, and glistening atmospheric humidity",
+      "booru": "rain, mist, atmospheric rain",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "fx_snow_petals",
+      "slot": "fx",
+      "layer": 3,
+      "name": "飘雪/落樱前景粒子",
+      "nameEn": "Drifting Snow & Blossom Petals",
+      "desc": "虚实交错的飘落雪花或花瓣穿过镜头，赋予强烈的季节时间流逝感",
+      "short": "drifting delicate snowflakes or fluttering petals crossing",
+      "natural": "swept with drifting delicate snowflakes or fluttering petals crossing the foreground in soft depth",
+      "booru": "falling petals, drifting snow, foreground particles",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "fx_glitch_rgb",
+      "slot": "fx",
+      "layer": 3,
+      "name": "故障艺术信号撕裂",
+      "nameEn": "Digital Glitch & RGB Tear",
+      "desc": "轻微像素块错位与红绿蓝通道撕裂，赛博黑客与迷幻电子乐封面利器",
+      "short": "stylish digital glitch horizontal tears",
+      "natural": "disrupted by stylish digital glitch horizontal tears, RGB channel splitting, and artifact flickers",
+      "booru": "glitch, rgb shift, datamosh",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "fx_double_exposure",
+      "slot": "fx",
+      "layer": 3,
+      "name": "意识流双重曝光叠影",
+      "nameEn": "Poetic Double Exposure",
+      "desc": "人物剪影与风景/梦境轻柔重叠交融，艺术海报与 PV 情绪高潮神技",
+      "short": "ethereal double-exposure ghosting blending subtle dreamlike secondary",
+      "natural": "composed with ethereal double-exposure ghosting blending subtle dreamlike secondary echoes across the frame",
+      "booru": "double exposure, ethereal overlay",
+      "categories": [
+        "photography",
+        "anime",
+        "traditional",
+        "western_comic"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "fx_heat_haze_smoke",
+      "slot": "fx",
+      "layer": 3,
+      "name": "漂浮烟雾/余烬热浪",
+      "nameEn": "Swirling Smoke & Rising Embers",
+      "desc": "柔和流动的烟霭或点点余烬火星，迅速拉深空间并注入戏剧张力",
+      "short": "curling wisps of atmospheric smoke and tiny",
+      "natural": "threaded with curling wisps of atmospheric smoke and tiny drifting glowing embers rising through the air",
+      "booru": "smoke, embers, atmospheric haze",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "fx_prism_bokeh",
+      "slot": "fx",
+      "layer": 3,
+      "name": "棱镜折射梦幻散景",
+      "nameEn": "Prism Refraction & Bokeh Orbs",
+      "desc": "前景贴近三棱镜折射出的迷离光斑与彩虹散景，文艺梦境人像绝配",
+      "short": "foreground prism rainbow reflections and lush shimmering",
+      "natural": "kissed by foreground prism rainbow reflections and lush shimmering circular bokeh light orbs",
+      "booru": "bokeh, prism flare, rainbow light leak",
+      "categories": [
+        "anime",
+        "render_3d",
+        "photography",
+        "traditional"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "fx_paper_border_burn",
+      "slot": "fx",
+      "layer": 3,
+      "name": "胶片漏光炽暖红晕",
+      "nameEn": "Analog Film Light Leaks",
+      "desc": "老胶片边缘意外曝光溢出的暖橙红光带，充满偶然之美与复古温度",
+      "short": "washed along one edge by warm amber",
+      "natural": "washed along one edge by warm amber and scarlet analog camera light leaks and nostalgic film bloom",
+      "booru": "light leak, film flare, warm edge glow",
+      "categories": [
+        "photography",
+        "anime",
+        "traditional",
+        "render_3d"
+      ],
+      "conflicts": []
+    },
     {
       "id": "fx_dry_none",
       "slot": "fx",
@@ -834,10 +3737,19 @@
       "name": "纯干画无后期特效",
       "nameEn": "Pure Dry Finish (No Post FX)",
       "desc": "零滤镜零炫光，完全依靠笔触、构图与色彩本身说话",
-      "prompt": "kept completely crisp and dry with no heavy post-processing filters or artificial glow",
-      "booru_tags": "no post-processing, clean dry look",
-      "categories": ["anime", "western_comic", "render_3d", "traditional", "photography", "pixel_retro"],
-      "conflicts": []
+      "short": "crisp clean dry studio finish",
+      "natural": "crisp direct dry studio finish highlighting pure brushwork and clear color planes",
+      "booru": "no post-processing, clean dry look",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
+      "conflicts": [],
+      "negative": "heavy bloom, artificial glow, lens flare, fog, haze, chromatic aberration"
     },
     {
       "id": "fx_bloom_glow",
@@ -846,9 +3758,16 @@
       "name": "强烈梦幻泛光（Bloom）",
       "nameEn": "Luminous Atmospheric Bloom",
       "desc": "高光边缘温柔溢出光晕，强化二次元神圣感与空气通透感",
-      "prompt": "enhanced with luminous highlight bloom and ethereal light bleed around bright edges",
-      "booru_tags": "bloom, glowing highlights, light bloom",
-      "categories": ["anime", "western_comic", "render_3d", "photography", "pixel_retro"],
+      "short": "luminous highlight bloom and ethereal light bleed",
+      "natural": "enhanced with luminous highlight bloom and ethereal light bleed around bright edges",
+      "booru": "bloom, glowing highlights, light bloom",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "photography",
+        "pixel_retro"
+      ],
       "conflicts": []
     },
     {
@@ -858,9 +3777,16 @@
       "name": "色散与镜头边缘畸变",
       "nameEn": "Chromatic Aberration",
       "desc": "红青边缘微色散，赋予动画高燃瞬间或赛博夜拍的前卫视觉刺激",
-      "prompt": "accented with subtle optical chromatic aberration and prism edge fringing",
-      "booru_tags": "chromatic aberration",
-      "categories": ["anime", "western_comic", "render_3d", "photography", "pixel_retro"],
+      "short": "subtle optical chromatic aberration and prism edge fringing",
+      "natural": "accented with subtle optical chromatic aberration and prism edge fringing",
+      "booru": "chromatic aberration",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "photography",
+        "pixel_retro"
+      ],
       "conflicts": []
     },
     {
@@ -870,9 +3796,17 @@
       "name": "空气浮尘与微光粒子",
       "nameEn": "Floating Dust & Light Motes",
       "desc": "阳光或夜色中悬浮的微尘与散景光点，极大增加纵深与氛围感",
-      "prompt": "enriched with drifting illuminated dust motes and delicate bokeh light particles suspended in the air",
-      "booru_tags": "floating particles, dust motes, bokeh",
-      "categories": ["anime", "western_comic", "render_3d", "traditional", "photography", "pixel_retro"],
+      "short": "drifting illuminated dust motes and delicate bokeh",
+      "natural": "enriched with drifting illuminated dust motes and delicate bokeh light particles suspended in the air",
+      "booru": "floating particles, dust motes, bokeh",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
       "conflicts": []
     },
     {
@@ -882,9 +3816,17 @@
       "name": "电影感四周暗角",
       "nameEn": "Cinematic Subtle Vignette",
       "desc": "四角轻微压暗，自然将观众视线牢牢锁在中心主体上",
-      "prompt": "framed by a gentle cinematic edge vignette that draws focus tightly to the center",
-      "booru_tags": "vignette, cinematic framing",
-      "categories": ["anime", "western_comic", "render_3d", "traditional", "photography", "pixel_retro"],
+      "short": "gentle cinematic edge vignette that draws focus",
+      "natural": "framed by a gentle cinematic edge vignette that draws focus tightly to the center",
+      "booru": "vignette, cinematic framing",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "traditional",
+        "photography",
+        "pixel_retro"
+      ],
       "conflicts": []
     },
     {
@@ -894,9 +3836,15 @@
       "name": "90s 胶片柔焦红晕（Halation）",
       "nameEn": "Vintage Film Halation & Soft Focus",
       "desc": "复古电影高光处微弱暖红晕染与柔焦雾感，梦核怀旧氛围杀手锏",
-      "prompt": "infused with dreamy vintage film halation and delicate soft-focus atmospheric haze",
-      "booru_tags": "halation, soft focus, dreamy haze",
-      "categories": ["anime", "render_3d", "photography", "traditional"],
+      "short": "dreamy vintage film halation and delicate soft-focus",
+      "natural": "infused with dreamy vintage film halation and delicate soft-focus atmospheric haze",
+      "booru": "halation, soft focus, dreamy haze",
+      "categories": [
+        "anime",
+        "render_3d",
+        "photography",
+        "traditional"
+      ],
       "conflicts": []
     },
     {
@@ -906,9 +3854,15 @@
       "name": "动态速度线与残影",
       "nameEn": "Kinetic Motion Blur & Impact Lines",
       "desc": "局部动感模糊与动漫冲击线，瞬间引爆画面速度与爆发力",
-      "prompt": "charged with dynamic kinetic motion blur and sharp graphic speed-line streaks",
-      "booru_tags": "motion blur, speed lines, impact frame",
-      "categories": ["anime", "western_comic", "render_3d", "pixel_retro"],
+      "short": "dynamic kinetic motion blur and sharp graphic",
+      "natural": "charged with dynamic kinetic motion blur and sharp graphic speed-line streaks",
+      "booru": "motion blur, speed lines, impact frame",
+      "categories": [
+        "anime",
+        "western_comic",
+        "render_3d",
+        "pixel_retro"
+      ],
       "conflicts": []
     }
   ]

@@ -1,57 +1,93 @@
 {
   "aspectRatios": [
-    { "id": "1:1", "label": "1:1", "hint": "白板测试 / 头像", "ratioValue": "1:1" },
-    { "id": "16:9", "label": "16:9", "hint": "PV 分镜 / 横版壁纸", "ratioValue": "16:9" },
-    { "id": "9:16", "label": "9:16", "hint": "竖版立绘 / 手机海报", "ratioValue": "9:16" },
-    { "id": "3:4", "label": "3:4", "hint": "杂志封面 / 角色卡", "ratioValue": "3:4" },
-    { "id": "4:3", "label": "4:3", "hint": "经典画幅 / 复古番剧", "ratioValue": "4:3" },
-    { "id": "21:9", "label": "21:9", "hint": "超宽银幕电影帧", "ratioValue": "21:9" }
+    {
+      "id": "1:1",
+      "label": "1:1",
+      "hint": "白板测试 / 头像",
+      "ratioValue": "1:1"
+    },
+    {
+      "id": "16:9",
+      "label": "16:9",
+      "hint": "PV 分镜 / 横版壁纸",
+      "ratioValue": "16:9"
+    },
+    {
+      "id": "9:16",
+      "label": "9:16",
+      "hint": "竖版立绘 / 手机海报",
+      "ratioValue": "9:16"
+    },
+    {
+      "id": "3:4",
+      "label": "3:4",
+      "hint": "杂志封面 / 角色卡",
+      "ratioValue": "3:4"
+    },
+    {
+      "id": "4:3",
+      "label": "4:3",
+      "hint": "经典画幅 / 复古番剧",
+      "ratioValue": "4:3"
+    },
+    {
+      "id": "21:9",
+      "label": "21:9",
+      "hint": "超宽银幕电影帧",
+      "ratioValue": "21:9"
+    }
   ],
   "avoidConstraints": [
     {
       "id": "avoid_no_text",
       "name": "无文字与字母",
-      "desc": "避免模型乱生成乱码字母、标题或签名",
-      "prompt": "no text, no letters, no signatures",
+      "desc": "防止画面乱出字母、标题或签名",
+      "positiveGuardrail": "no text, no letters, no signatures",
+      "negativeTerms": "text, letters, typography, watermark, signature, logo",
       "defaultEnabled": true
     },
     {
       "id": "avoid_no_watermark",
       "name": "无边框与水印",
-      "desc": "画面完整铺满画布，不带相框白边或角标",
-      "prompt": "no watermark, no borders, no picture frames",
+      "desc": "满幅构图，不带相框白边或角标",
+      "positiveGuardrail": "no watermark, no borders, no picture frames",
+      "negativeTerms": "watermark, border, frame, white margin, cropped edges",
       "defaultEnabled": true
     },
     {
       "id": "avoid_clean_bg",
-      "name": "干净纯色背景",
+      "name": "干净极简背景",
       "desc": "白板 XYZ 测试或单角色立绘专用",
-      "prompt": "clean plain minimal background without visual clutter",
+      "positiveGuardrail": "clean minimal smooth background",
+      "negativeTerms": "cluttered background, busy scenery, crowd, messy objects",
       "defaultEnabled": false
     },
     {
       "id": "avoid_solo_focus",
       "name": "单人聚焦无路人",
-      "desc": "防止背景莫名多出多余人物或杂乱人群",
-      "prompt": "single main focus with no extra background characters",
+      "desc": "防止背景多出多余人物或杂乱人群",
+      "positiveGuardrail": "single solo subject focus",
+      "negativeTerms": "extra people, crowd, background characters, multiple figures",
       "defaultEnabled": false
     },
     {
       "id": "avoid_clean_anatomy",
       "name": "手部与结构自然",
-      "desc": "正向约束手指与五官结构自然得体",
-      "prompt": "well-proportioned natural hands and clean coherent anatomy",
+      "desc": "保持手指与五官比例自然清晰",
+      "positiveGuardrail": "natural hands and clean coherent anatomy",
+      "negativeTerms": "bad hands, extra fingers, deformed anatomy, fused fingers",
       "defaultEnabled": false
     },
     {
       "id": "avoid_full_frame",
       "name": "构图完整不尴尬裁切",
       "desc": "避免头顶或关键道具被边缘硬切掉",
-      "prompt": "clean intentional framing with no awkward edge cropping",
+      "positiveGuardrail": "clean intentional full framing",
+      "negativeTerms": "awkward crop, cut off head, bad framing",
       "defaultEnabled": false
     }
   ],
-  "xyzWhiteboardPrompt": "a young woman with short dark hair wearing a plain white crew-neck t-shirt, standing calmly in a minimal neutral studio background, waist-up shot, soft even studio lighting",
+  "xyzWhiteboardPrompt": "a young woman with short dark bob hair wearing a plain white crew-neck t-shirt, waist-up three-quarter view looking gently to the right, minimal neutral smooth studio background, soft even studio lighting",
   "commonModels": [
     "Nano Banana 3",
     "FLUX.2 Klein 4B",
@@ -61,5 +97,6 @@
     "Qwen-Image",
     "Illustrious-XL",
     "Anima"
-  ]
+  ],
+  "xyzWhiteboardShort": "young woman with short dark bob hair in a plain white t-shirt, waist-up view, minimal neutral smooth background, soft even light"
 }
